@@ -14,6 +14,15 @@ Hello, class!
 
 ---
 
+## 2026-12-25｜第 11 版更新：固定横屏画布与说话人动效（已发布）
+
+- [线上网页](https://enchantchinese-language-town.estrella778521283.chatgpt.site/)；Sites 源码提交：`d445dd190c4aea7be6863d9b7897c65d6555e2dd`；[GitHub 源码提交](https://github.com/estrella778521283-lgtm/EnchantChinese-Town/commit/fa4c269f67a6f36c4747b6c02079a485eb75a51c)。
+- 进入地点后使用固定横屏教学画布，左侧 65% 场景、右侧 35% 对话／语法／练习；右栏独立滚动，小镇首页不变。窄屏竖屏保留横向画布，可左右滑动，建议横屏使用。
+- 左侧仅保留场景名，取消“对话 x/x”和“正在说话”文字框；对话进度、三语句子和翻页按钮保留在右栏。点击当前句或重播，以及翻页时，黄色箭头跳动并指向当前说话人；切换语法或练习时隐藏，画外旁白无箭头。多角色场景按角色定位，移除旧头顶黄方块。
+- 更新 dist/index.html、dist/style.css、dist/app.js；不修改课程数据、三语开关、上一版语音及答题反馈。预览地铁场景首句、次句及语法页，确认布局、箭头切换、隐藏文字框；当前云端设备普通话朗读仍提示失败，需用户设备实测。未逐一实测所有场景。
+
+---
+
 ## 2026-12-25｜第 10 版更新：语音与答题反馈（已发布）
 
 - [线上网页](https://enchantchinese-language-town.estrella778521283.chatgpt.site/)；Sites 源码提交：`8635e2c05bea3b560dd1faffd5602bd992a6ad16`；[GitHub 源码提交](https://github.com/estrella778521283-lgtm/EnchantChinese-Town/commit/d10d2855c8f34b47c192f5a4263f107a9b247b01)。
