@@ -43,3 +43,15 @@
 .speaker-name{background:none;padding:0;flex-direction:column;align-items:flex-start;gap:1px;border-radius:0}
 .lesson-title{gap:1px}
 @media(max-width:500px){.stage-caption{top:9px;left:9px;right:9px}.stage-caption > span,.speaker-tag{padding:6px 8px}.speaker-tag{left:9px;bottom:9px}.label-line.py,.label-line.en{font-size:11px}.label-line.zh{font-size:13px}}
+/* Speech and answer feedback */
+.example-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.example-heading b{margin:0!important}
+.example-replay{padding:.4rem .65rem;font-size:.85rem;color:#326646;background:#e7f1e5;border-color:#c9ddc4;white-space:nowrap}
+.audio-note{font-size:.85rem;color:var(--muted)}
+.option.answer-shake{animation:answer-shake .34s ease-in-out}
+.option.answer-pop{animation:answer-pop .28s ease-out}
+.feedback.feedback-incorrect{color:#a14a3b}
+.feedback.feedback-correct{color:#326646}
+@keyframes answer-shake{0%,100%{transform:translateX(0)}18%,55%{transform:translateX(-6px)}36%,72%{transform:translateX(6px)}}
+@keyframes answer-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.option.answer-shake,.option.answer-pop{animation:none}}

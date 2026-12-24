@@ -28,13 +28,14 @@ function completedCount(){return allLessons.filter(l=>done.includes(l.id)).lengt
 function nextLesson(){const ls=placeLessons(active.placeId);return ls[ls.findIndex(l=>l.id===active.id)+1]}
 const $=id=>document.getElementById(id);
 let done;try{done=JSON.parse(localStorage.getItem('ec-done')||'[]')}catch{done=[]}
-let active=null,page=0,answered=false,show={py:true,zh:true,en:true,auto:true},audioPlayer=new Audio();
+let active=null,page=0,answered=false,show={py:true,zh:true,en:true,auto:true,sfx:true};
+const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="auto";incorrectAudio.volume=.65;
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
 function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=0;answered=false;$('town').hidden=true;$('lesson').hidden=false;updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();setTimeout(drawScene,30)}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
-function back(){audioPlayer.pause();active=null;$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
+function back(){stopSpeech();stopFeedbackSound();active=null;$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // One independent language control for every learning sentence.
@@ -43,7 +44,7 @@ function triLine(zh,py,en,variant=''){
 }
 function grammarExample(label,zh,pair){
  const [py,en]=pair.split(' · ');
- return '<div class="exline"><b>'+label+'</b>'+triLine(zh,py,en,'grammar-example')+'</div>';
+ return '<div class="exline"><div class="example-heading"><b>'+label+'</b><button type="button" class="example-replay" aria-label="朗读这个例句 · Read example" data-speak="'+escapeHtml(zh)+'">🔊 朗读</button></div>'+triLine(zh,py,en,'grammar-example')+'</div>';
 }
 // Compact trilingual labels use the same independent language controls as the dialogue.
 const locationLabels={
@@ -95,21 +96,45 @@ function applyLanguageVisibility(){
  $('speaker').hidden=none||$('speaker').dataset.dialogue!=='true';
  const role=document.querySelector('.speaker-name');if(role)role.hidden=none;
 }
-function playLine(){if(!active||page>=active.lines.length)return;const src=active.lines[page][4];if(!src){toast('本句暂未添加语音，待录制后启用。');return}audioPlayer.src=src;audioPlayer.play().catch(()=>toast('请点击播放按钮启用语音'))}
+function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('#replay,.example-replay').forEach(b=>{b.textContent=b.id==='replay'?'🔊 重播':'🔊 朗读';b.removeAttribute('aria-busy')});const note=document.querySelector('.audio-note');if(note)note.textContent='普通话 · Mandarin'}
+function stopFeedbackSound(){incorrectAudio.pause();try{incorrectAudio.currentTime=0}catch{}}
+function playIncorrect(){if(!show.sfx)return;stopFeedbackSound();incorrectAudio.play().catch(()=>{})}
+function readMandarin(text,button=null){
+ stopFeedbackSound();stopSpeech();
+ const stateText={loading:'准备朗读… · Loading',playing:'正在朗读 · Speaking',idle:'普通话 · Mandarin',blocked:'请点击重播 · Tap to play',unsupported:'此浏览器不支持朗读 · Not supported','no-voice':'请安装普通话语音 · Mandarin voice unavailable',error:'朗读失败，请重试 · Try again'};
+ window.TownSpeech.speak(text,state=>{
+  if(button&&button.isConnected){button.textContent=state==='playing'||state==='loading'?'🔊 朗读中…':button.id==='replay'?'🔊 重播':'🔊 朗读';button.setAttribute('aria-busy',String(state==='loading'||state==='playing'))}
+  const note=document.querySelector('.audio-note');if(note)note.textContent=stateText[state]||stateText.idle;
+  else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
+ });
+}
+function playLine(){if(!active||page>=active.lines.length)return;readMandarin(active.lines[page][0],$('replay'))}
 function go(n){if(!active)return;let max=active.lines.length+2;page=Math.max(0,Math.min(max,n));answered=false;renderLesson();drawScene()}
-function renderLesson(){if(!active)return;audioPlayer.pause();let n=active.lines.length,max=n+2;let line=active.lines[page];$('counter').textContent=(page+1)+' / '+(max+1);updateStageLabels(n,line);$('stepLabel').textContent=page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';$('steps').innerHTML='';for(let i=0;i<=max;i++){let b=document.createElement('button');b.className=i===page?'active':i<page?'done':'';b.title='第 '+(i+1)+' 页';b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b)}$('prev').disabled=page===0;$('next').textContent=page===max?(nextLesson()?'下一课 →':'返回小镇 →'):page===n+1?'完成课程 →':'下一页 →';$('next').disabled=page===n+1&&!answered;
+function renderLesson(){if(!active)return;stopSpeech();stopFeedbackSound();let n=active.lines.length,max=n+2;let line=active.lines[page];$('counter').textContent=(page+1)+' / '+(max+1);updateStageLabels(n,line);$('stepLabel').textContent=page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';$('steps').innerHTML='';for(let i=0;i<=max;i++){let b=document.createElement('button');b.className=i===page?'active':i<page?'done':'';b.title='第 '+(i+1)+' 页';b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b)}$('prev').disabled=page===0;$('next').textContent=page===max?(nextLesson()?'下一课 →':'返回小镇 →'):page===n+1?'完成课程 →':'下一页 →';$('next').disabled=page===n+1&&!answered;
 let html='';
-if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div>'+triLine(line[0],line[1],line[2],'dialogue-line')+'<div class="audio-row"><button id="replay" '+(!line[4]?'aria-disabled="true"':'')+'>▶ 重播</button><span class="audio-note">'+(line[4]?'普通话 · Mandarin':'语音待添加')+'</span></div>'}
+if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div>'+triLine(line[0],line[1],line[2],'dialogue-line')+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
 else if(page===n){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
-else if(page===n+1){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback"></div></div>'}
+else if(page===n+1){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 else html='<div class="finish"><div class="big">🌟</div><h2>太棒了！</h2><p>你完成了'+active.zh+'的学习。<br>下一个地点等着你！</p></div>';
 $('content').innerHTML=html;applyLanguageVisibility();
-if(page<n){$('replay').onclick=playLine;if(show.auto&&line[4])playLine()}
-else if(page===n+1){document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{let yes=Number(b.dataset.answer)===active.answer;document.querySelectorAll('.option').forEach(x=>x.classList.remove('incorrect','correct'));b.classList.add(yes?'correct':'incorrect');$('feedback').textContent=yes?'✓ 回答正确！':'再试一次，你可以的！';answered=yes;$('next').disabled=!yes})}
+if(page<n){$('replay').onclick=playLine;if(show.auto)playLine()}
+else if(page===n){document.querySelectorAll('.example-replay').forEach(b=>b.onclick=()=>readMandarin(b.dataset.speak,b))}
+else if(page===n+1){document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{
+ let yes=Number(b.dataset.answer)===active.answer;
+ stopSpeech();stopFeedbackSound();
+ document.querySelectorAll('.option').forEach(x=>{x.classList.remove('incorrect','correct','answer-shake','answer-pop');x.removeAttribute('aria-invalid')});
+ b.classList.add(yes?'correct':'incorrect');b.setAttribute('aria-invalid',String(!yes));
+ void b.offsetWidth;b.classList.add(yes?'answer-pop':'answer-shake');
+ const f=$('feedback');f.className='feedback '+(yes?'feedback-correct':'feedback-incorrect');
+ f.textContent=yes?'✓ 回答正确！ · Correct!':'✕ 再试一次，你可以的！ · Try again!';
+ if(!yes)playIncorrect();
+ answered=yes;$('next').disabled=!yes;
+})}
 if(page===max&&!done.includes(active.id)){done.push(active.id);try{localStorage.setItem('ec-done',JSON.stringify(done))}catch{}updateProgress()}
 }
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>page===active.lines.length+2?(nextLesson()?openLesson(nextLesson()):back()):go(page+1);$('jumpGrammar').onclick=()=>go(active.lines.length);
-for(let k of ['py','zh','en','auto']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)audioPlayer.pause();else if(active?.lines[page]?.[4])playLine();else toast('自动播放设置已开启，等待语音文件。')}else if(active)applyLanguageVisibility()}}
+for(let k of ['py','zh','en','auto','sfx']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)stopSpeech();else if(active?.lines[page])playLine()}else if(k==='sfx'){if(!show.sfx)stopFeedbackSound()}else if(active)applyLanguageVisibility()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech();stopFeedbackSound()}});
 document.addEventListener('keydown',e=>{if(active&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
 /* Spatial geometry renderer: 3D cuboids projected from a rotating orthographic camera. */
 const sceneCan=$('sceneCanvas');
