@@ -14,6 +14,15 @@ Hello, class!
 
 ---
 
+## 2026-12-25｜第 12 版课前生词（已发布）
+
+- [线上网页](https://enchantchinese-language-town.estrella778521283.chatgpt.site/) 对应 Sites 源码提交 `b57475cea420cca291375bd7041e87d816f8b277`。[独立私有仓库](https://github.com/estrella778521283-lgtm/EnchantChinese-Town) 的 dist/vocabulary.js 保存分课词表。
+- 15 个地点的 56 节课程均先学生词，再进入情景对话、语言点和练习。每课 3 至 5 个词或常用短语，共 254 张词卡，按中文写法去重为 225 项。每张词卡引用本课原句，用浅黄色标出目标词。
+- 拼音在上、中文居中、英文在下，三语开关同步控制生词和例句。开启自动播放时先朗读生词，可分别重播生词和例句。生词页隐藏说话人箭头，可直接进入对话，也能在对话页返回复习。
+- 数据检查确认每个词都有本课原句及拼音、英文。浏览器抽测地铁基础课与第 22 集，确认换词、三语隐藏、进入对话、返回复习与切课。云端预览的普通话朗读提示失败，实际发音仍需在支持普通话语音的设备上确认。
+
+---
+
 ## 2026-12-25｜第 11 版更新：固定横屏画布与说话人动效（已发布）
 
 - [线上网页](https://enchantchinese-language-town.estrella778521283.chatgpt.site/)；Sites 源码提交：`d445dd190c4aea7be6863d9b7897c65d6555e2dd`；[GitHub 源码提交](https://github.com/estrella778521283-lgtm/EnchantChinese-Town/commit/fa4c269f67a6f36c4747b6c02079a485eb75a51c)。

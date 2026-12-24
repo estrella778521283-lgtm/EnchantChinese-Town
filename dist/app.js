@@ -33,7 +33,7 @@ const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="au
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
-function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=0;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();setTimeout(drawScene,30)}
+function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=-lessonWords[active.id].length;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();setTimeout(drawScene,30)}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
 function back(){stopSpeech();stopFeedbackSound();active=null;hideSpeakerArrow();document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
@@ -87,6 +87,7 @@ function applyLanguageVisibility(){
  const none=!show.py&&!show.zh&&!show.en;
  $('sceneTag').hidden=none;
  const role=document.querySelector('.speaker-name');if(role)role.hidden=none;
+ const face=$('wordFace');if(face)face.hidden=none;
 }
 function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('#replay,.example-replay').forEach(b=>{b.textContent=b.id==='replay'?'🔊 重播':'🔊 朗读';b.removeAttribute('aria-busy')});const note=document.querySelector('.audio-note');if(note)note.textContent='普通话 · Mandarin'}
 function stopFeedbackSound(){incorrectAudio.pause();try{incorrectAudio.currentTime=0}catch{}}
@@ -100,16 +101,66 @@ function readMandarin(text,button=null){
   else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
  });
 }
-function playLine(){if(!active||page>=active.lines.length)return;pulseSpeakerArrow();readMandarin(active.lines[page][0],$('replay'))}
-function go(n){if(!active)return;let max=active.lines.length+2;page=Math.max(0,Math.min(max,n));answered=false;renderLesson();drawScene()}
-function renderLesson(){if(!active)return;stopSpeech();stopFeedbackSound();let n=active.lines.length,max=n+2;let line=active.lines[page];$('counter').textContent=(page+1)+' / '+(max+1);hideSpeakerArrow();$('stepLabel').textContent=page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';$('steps').innerHTML='';for(let i=0;i<=max;i++){let b=document.createElement('button');b.className=i===page?'active':i<page?'done':'';b.title='第 '+(i+1)+' 页';b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b)}$('prev').disabled=page===0;$('next').textContent=page===max?(nextLesson()?'下一课 →':'返回小镇 →'):page===n+1?'完成课程 →':'下一页 →';$('next').disabled=page===n+1&&!answered;
-let html='';
-if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
+function playLine(){if(!active||page<0||page>=active.lines.length)return;pulseSpeakerArrow();readMandarin(active.lines[page][0],$('replay'))}
+// Negative page numbers are the word cards. Page zero is the first line of dialogue.
+function go(n){
+ if(!active)return;
+ page=Math.max(-lessonWords[active.id].length,Math.min(active.lines.length+2,n));
+ answered=false;renderLesson();drawScene();
+}
+function wordCard(word,example){
+ const [zh,py,en]=word;
+ return '<section class="word-study"><button type="button" class="word-face" id="wordFace" aria-label="朗读生词 · Listen to the word">'+
+  triLine(zh,py,en,'focus-word')+'</button>'+
+  '<div class="audio-row"><button type="button" id="replay">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'+
+  '<div class="usage-heading"><strong>例句 · Example</strong><button type="button" id="readExample" class="example-replay" aria-label="朗读例句 · Listen to the example">🔊 朗读</button></div>'+
+  triLine(example[0],example[1],example[2],'word-example')+'</section>';
+}
+function playWord(){
+ if(active&&page<0)readMandarin(lessonWords[active.id].at(page)[0],$('replay'));
+}
+function renderLesson(){
+ if(!active)return;
+ stopSpeech();stopFeedbackSound();hideSpeakerArrow();
+ const n=active.lines.length,max=n+2,line=active.lines[page],words=lessonWords[active.id],learning=page<0;
+ const first=-words.length;
+ $('counter').textContent=(learning?page-first+1:page+1)+' / '+(learning?words.length:max+1);
+ $('stepLabel').textContent=learning?'生词 · VOCABULARY':page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';
+ $('steps').replaceChildren();
+ for(let i=learning?first:0;i<=(learning?-1:max);i++){
+  const b=document.createElement('button');
+  b.className=i===page?'active':i<page?'done':'';
+  b.title=learning?'第 '+(i-first+1)+' 个生词':'第 '+(i+1)+' 页';
+  if(i===page)b.setAttribute('aria-current','step');
+  b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b);
+ }
+ $('jumpWords').hidden=learning;
+ $('jumpDialogue').hidden=page>=-1;
+ $('prev').disabled=page===first;
+ $('prev').textContent=learning?'上一个':page===0?'返回生词':'上一页';
+ $('next').textContent=page===max?(nextLesson()?'下一课':'返回小镇'):page===n+1?'完成课程':page===-1?'进入对话':learning?'下一个':'下一页';
+ $('next').disabled=page===n+1&&!answered;
+ let html='',word,example;
+ if(learning){
+  word=words.at(page);
+  example=active.lines.find(l=>l[0].includes(word[0]));
+  html=wordCard(word,example);
+ }
+ else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
 else if(page===n){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n+1){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 else html='<div class="finish"><div class="big">🌟</div><h2>太棒了！</h2><p>你完成了'+active.zh+'的学习。<br>下一个地点等着你！</p></div>';
-$('content').innerHTML=html;applyLanguageVisibility();
-if(page<n){$('replay').onclick=playLine;$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
+$('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
+if(learning){
+ const sentence=document.querySelector('.word-example .zh');
+ const mark=document.createElement('mark');mark.textContent=word[0];
+ const index=example[0].indexOf(word[0]);
+ sentence.replaceChildren(example[0].slice(0,index),mark,example[0].slice(index+word[0].length));
+ $('wordFace').onclick=$('replay').onclick=playWord;
+ $('readExample').onclick=()=>readMandarin(example[0],$('readExample'));
+ if(show.auto)playWord();
+}
+else if(page<n){$('replay').onclick=playLine;$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
 else if(page===n){document.querySelectorAll('.example-replay').forEach(b=>b.onclick=()=>readMandarin(b.dataset.speak,b))}
 else if(page===n+1){document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{
  let yes=Number(b.dataset.answer)===active.answer;
@@ -124,8 +175,10 @@ else if(page===n+1){document.querySelectorAll('.option').forEach(b=>b.onclick=()
 })}
 if(page===max&&!done.includes(active.id)){done.push(active.id);try{localStorage.setItem('ec-done',JSON.stringify(done))}catch{}updateProgress()}
 }
+$('jumpWords').onclick=()=>go(-lessonWords[active.id].length);
+$('jumpDialogue').onclick=()=>go(0);
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>page===active.lines.length+2?(nextLesson()?openLesson(nextLesson()):back()):go(page+1);$('jumpGrammar').onclick=()=>go(active.lines.length);
-for(let k of ['py','zh','en','auto','sfx']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)stopSpeech();else if(active?.lines[page])playLine()}else if(k==='sfx'){if(!show.sfx)stopFeedbackSound()}else if(active)applyLanguageVisibility()}}
+for(let k of ['py','zh','en','auto','sfx']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)stopSpeech();else if(active&&page<0)playWord();else if(active?.lines[page])playLine()}else if(k==='sfx'){if(!show.sfx)stopFeedbackSound()}else if(active)applyLanguageVisibility()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech();stopFeedbackSound()}});
 document.addEventListener('keydown',e=>{if(active&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
 /* Spatial geometry renderer: 3D cuboids projected from a rotating orthographic camera. */
@@ -135,7 +188,7 @@ function hideSpeakerArrow(){speakerAnchor=null;arrowPageKey='';const a=$('speake
 function setSpeakerAnchor(point){speakerAnchor=point}
 function placeSpeakerArrow(){
  const a=$('speakerArrow');
- if(!active||page>=active.lines.length||!speakerAnchor){a.hidden=true;return}
+ if(!active||page<0||page>=active.lines.length||!speakerAnchor){a.hidden=true;return}
  const [x,y]=speakerAnchor,w=sceneCan.clientWidth,h=sceneCan.clientHeight;
  a.style.left=Math.max(20,Math.min(w-20,x))+'px';
  a.style.top=Math.max(42,Math.min(h-8,y-4))+'px';
@@ -213,7 +266,7 @@ function drawAircraftCabin(){
    strip(k*1.84,3.52,k*1.63,3.6,z,z+.20,'#fff9da');
  }
  const seatCols=[-3.30,-1.69,1.69,3.30],rows=[1.65,4.0,6.35,8.7,11.05];
- let speaker=page<active.lines.length?active.lines[page][3]:-1;
+ let speaker=active.lines[page]?.[3]??-1;
  function marker(x,y,z){setSpeakerAnchor(P(x,y,z))}
  function seatBack(x,z){
    box(x-.65,0,z+.27,1.30,.18,.56,'#526a7d');
@@ -267,7 +320,7 @@ function transitView(rot=.28,scale=10.5,cy=.73){
  let w=sceneCan.clientWidth,h=sceneCan.clientHeight,r=renderer(sceneCan,rot,Math.min(w/scale,h/6.3),h*cy,.48);
  const bg=r.ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#dcecef');bg.addColorStop(1,'#d5e4cb');r.ctx.fillStyle=bg;r.ctx.fillRect(0,0,w,h);return r;
 }
-function currentSpeaker(){return page<active.lines.length?active.lines[page][3]:-1}
+function currentSpeaker(){return active.lines[page]?.[3]??-1}
 function standingTraveler(r,x,z,role){
  const shirt=['#cf865e','#5b8e9a','#627b73'][role%3],skin=['#f2c69c','#e8b58f','#e9b88f'][role%3],hair='#53433b';
  for(let k of [-1,1]){r.box(x+k*.13-.105,0,z-.13,.21,.73,.26,'#455c69');r.box(x+k*.13-.12,0,z-.03,.24,.13,.35,'#d6ded9')}
