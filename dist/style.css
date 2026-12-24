@@ -55,3 +55,69 @@
 @keyframes answer-shake{0%,100%{transform:translateX(0)}18%,55%{transform:translateX(-6px)}36%,72%{transform:translateX(6px)}}
 @keyframes answer-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.015)}}
 @media(prefers-reduced-motion:reduce){.option.answer-shake,.option.answer-pop{animation:none}}
+
+/* Fixed landscape teaching canvas: the left stage and right lesson remain side by side. */
+body.lesson-mode{overflow:hidden}
+body.lesson-mode>header{height:58px;padding:0 18px}
+body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radius:10px}
+#lesson:not([hidden]){width:100%;max-width:none;height:calc(100dvh - 58px);min-height:0;padding:10px 16px 12px;margin:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#lesson .lessonbar{margin:0;flex:0 0 auto;flex-wrap:nowrap;gap:12px;min-width:0}
+#lesson .lesson-title{min-width:0;flex:1}
+#lesson .lesson-title b{font-size:clamp(16px,1.8vw,22px)}
+#lesson .controls{flex:0 1 auto;width:auto;flex-wrap:wrap;justify-content:flex-end}
+#lesson .chapterbar{flex:none;margin:0;max-width:none;padding:6px 12px;gap:10px}
+#lesson .chapterbar select{padding:6px 8px}
+#lesson .lesson-grid{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);flex:1;min-height:0;gap:12px}
+#lesson .stage{height:100%;min-height:0;min-width:0;border-radius:20px;position:relative;isolation:isolate}
+#lesson .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#lesson .stage-caption{top:12px;left:12px;right:12px;justify-content:flex-start;z-index:2}
+#lesson .stage-caption #sceneTag{max-width:48%;text-align:left;padding:7px 10px;background:#fffef5e8}
+#lesson .story-panel{height:100%;min-height:0;min-width:0;overflow:hidden;padding:clamp(12px,1.5vw,24px);border-radius:20px;box-shadow:none}
+#lesson .story-panel #content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start;padding:8px 3px 10px;scrollbar-width:thin}
+#lesson .story-panel #content:has(.dialogue-trigger){justify-content:safe center}
+#lesson .story-top,#lesson .steps,#lesson .pager{flex:none}
+#lesson .steps{margin:10px 0 12px}
+#lesson .steps button{height:9px;min-width:0}
+#lesson .pager{margin-top:9px;padding-top:10px}
+#lesson .pager button{padding:9px 12px;font-size:clamp(13px,1.25vw,16px)}
+#lesson .speaker-name{margin-bottom:12px}
+#lesson .dialogue-trigger{width:100%;min-width:0;padding:10px 4px;text-align:left;border:1px solid transparent;background:transparent;border-radius:13px;font-weight:inherit;color:inherit;transform:none}
+#lesson .dialogue-trigger:hover{background:#eef4eb;border-color:#dce8d9;transform:none}
+#lesson .dialogue-trigger:active{background:#e0efdf}
+#lesson .dialogue-trigger .zh{font-size:clamp(22px,2.35vw,38px)}
+#lesson .dialogue-trigger .py{font-size:clamp(15px,1.45vw,22px)}
+#lesson .dialogue-trigger .en{font-size:clamp(15px,1.35vw,20px)}
+#lesson .audio-row{margin-top:14px}
+#lesson .grammar h2,#lesson .exercise h2{font-size:clamp(18px,1.9vw,26px)}
+#lesson .lesson-foot{flex:none;margin:0;min-height:26px}
+#lesson .lesson-foot button{padding:4px 9px}
+.speaker-arrow{position:absolute;z-index:4;width:clamp(28px,3.5vw,44px);height:clamp(34px,4.4vw,54px);transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 3px #19382f80)}
+.speaker-arrow span{display:block;width:100%;height:100%;background:#fff8d7;clip-path:polygon(24% 0,76% 0,76% 49%,100% 49%,50% 100%,0 49%,24% 49%);position:relative}
+.speaker-arrow span::after{content:'';position:absolute;inset:4px;background:#f1b947;clip-path:polygon(24% 0,76% 0,76% 49%,100% 49%,50% 100%,0 49%,24% 49%)}
+.speaker-arrow.bounce span{animation:speaker-bounce .65s ease-in-out 3}
+@keyframes speaker-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(prefers-reduced-motion:reduce){.speaker-arrow.bounce span{animation:none}}
+/* Portrait devices keep the landscape split; rotate for a larger view or swipe horizontally. */
+@media(max-width:760px) and (orientation:portrait){
+ body.lesson-mode{overflow-x:auto;overflow-y:hidden}
+ body.lesson-mode>header,#lesson:not([hidden]){min-width:760px}
+ #lesson .lessonbar{gap:7px}
+ #lesson .controls button{padding:6px 7px}
+ #lesson .chapterbar label{max-width:none;white-space:nowrap}
+}
+@media(max-height:600px) and (orientation:landscape){
+ body.lesson-mode>header{height:42px}
+ body.lesson-mode>header .brand small{display:none}
+ body.lesson-mode>header .logo{width:29px;height:29px;font-size:18px}
+ #lesson:not([hidden]){height:calc(100dvh - 42px);padding:5px 8px;gap:4px}
+ #lesson .lessonbar{gap:6px}#lesson .lesson-title small{font-size:10px}#lesson .lesson-title b{font-size:15px}
+ #lesson .controls button,#lesson .back{padding:5px 7px;font-size:12px}
+ #lesson .chapterbar{padding:3px 7px}
+ #lesson .chapterbar select{padding:3px 6px;font-size:12px}
+ #lesson .lesson-foot{display:none}
+ #lesson .story-panel{padding:10px}
+ #lesson .steps{margin:5px 0}
+ #lesson .pager{padding-top:5px;margin-top:5px}
+ #lesson .pager button{padding:5px 7px}
+ #lesson .stage-caption #sceneTag{padding:4px 7px}
+}

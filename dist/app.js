@@ -33,9 +33,9 @@ const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="au
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
-function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=0;answered=false;$('town').hidden=true;$('lesson').hidden=false;updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();setTimeout(drawScene,30)}
+function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=0;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();setTimeout(drawScene,30)}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
-function back(){stopSpeech();stopFeedbackSound();active=null;$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
+function back(){stopSpeech();stopFeedbackSound();active=null;hideSpeakerArrow();document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // One independent language control for every learning sentence.
@@ -82,18 +82,10 @@ function updateSceneLabels(){
  $('sceneNamePy').textContent=py;$('sceneName').textContent=zh;$('sceneNameEn').textContent=en+' · '+active.level;
  $('sceneTag').innerHTML=compactLabel(py,zh,en);
 }
-function updateStageLabels(n,line){
- const count=(page+1)+' / '+n;
- $('stagePage').innerHTML=page<n?compactLabel('Duìhuà '+count,'对话 '+count,'Dialogue '+count):page===n?compactLabel('Yǔyándiǎn','语言点','Grammar'):page===n+1?compactLabel('Liànxí','练习','Practice'):compactLabel('Wánchéng','完成','Complete');
- $('speaker').dataset.dialogue=String(page<n);
- if(page<n){const zh=active.role[line[3]], [py,en]=roleLabels[zh]||['',zh];$('speaker').innerHTML=compactLabel('Zhèngzài shuōhuà · '+py,'正在说话 · '+zh,'Speaking · '+en);}
- else $('speaker').replaceChildren();
-}
 function applyLanguageVisibility(){
  document.querySelectorAll('#lesson [data-language]').forEach(el=>{el.hidden=!show[el.dataset.language]});
  const none=!show.py&&!show.zh&&!show.en;
- for(const id of ['sceneTag','stagePage'])$(id).hidden=none;
- $('speaker').hidden=none||$('speaker').dataset.dialogue!=='true';
+ $('sceneTag').hidden=none;
  const role=document.querySelector('.speaker-name');if(role)role.hidden=none;
 }
 function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('#replay,.example-replay').forEach(b=>{b.textContent=b.id==='replay'?'🔊 重播':'🔊 朗读';b.removeAttribute('aria-busy')});const note=document.querySelector('.audio-note');if(note)note.textContent='普通话 · Mandarin'}
@@ -108,16 +100,16 @@ function readMandarin(text,button=null){
   else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
  });
 }
-function playLine(){if(!active||page>=active.lines.length)return;readMandarin(active.lines[page][0],$('replay'))}
+function playLine(){if(!active||page>=active.lines.length)return;pulseSpeakerArrow();readMandarin(active.lines[page][0],$('replay'))}
 function go(n){if(!active)return;let max=active.lines.length+2;page=Math.max(0,Math.min(max,n));answered=false;renderLesson();drawScene()}
-function renderLesson(){if(!active)return;stopSpeech();stopFeedbackSound();let n=active.lines.length,max=n+2;let line=active.lines[page];$('counter').textContent=(page+1)+' / '+(max+1);updateStageLabels(n,line);$('stepLabel').textContent=page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';$('steps').innerHTML='';for(let i=0;i<=max;i++){let b=document.createElement('button');b.className=i===page?'active':i<page?'done':'';b.title='第 '+(i+1)+' 页';b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b)}$('prev').disabled=page===0;$('next').textContent=page===max?(nextLesson()?'下一课 →':'返回小镇 →'):page===n+1?'完成课程 →':'下一页 →';$('next').disabled=page===n+1&&!answered;
+function renderLesson(){if(!active)return;stopSpeech();stopFeedbackSound();let n=active.lines.length,max=n+2;let line=active.lines[page];$('counter').textContent=(page+1)+' / '+(max+1);hideSpeakerArrow();$('stepLabel').textContent=page<n?'情景对话 · DIALOGUE':page===n?'语言点 · GRAMMAR':page===n+1?'学以致用 · PRACTICE':'完成 · COMPLETE';$('steps').innerHTML='';for(let i=0;i<=max;i++){let b=document.createElement('button');b.className=i===page?'active':i<page?'done':'';b.title='第 '+(i+1)+' 页';b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b)}$('prev').disabled=page===0;$('next').textContent=page===max?(nextLesson()?'下一课 →':'返回小镇 →'):page===n+1?'完成课程 →':'下一页 →';$('next').disabled=page===n+1&&!answered;
 let html='';
-if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div>'+triLine(line[0],line[1],line[2],'dialogue-line')+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
+if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
 else if(page===n){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n+1){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 else html='<div class="finish"><div class="big">🌟</div><h2>太棒了！</h2><p>你完成了'+active.zh+'的学习。<br>下一个地点等着你！</p></div>';
 $('content').innerHTML=html;applyLanguageVisibility();
-if(page<n){$('replay').onclick=playLine;if(show.auto)playLine()}
+if(page<n){$('replay').onclick=playLine;$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
 else if(page===n){document.querySelectorAll('.example-replay').forEach(b=>b.onclick=()=>readMandarin(b.dataset.speak,b))}
 else if(page===n+1){document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{
  let yes=Number(b.dataset.answer)===active.answer;
@@ -138,6 +130,24 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech
 document.addEventListener('keydown',e=>{if(active&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
 /* Spatial geometry renderer: 3D cuboids projected from a rotating orthographic camera. */
 const sceneCan=$('sceneCanvas');
+let speakerAnchor=null,arrowPageKey='';
+function hideSpeakerArrow(){speakerAnchor=null;arrowPageKey='';const a=$('speakerArrow');a.hidden=true;a.classList.remove('bounce')}
+function setSpeakerAnchor(point){speakerAnchor=point}
+function placeSpeakerArrow(){
+ const a=$('speakerArrow');
+ if(!active||page>=active.lines.length||!speakerAnchor){a.hidden=true;return}
+ const [x,y]=speakerAnchor,w=sceneCan.clientWidth,h=sceneCan.clientHeight;
+ a.style.left=Math.max(20,Math.min(w-20,x))+'px';
+ a.style.top=Math.max(42,Math.min(h-8,y-4))+'px';
+ a.hidden=false;
+ const key=active.id+':'+page;
+ if(arrowPageKey!==key){arrowPageKey=key;pulseSpeakerArrow()}
+}
+function pulseSpeakerArrow(){
+ const a=$('speakerArrow');if(a.hidden||!speakerAnchor)return;
+ a.classList.remove('bounce');void a.offsetWidth;a.classList.add('bounce');
+}
+
 function shade(hex,k){let c=parseInt(hex.slice(1),16);return '#'+[c>>16,(c>>8)&255,c&255].map(v=>Math.round(Math.min(255,v*k)).toString(16).padStart(2,'0')).join('')}
 function renderer(canvas,rot,scale,centerY,tilt=.56){
  let W=canvas.clientWidth,H=canvas.clientHeight, d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(W*d)||canvas.height!==Math.round(H*d)){canvas.width=Math.round(W*d);canvas.height=Math.round(H*d)}let ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);let shapes=[];
@@ -204,7 +214,7 @@ function drawAircraftCabin(){
  }
  const seatCols=[-3.30,-1.69,1.69,3.30],rows=[1.65,4.0,6.35,8.7,11.05];
  let speaker=page<active.lines.length?active.lines[page][3]:-1;
- function marker(x,y,z){let [u,v]=P(x,y,z),s=Math.max(4,f/(5.65+z)*.075);c.beginPath();c.moveTo(u,v-s);c.lineTo(u+s,v);c.lineTo(u,v+s);c.lineTo(u-s,v);c.closePath();c.fillStyle='#f5cb6c';c.fill();}
+ function marker(x,y,z){setSpeakerAnchor(P(x,y,z))}
  function seatBack(x,z){
    box(x-.65,0,z+.27,1.30,.18,.56,'#526a7d');
    box(x-.70,.55,z+.55,1.4,1.24,.22,'#476b8c');
@@ -236,9 +246,9 @@ function drawAircraftCabin(){
      box(x+k*.36-.09,.91,z-.37,.18,.15,.36,skin);
    }
    box(x-.075,1.69,z-.10,.15,.025,.018,'#a96159');
-   if(mark)marker(x,2.36,z-.12);
+   if(mark)marker(x,2.19,z-.12);
  }
- function attendant(z){let x=0;for(let k of [-1,1]){box(k*.13-.11,0,z-.04,.22,.76,.29,'#415970');box(k*.13-.13,0,z-.09,.26,.12,.38,'#344854')}box(-.30,.76,z-.03,.60,.65,.37,'#6d8e95');box(-.32,1.32,z-.05,.64,.16,.41,'#e9eadf');box(-.22,1.48,z-.05,.44,.49,.42,'#efc5a0');box(-.25,1.93,z-.08,.50,.17,.49,'#59483f');for(let k of [-1,1]){box(k*.39-.08,.83,z-.055,.16,.53,.22,'#6d8e95');box(k*.39-.07,.76,z-.09,.14,.12,.22,'#efc5a0');box(k*.105-.025,1.77,z-.07,.05,.05,.023,'#354149')}if(speaker===2)marker(x,2.30,z)}
+ function attendant(z){let x=0;for(let k of [-1,1]){box(k*.13-.11,0,z-.04,.22,.76,.29,'#415970');box(k*.13-.13,0,z-.09,.26,.12,.38,'#344854')}box(-.30,.76,z-.03,.60,.65,.37,'#6d8e95');box(-.32,1.32,z-.05,.64,.16,.41,'#e9eadf');box(-.22,1.48,z-.05,.44,.49,.42,'#efc5a0');box(-.25,1.93,z-.08,.50,.17,.49,'#59483f');for(let k of [-1,1]){box(k*.39-.08,.83,z-.055,.16,.53,.22,'#6d8e95');box(k*.39-.07,.76,z-.09,.14,.12,.22,'#efc5a0');box(k*.105-.025,1.77,z-.07,.05,.05,.023,'#354149')}if(speaker===2)marker(x,2.11,z)}
  // Distant rows first, then the main row. Each seat is a separate single chair.
  for(let j=rows.length-1;j>=0;j--){let z=rows[j];for(let x of seatCols)seatBack(x,z);
    if(j===0){passenger(seatCols[0],z,'#cf865e','#604739','#f2c69c',false,speaker===0);passenger(seatCols[1],z,'#5b8e9a','#493e36','#e8b58f',true,speaker===1);}
@@ -263,7 +273,7 @@ function standingTraveler(r,x,z,role){
  for(let k of [-1,1]){r.box(x+k*.13-.105,0,z-.13,.21,.73,.26,'#455c69');r.box(x+k*.13-.12,0,z-.03,.24,.13,.35,'#d6ded9')}
  r.box(x-.30,.71,z-.19,.60,.68,.40,shirt);r.box(x-.23,1.4,z-.20,.46,.53,.46,skin);r.box(x-.27,1.82,z-.25,.54,.19,.54,hair);
  for(let k of [-1,1]){r.box(x+k*.38-.08,.72,z-.14,.16,.59,.23,shirt);r.box(x+k*.38-.08,.67,z-.14,.16,.14,.23,skin);r.box(x+k*.13-.028,1.68,z+.265,.056,.055,.025,'#36444a')}
- if(currentSpeaker()===role)r.box(x-.10,2.16,z-.1,.20,.15,.20,'#f4c759');
+ if(currentSpeaker()===role)setSpeakerAnchor(r.project([x,2.07,z]));
 }
 function drawTaxiCabin(){
  const r=transitView(.31,10.8,.72),c=r.ctx;
@@ -295,7 +305,7 @@ function drawTaxiCabin(){
   for(let k of [-1,1]){let zz=z+k*.18-.115;r.box(x+.13,.76,zz,.60,.23,.23,'#455b69');r.box(x+.62,.39,zz,.23,.49,.23,'#455b69');r.box(x+.61,.31,zz,.41,.14,.26,'#e8eae0')}
   r.box(x-.36,.96,z-.27,.54,.65,.57,shirt);r.box(x-.27,1.62,z-.21,.46,.51,.46,skin);r.box(x-.30,2.04,z-.25,.54,.17,.54,hair);r.box(x-.31,1.80,z-.25,.15,.28,.53,hair);r.box(x+.14,1.88,z+.254,.065,.055,.025,'#374448');
   for(let k of [-1,1]){let zz=z+k*.34-.08;r.box(x-.10,1.05,zz,.33,.22,.16,shirt);r.box(x+.18,1.04,zz,.35,.14,.16,skin)}
-  if(currentSpeaker()===role)r.box(x-.13,2.32,z-.09,.20,.14,.22,'#f5cb6c');
+  if(currentSpeaker()===role)setSpeakerAnchor(r.project([x-.03,2.23,z]));
  }
  seat(-2.15,-1.38,2.77);seat(.87,-1.38);seat(.87,.18);
  seated(-2.05,-.76,1);seated(-2.05,.76,0);seated(.93,-.76,2);
@@ -353,7 +363,8 @@ function drawStreetLesson(){
  standingTraveler(r,-3.45,2.15,0);standingTraveler(r,1.95,2.19,1);if(active.id==='ep35')standingTraveler(r,-.60,1.30,2);r.flush();
 }
 
-function drawScene(){if(!active||$('lesson').hidden)return;if(active.placeId==='plane'){drawAircraftCabin();return;}if(active.placeId==='road'){drawTaxiCabin();return;}if(active.placeId==='subway'){drawMetroLesson();return;}if(active.placeId==='street'){drawStreetLesson();return;}let s={...active,id:active.placeId},w=sceneCan.clientWidth,h=sceneCan.clientHeight;if(!w||!h)return;let r=renderer(sceneCan,.38,Math.min(w/11.5,h/7.3),h*.75,.49);let ctx=r.ctx;ctx.fillStyle=s.color;ctx.fillRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#f6f4df');bg.addColorStop(1,'#d5e9db');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+function drawScene(){if(!active||$('lesson').hidden)return;speakerAnchor=null;drawSceneGeometry();placeSpeakerArrow()}
+function drawSceneGeometry(){if(active.placeId==='plane'){drawAircraftCabin();return;}if(active.placeId==='road'){drawTaxiCabin();return;}if(active.placeId==='subway'){drawMetroLesson();return;}if(active.placeId==='street'){drawStreetLesson();return;}let s={...active,id:active.placeId},w=sceneCan.clientWidth,h=sceneCan.clientHeight;if(!w||!h)return;let r=renderer(sceneCan,.38,Math.min(w/11.5,h/7.3),h*.75,.49);let ctx=r.ctx;ctx.fillStyle=s.color;ctx.fillRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#f6f4df');bg.addColorStop(1,'#d5e9db');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  if(s.id!=='mountain'){
  r.flat([[-5,0,-3.4],[5,0,-3.4],[5,0,3.4],[-5,0,3.4]],'#e5d3b4');r.flat([[-5,0,-3.4],[5,0,-3.4],[5,3.65,-3.4],[-5,3.65,-3.4]],s.color);r.flat([[-5,0,-3.4],[-5,0,3.4],[-5,3.65,3.4],[-5,3.65,-3.4]],shade(s.color,.87));
  for(let x=-4;x<5;x++)r.flat([[x,0,-3.4],[x+.025,0,-3.4],[x+.025,0,3.4],[x,0,3.4]],'#d0bb9d');
@@ -406,9 +417,17 @@ function drawScene(){if(!active||$('lesson').hidden)return;if(active.placeId==='
   function pine(x,z,k){r.box(x-.065*k,0,z-.065*k,.13*k,1.4*k,.13*k,'#8d7555');for(let i=0;i<3;i++){let y=.5*k+i*.42*k,q=(.56-i*.10)*k,t=[x,y+.85*k,z];r.poly([[x-q,y,z-q],[x+q,y,z-q],t],'#527f66');r.poly([[x+q,y,z-q],[x+q,y,z+q],t],'#638e6c');r.poly([[x+q,y,z+q],[x-q,y,z+q],t],'#77a278');r.poly([[x-q,y,z+q],[x-q,y,z-q],t],'#5c896d')}}
   for(const [x,z,k] of (summit||viewpoint?[[-4.6,-.7,.85],[4.45,1.5,.8]]:[[-4.4,-1.6,1.12],[-4.8,1.8,.8],[4.6,.8,.85],[3.55,-2.1,.7]]))pine(x,z,k);
  }
- function person(x,z,shirt,hair,skin,sign){r.box(x-.23,0,z-.14,.2,.67,.29,'#475c65');r.box(x+.05,0,z-.14,.2,.67,.29,'#475c65');r.box(x-.3,.67,z-.2,.61,.76,.42,shirt);r.box(x-.47,.65,z-.145,.16,.65,.22,shirt);r.box(x+.32,.65,z-.145,.16,.65,.22,shirt);r.box(x-.22,1.43,z-.21,.46,.54,.44,skin);r.box(x-.27,1.87,z-.25,.55,.19,.52,hair);r.box(x-.26,1.64,z-.25,.11,.29,.51,hair);r.box(x-.11,1.66,z+.24,.055,.05,.025,'#35434d');r.box(x+.1,1.66,z+.24,.055,.05,.025,'#35434d');if(sign)r.box(x-.13,2.18,z-.1,.26,.13,.22,'#f5cb6c')}
- let speaker=page<s.lines.length?s.lines[page][3]:-1;
- person(-1.72,1.1,'#cf865e','#624737','#f2c69c',speaker>=0&&speaker%2===0);person(1.72,1.08,'#5b8e9a','#493e36','#e8b58f',speaker>=0&&speaker%2===1);r.flush();
+ function person(x,z,shirt,hair,skin,sign){r.box(x-.23,0,z-.14,.2,.67,.29,'#475c65');r.box(x+.05,0,z-.14,.2,.67,.29,'#475c65');r.box(x-.3,.67,z-.2,.61,.76,.42,shirt);r.box(x-.47,.65,z-.145,.16,.65,.22,shirt);r.box(x+.32,.65,z-.145,.16,.65,.22,shirt);r.box(x-.22,1.43,z-.21,.46,.54,.44,skin);r.box(x-.27,1.87,z-.25,.55,.19,.52,hair);r.box(x-.26,1.64,z-.25,.11,.29,.51,hair);r.box(x-.11,1.66,z+.24,.055,.05,.025,'#35434d');r.box(x+.1,1.66,z+.24,.055,.05,.025,'#35434d');if(sign)setSpeakerAnchor(r.project([x,2.12,z]))}
+ let speaker=currentSpeaker();
+ const cast=[...new Set(s.lines.map(line=>line[3]))].filter(role=>active.role[role]!=='旁白').sort((a,b)=>a-b);
+ const shirts=['#cf865e','#5b8e9a','#667e72','#a589ac'],hairs=['#624737','#493e36','#53433b','#493e36'],skins=['#f2c69c','#e8b58f','#e9b88f','#eec49c'];
+ const spread=cast.length===2?3.44:cast.length===3?2.56:2.12;
+ cast.forEach((role,i)=>{
+   let x=(i-(cast.length-1)/2)*spread,z=cast.length>2&&i%2===1?.55:1.25;
+   person(x,z,shirts[role%4],hairs[role%4],skins[role%4],speaker===role);
+ });
+ r.flush();
  if(s.id==='mountain'&&active.id==='ep52')r.label('山顶', [3.15,1.55,-1.48],'#624f39',13);if(s.id==='school')r.label('你好！', [0,2.15,-2.82],'#f7f0d6',22);
 }
 window.addEventListener('resize',()=>{drawScene()});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(active&&!$('lesson').hidden)drawScene()}).observe(sceneCan);
