@@ -1,0 +1,23 @@
+body:not(.lesson-mode)>header {background:#fffaf0;padding:0 24px;color:#324d47;border-bottom:3px solid #eedcba;box-shadow:0 2px 9px #41463326;z-index:2;position:relative}
+body:not(.lesson-mode) .logo{background:#da6046;border:2px solid #ffdfac;border-radius:38% 44% 37% 47%;transform:rotate(-5deg);box-shadow:0 3px #a34f3d;font-family:serif}
+body:not(.lesson-mode) .brand small{color:#947456;letter-spacing:1.5px}
+#world-labels{z-index:1}
+.world-top,.world-bottom,.world-actions,.minimap-card{z-index:2}
+#destination-panel{z-index:5}
+#town .world-label{border:2px solid #fffdf3;box-shadow:0 3px 0 #b9895d,0 7px 12px #442f3640;color:#4a3d33;background:#fff7df;padding:5px 11px;border-radius:14px;text-align:left;line-height:1.24;gap:7px}
+#town .world-label:hover{background:#ffe5a6}
+#town .world-label small{color:#876043;font-weight:650}
+#town .world-label:after{box-shadow:2px 2px #b9895d;bottom:-6px}
+#town .profile-card,#town .minimap-card,#movePad button,.world-actions button{background:#fffaf0f5;border:2px solid #fffdf3;box-shadow:0 3px 0 #ad8566,0 6px 13px #4d3a3030;color:#63472e}
+#town .profile-card{min-width:0;cursor:pointer;padding:6px 10px 6px 6px;border-radius:40px;gap:8px}
+#town .profile-card small{display:none}
+#town .profile-card canvas{border-radius:50%;background:#f3d193;border:2px solid #e8b476}
+#town .profile-card button{border-radius:50%;background:#f7e7cb;color:#875535}
+#town .minimap-card{border-radius:19px}
+#town .map-toggle{background:#296962;border:2px solid ivory;box-shadow:0 3px 0 #1b4743;color:#fff8e1;border-radius:22px;padding:8px 20px}
+#town .world-actions button,#movePad button{border-radius:50%}
+#town .world-actions button:hover,#movePad button.held{background:#ffdf9b}
+#town .world-actions{gap:9px}
+@media(max-width:720px){body:not(.lesson-mode)>header{padding:0 11px}#town .map-toggle{padding:7px 13px}#town .profile-card{padding:4px 7px 4px 4px}#town .world-label{padding:4px 6px;gap:3px}}
+@media(max-height:550px){#town .world-actions{top:auto;bottom:14px;flex-direction:row}}
+#town .legend-dot{background:#e14333}#town .legend-square{background:#bc684d}

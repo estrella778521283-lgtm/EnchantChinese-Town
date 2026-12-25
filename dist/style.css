@@ -152,3 +152,88 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
  .word-face{padding:0}
  .usage-heading{margin:14px 0 8px;padding-top:10px}
 }
+#lesson .stage-caption{display:none}#lesson .stage{overflow:hidden}
+#lesson .stage{container-type:size}
+.drinkBoard{--u:min(1cqw,1.12cqh);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;background:linear-gradient(112deg,#324d40,#152e28);border:calc(.78 * var(--u)) ridge #b57b40;box-shadow:0 .45em .85em #28130466,inset 0 0 0 1px #fddc9466,inset 0 0 20px #112720;color:#fff5d8;padding:calc(.65 * var(--u)) calc(1.35 * var(--u));border-radius:4px;text-align:left;font:500 calc(1.87 * var(--u))/1.18 Georgia,serif;letter-spacing:.01em}
+#cafeBoard{position:absolute;top:3.5%;left:23.5%;width:45%;height:31%;cursor:zoom-in;z-index:2;margin:0;transition:filter .2s}
+#cafeBoard:hover{filter:brightness(1.1);transform:none}
+.drinkBoard .drink{display:flex;align-items:center;justify-content:space-between;gap:.3em;padding:.2em .45em}
+.drinkBoard .drink:nth-child(-n+2){border-bottom:1px dashed #efddaa80}
+.drinkBoard .drink:nth-child(odd){border-right:1px solid #efddaa63;padding-right:1em}
+.drinkBoard .drink:nth-child(even){padding-left:1em}
+.drinkBoard [data-language]{display:block;white-space:nowrap}
+.drinkBoard [data-language=py]{color:#ffda99}
+.drinkBoard strong{font:700 1.47em/1.25 "Songti SC","SimSun",serif;letter-spacing:.09em}
+.drinkBoard b{font-size:1.58em;color:#ffda99;font-variant-numeric:tabular-nums}
+/* Course contents stay inside the landscape lesson panel. */
+#lesson .story-top{gap:8px}
+#lesson .story-top .eyebrow{flex:1;letter-spacing:.08em;font-size:clamp(11px,1vw,14px)}
+#lesson #lessonMenu{background:#e9f1e5;padding:6px 11px;font-size:14px;font-weight:650;flex:none;border:1px solid #d3e0cd}
+#lesson .is-directory .story-top{padding:8px 3px 16px;border-bottom:1px solid #e4e9dc;margin-bottom:7px}
+#lesson .is-directory .eyebrow{font-size:clamp(15px,1.35vw,20px);color:var(--ink);letter-spacing:.055em}
+#lesson .is-directory #content{container-type:size;padding:0 2px}
+.lesson-sections{display:grid;grid-template-rows:repeat(4,minmax(94px,1fr));gap:clamp(6px,2cqh,16px);height:100%;padding:9px 0}
+.lesson-sections button{width:100%;min-width:0;min-height:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;padding:clamp(6px,2.8cqw,20px);gap:clamp(6px,3.6cqw,22px);background:#fffefa;border:1px solid #dce5d8;border-radius:16px;font-weight:500;color:#234535;box-shadow:0 2px 4px #2a472808;transition:background .15s,border-color .15s}
+.lesson-sections button:hover,.lesson-sections button:focus-visible{background:#f3f8ee;border-color:#77a37d;transform:none}
+.section-icon{background:#e5f0e1;color:#36654a;border-radius:30%;width:clamp(30px,13cqw,62px);aspect-ratio:1;display:grid;place-items:center}
+.section-icon svg{width:54%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.lesson-sections button:nth-child(2) .section-icon{background:#f8ecd6;color:#946128}
+.lesson-sections button:nth-child(3) .section-icon{background:#e5edf8;color:#486793}
+.lesson-sections button:nth-child(4) .section-icon{background:#f7e7df;color:#a85839}
+#lesson .section-name{align-items:flex-start;gap:2px;min-width:0}
+#lesson .section-name .zh{font-size:clamp(16px,5.2cqw,24px);font-weight:700;line-height:1.3;letter-spacing:.04em}
+#lesson .section-name .py,#lesson .section-name .en{font-size:clamp(12px,3.7cqw,17px);line-height:1.26;letter-spacing:0;color:#53765d}
+#lesson .section-name .en{color:#667569;font-weight:450}
+.section-no{font:italic 600 clamp(18px,6cqw,30px) Georgia,serif;color:#89977d}
+@container (max-height:410px){.lesson-sections{grid-template-rows:repeat(4,minmax(74px,1fr));gap:5px;padding:4px 0}.lesson-sections button{padding:4px 8px;border-radius:10px}#lesson .section-name .zh{font-size:16px}#lesson .section-name .py,#lesson .section-name .en{font-size:12px}}
+@media (max-height:600px){#lesson .is-directory .story-top{padding:0 0 4px;margin:0}#lesson .story-top .eyebrow{font-size:11px}#lesson #lessonMenu{font-size:12px;padding:3px 7px}}
+/* Café wall board and teacher editor */
+#lesson .drinkBoard[hidden],#lesson .drinkBoard [hidden]{display:none!important}
+.drinkBoard{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drinkBoard .drink{min-width:0}
+.drinkName{flex:1;min-width:0}
+.drinkBoard b{display:block;white-space:nowrap;max-width:47%;flex:none}
+#cafeZoom{margin:auto;width:max-content;max-width:96vw;max-height:96dvh;padding:0;overflow:auto;background:transparent;border:0;box-shadow:none;border-radius:12px}
+#cafeZoom::backdrop{background:#0f211ac7}
+#cafeZoom .drinkBoard{--u:min(1.9vw,3.06dvh,16px);width:min(89vw,145dvh,740px);height:min(60vw,71dvh,490px)}
+.menuTools,.menuActions,#editMenu{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.menuTools{margin-bottom:10px}
+.menuTools button{background:#fffaf0;min-height:40px;border:0;font-size:16px}
+#closeBoard{border-radius:50%;padding:0;width:40px;font:26px/1 sans-serif}
+#menuForm{border-radius:16px;background:#fffefa;width:min(830px,94vw);max-height:93dvh;overflow:auto;padding:clamp(16px,3vw,28px);color:#18392e}
+#menuForm h2{margin:0;font-size:23px}
+#menuForm p{margin:6px 0 18px;font-size:16px;line-height:1.5;color:#496456}
+#menuForm #menuError{color:#a02b18;margin-top:12px}
+.menuFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,.50fr) minmax(0,1.23fr);align-items:center;gap:12px;margin-top:12px}
+.menuHead{font-size:15px;font-weight:650}
+.menuFields label{font-size:0;min-width:0}
+.menuFields input{font:400 16px/1.4 system-ui,sans-serif;padding:10px 9px;color:#193a30;background:#fff;width:100%;border:1px solid #c1d0c1;border-radius:9px}
+.menuFields input:focus{outline:2px solid #337053;outline-offset:1px}
+.menuActions{padding-top:16px;border-top:1px solid #dce3d7;margin-top:22px;flex-wrap:wrap}
+.menuActions button{font-size:16px}
+#defaultMenu{margin-right:auto;border:none;background:none;color:#4f6858;padding-inline:0}
+@media(max-width:620px){
+ .menuHead{display:none}
+ #menuInputs .menuFields{grid-template-columns:minmax(0,1fr) 104px;padding-bottom:12px;border-bottom:1px solid #e1e7db;gap:8px}
+ .menuFields label{font-size:14px}
+ .menuFields input{margin-top:3px}
+ .menuActions{margin-top:0;border:0;gap:6px}
+ .menuActions button{font-size:14px;padding:9px}
+}
+@media(max-height:500px){
+ #menuForm{padding:12px 18px}
+ #menuForm h2{font-size:18px}
+ #menuForm p{margin:2px 0 6px;font-size:14px}
+ .menuFields{margin-top:6px}
+ .menuFields input{padding:4px 7px}
+ .menuActions{margin-top:10px;padding-top:8px}
+}
+.menuPreview{display:grid;gap:2px;min-width:0;font-size:16px;line-height:1.32;overflow-wrap:anywhere;padding:0 6px}
+.menuPreview span:first-child{color:#356a4e;font-weight:600}
+.menuPreview span+span{color:#4d6055}
+.menuPreview.unknown span+span{color:#99491c;font-size:14px}
+#menuForm .menuHead{color:#486350;border-bottom:1px solid #dce3d7;padding-bottom:9px}
+@media(max-width:620px){
+ .menuPreview{grid-column:1/-1;padding:0;font-size:15px}
+ .menuFields input{padding:8px}
+}
