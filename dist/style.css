@@ -237,6 +237,32 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
  .menuPreview{grid-column:1/-1;padding:0;font-size:15px}
  .menuFields input{padding:8px}
 }
+
+#mapSelect{cursor:pointer;max-width:7.4em;border:1px solid #92b096;border-radius:11px;padding:.52em .35em;background:#e5f0df;color:#204735;font:inherit;font-weight:650}
+#mapSelect:focus-visible{outline:3px solid #e8b950}
+#toggleSfx[aria-pressed=true]{background:#d9efdc}
+#toggleSfx:after{content:" · 关"}#toggleSfx[aria-pressed=true]:after{content:" · 开"}
+#menuView{background:#faf7ee;padding:16px;border-radius:16px;width:min(780px,94vw);color:#244437}
+#cafeZoom #largeMenu{width:100%;height:auto;max-height:43dvh;overflow:auto;grid-template-rows:none;grid-auto-rows:auto;--u:clamp(6px,1.04vw,10px);padding:.4em}
+#largeMenu .drink{background:none;border:1px solid transparent;color:#fff9e9;border-radius:7px;font:inherit;padding:.52em .65em;min-height:4.3em;text-align:left}
+#largeMenu .drink[aria-pressed=true]{background:#ffffff18;border-color:#f8d697}
+#largeMenu .drink:hover{transform:none;background:#ffffff24}
+#orderPanel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px;font-size:14px}
+#orderPanel select{display:block;margin-top:4px;width:100%;padding:9px;border:1px solid #becdc0;background:white;color:#284635;border-radius:8px;font-size:15px}
+#orderPanel button{align-self:center;justify-self:end}
+.orderLine{grid-column:1/3;display:grid;line-height:1.45;font-size:15px;overflow-wrap:anywhere}
+.orderLine strong{font-size:19px}.orderLine b{color:#934c2d;font-size:18px}
+#menuForm .menuFields{grid-template-columns:1fr minmax(84px,.55fr) 1.25fr 36px;gap:8px}
+#menuForm .menuFields button{padding:5px}#addDrink{margin-top:16px}
+.moreDrinks{position:absolute;bottom:-1.15em;right:-.55em;background:#ffde98;color:#493322;padding:.22em .4em;border-radius:10px}
+@media(max-width:870px),(max-height:550px){#mapSelect{font-size:12px;padding:.36em .3em}#lesson .controls{gap:4px}#lesson .lesson-title small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:600px){#lesson .controls{max-width:54%}#orderPanel{gap:8px}#orderPanel select{font-size:12px;padding:4px}#menuForm .menuFields{grid-template-columns:minmax(0,1fr) 75px 34px}#menuForm .menuPreview{grid-column:1/-1;grid-row:2}#menuForm .menuHead span:last-child{display:none}}
+
+
+#cafeBoard.pair-order{height:22%;top:1.3%;--u:min(.9cqw,.88cqh)}
+
+#cafeBoard.tea-order{top:var(--teaTop,1.5%);width:min(67%,var(--teaWidth,52%));left:50%;translate:-50% 0;height:var(--teaHeight,25%);--u:min(.97cqw,.99cqh)}
+#cafeBoard.tea-order [data-language=py]{font-family:system-ui,sans-serif}
 /* Voice configuration dialog */
 .voice-dialog{max-width:520px;max-height:88vh;overflow:auto}
 .voice-dialog h2{margin:0 0 8px;font-size:22px}

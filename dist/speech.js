@@ -6,7 +6,12 @@
  const DEFAULT_ROLE_GENDER={
   '店员':'m','顾客':'f','学生':'f','朋友':'m','王老师':'f','大明':'m',
   '小林':'f','小安':'m','游客':'m','路人':'f','工作人员':'f','旅客':'m',
-  '男生':'m','女生':'f','旁白':'f','医生':'m','患者':'f','空乘':'f','前台':'f'
+  '男生':'m','女生':'f','旁白':'f','医生':'m','患者':'f','空乘':'f','前台':'f',
+  '护士':'f','司机':'m','咖啡师':'m','机场地勤':'f',
+  '商场咨询员':'f','服装导购':'f','拼豆老师':'f','试衣间店员':'m',
+  '奶茶店员':'m','水果店员':'f','便利店店员':'m','面包师':'f',
+  '早餐店老板':'m','餐厅收银员':'f','酒店前台':'m','地铁站务员':'m',
+  '药师':'f','安检员':'f','水果店收银员':'m'
  };
  const DEFAULTS={source:'neural',mode:'role',rate:1,roleGender:{}};
  let opts=load(),currentAudio=null,current=null,version=0,voices=[],watchdog=null;
@@ -49,7 +54,7 @@
   refresh();
   const zh=voices.filter(v=>/^(zh[-_](CN|SG|HK|MO)|cmn|zh)([-_]|$)/i.test(v.lang));
   const female=/(xiaoxiao|xiaoyi|huihui|yaoyao|tingting|lili|mei|female|女)/i;
-  const male=/(yunxi|yunyang|yunjian|kangkang|male|男)/i;
+  const male=/(yunxi|yunyang|yunjian|kangkang|\bmale\b|男)/i;
   const pick=re=>zh.find(v=>re.test(v.name)&&v.localService)||zh.find(v=>re.test(v.name));
   if(gender==='f')return pick(female)||zh.find(v=>v.localService)||zh[0]||null;
   if(gender==='m')return pick(male)||zh.find(v=>v.localService)||zh[0]||null;
@@ -80,14 +85,15 @@
     if(fallbackTriggered||token!==version)return;
     fallbackTriggered=true;
     audio.onplaying=audio.onended=audio.onerror=null;
+    audio.pause();
     currentAudio=null;clearWatchdog();
     speakFallback(str,gender,token,notify);
    };
-   const markPlaying=()=>{if(playingNotified||token!==version)return;playingNotified=true;clearWatchdog();notify('playing')};
+   const markPlaying=()=>{if(fallbackTriggered||playingNotified||token!==version)return;playingNotified=true;clearWatchdog();notify('playing')};
    audio.onplaying=markPlaying;
    audio.onended=()=>{if(token===version){currentAudio=null;clearWatchdog();notify('idle')}};
    audio.onerror=()=>{if(token===version)fallbackOnce()};
-   watchdog=setTimeout(()=>{if(token===version&&audio.paused){fallbackTriggered=true;stop();speakFallback(str,gender,version+1,notify)}},4000);
+   watchdog=setTimeout(()=>{if(!playingNotified)fallbackOnce()},4000);
    audio.play().then(markPlaying).catch(()=>{if(token===version)fallbackOnce()});
    return true;
   }

@@ -16,7 +16,7 @@ function stroke(k,l){g.lineWidth=l;g.strokeStyle=k;g.stroke()}
 const plants=[],props=[],flowerColors=['#ffeeac','#ff9589','#fff9ec','#f77690','#ffb058'];
 const tree=(x,z,s=1,p=0)=>plants.push({x,z,s,p,variant:Math.floor(rnd()*3)});
 function street(x,z,kind,s=1){props.push({x,z,kind,s})}
-const show=new Set(['cafe','bakery','restaurant','mall','library','school','hotel','apartment','hospital','airport','subway']);
+const show=new Set(['fruit','mart','breakfast','bubble','cafe','bakery','restaurant','mall','library','school','hotel','apartment','hospital','airport','subway']);
 const tex=window.innerWidth<740?20:32,ground=paint(surface(120*tex,122*tex),()=>{
  g.scale(tex,tex);g.translate(60,70);box(-61,-71,122,125,'#a7d37a');
  for(let i=0;i<13000;i++)dot(rnd()*120-60,rnd()*122-70,rnd()*1.7,choose(['#dff48229','#65a96c1f','#77b1711e']),rnd()*.84);
@@ -143,9 +143,13 @@ function human(a,phase,dir,moving,blink){
 function portrait(c,a,head){paint(c,()=>{g.clearRect(0,0,c.width,c.height);let s=head?c.width/84:Math.min(c.height/163,c.width/102);g.translate(c.width/2,head?c.height*1.79:c.height*.93);g.scale(s,s);human(a,0,.22,false,false)})}
 
 const schemes={
+ fruit:['#bc5341','#803425','#fff0b6','水  果  店','#ba463a'],
+ bubble:['#c86887','#8b4468','#ffe7d9','奶  茶  店','#c06689'],
+ mart:['#348770','#185a52','#ffeab4','便  利  店','#44a883'],
+ breakfast:['#b34f32','#7f3028','#ffe0ad','早  餐  店','#c8572f'],
  cafe:['#397970','#195450','#fce4b3','CAFÉ','#249382'],
  bakery:['#ca633d','#913c32','#ffdfa5','BAKERY','#ec7d4a'],
- restaurant:['#41485c','#2a303e','#edb77d','面  馆','#bb3833'],
+ restaurant:['#41485c','#2a303e','#edb77d','火  锅  店','#bb3833'],
  apartment:['#ba5d4d','#7c4440','#f7d4a6','青  春  里','#57937e'],
  library:['#457794','#2c4963','#ffedbe','图  书  馆','#487892'],
  hospital:['#499c99','#346670','#fff9e9','医  院','#388883'],
@@ -171,7 +175,7 @@ function emblem(b,x,y,r,c){
  else if(b.id==='bakery'){dot(0,0,28,'#ffdc82',15,-.32);for(let i of [-12,0,12])dot(i,-4-i*.32,3,'#ad5736',8,-.38)}
  else if(b.id==='hospital'){box(-25,-8,50,16,'#fff5dc');box(-8,-25,16,50,'#fff5dc')}
  else if(b.id==='library'){for(let i of [-1,1]){box(i===1?2:-28,-19,26,36,'#fff6db',3);for(let j of [-10,-3,4])line(i*5,j,i*23,j,c,2)}}
- else label(b.id==='hotel'?'H':b.id==='mall'?'花':b.id==='restaurant'?'面':'✦',0,0,44,'#fff8e5',48);
+ else label(({fruit:'果',bubble:'茶',mart:'便',breakfast:'早'})[b.id]|| (b.id==='hotel'?'H':b.id==='mall'?'花':b.id==='restaurant'?'锅':'✦'),0,0,44,'#fff8e5',48);
  g.restore()
 }
 function facade(b,w,h,front){

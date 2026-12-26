@@ -31,6 +31,8 @@ function placeLessons(id){return allLessons.filter(l=>l.placeId===id)}
 function placeCompleted(id){return placeLessons(id).every(l=>done.includes(l.id))}
 function completedCount(){return allLessons.filter(l=>done.includes(l.id)).length}
 function nextLesson(){const ls=placeLessons(active.placeId);return ls[ls.findIndex(l=>l.id===active.id)+1]}
+buildPlaces(scenes,allLessons,lessonWords,practiceText);
+assignTownStaff(allLessons);
 const $=id=>document.getElementById(id);
 let done;try{done=JSON.parse(localStorage.getItem('ec-done')||'[]')}catch{done=[]}
 let active=null,page=0,answered=false,show={py:true,zh:true,en:true,auto:true,sfx:true};
@@ -38,7 +40,7 @@ const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="au
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
-function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
+function openLesson(s){stopSpeech();stopFeedbackSound();hideSpeakerArrow();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+(rooms[l.room]&&ls.length>1&&(l.room!==l.placeId||l.room==='cafe')&&rooms[l.room][1]!==l.title?rooms[l.room][1]+' · ':'')+(l.episode.startsWith('第')?l.episode+' · ':'')+l.title;return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
 function back(){stopSpeech();stopFeedbackSound();active=null;hideSpeakerArrow();document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();$('voiceBtn').onclick=()=>{initVoiceUI.paint();$('voiceDialog').showModal()};$('closeVoice').onclick=()=>$('voiceDialog').close();
@@ -64,28 +66,49 @@ const locationLabels={
  street:['Jiēdào','街道','Street']
 };
 const roleLabels={
- '店员':['Diànyuán','Shop Assistant'],'顾客':['Gùkè','Customer'],'学生':['Xuésheng','Student'],
+ ...Object.fromEntries(townStaff.map(c=>[c.zh,[c.py,c.en]])),
+ '司机':['Sījī','Driver'],'护士':['Hùshi','Nurse'],'药师':['Yàoshī','Pharmacist'],
+ '顾客':['Gùkè','Customer'],'学生':['Xuésheng','Student'],
  '朋友':['Péngyou','Friend'],'王老师':['Wáng lǎoshī','Teacher Wang'],'大明':['Dàmíng','Daming'],
  '小林':['Xiǎolín','Xiaolin'],'小安':['Xiǎo’ān','Xiao’an'],'游客':['Yóukè','Tourist'],
- '路人':['Lùrén','Passerby'],'工作人员':['Gōngzuò rényuán','Staff Member'],'旅客':['Lǚkè','Passenger'],
- '前台':['Qiántái','Receptionist'],'医生':['Yīshēng','Doctor'],'患者':['Huànzhě','Patient'],
+ '路人':['Lùrén','Passerby'],'旅客':['Lǚkè','Passenger'],
+ '医生':['Yīshēng','Doctor'],'患者':['Huànzhě','Patient'],
  '女生':['Nǚshēng','Female Speaker'],'男生':['Nánshēng','Male Speaker'],'旁白':['Pángbái','Narrator'],
  '空乘':['Kōngchéng','Flight Attendant']
 };
-function sceneLabel(){
- if(active.placeId==='road')return ['Chūzūchē chēxiāng','出租车车厢','Inside the Taxi'];
- if(active.placeId==='subway')return active.id==='ep21'?['Dìtiě chēxiāng','地铁车厢','Metro Train']:active.id==='ep22'?['Dìtiě chūkǒu','地铁出口','Metro Exit']:['Dìtiě rùkǒu','地铁入口','Metro Entrance'];
- if(active.placeId==='street'&&active.id==='ep35')return ['Chūzūchē hòubèixiāng','出租车后备箱','Taxi Trunk'];
- if(active.placeId==='mountain')return active.id==='ep52'?['Shāndǐng','山顶','Summit']:active.id==='ep51'?['Guānjǐngtái','观景台','Viewpoint']:['Bànshānyāo','半山腰','Mountain Trail'];
- if(active.placeId==='apartment'&&['ep19','ep47'].includes(active.id))return ['Gōngyù kètīng','公寓客厅','Living Room'];
- return locationLabels[active.placeId];
+function sceneLabel(){return rooms[active.room]||locationLabels[active.placeId]}
+function setupMap(){
+ const map=$('mapSelect');
+ const groups=['cafe bubble bakery breakfast restaurant fruit mart mall','school library track pool','apartment hospital hotel','street road subway airport plane','river mountain'];
+ const names=['餐饮与购物','校园','生活','交通与旅行','自然'];
+ groups.forEach((ids,i)=>{
+  const group=document.createElement('optgroup');group.label=names[i];
+  for(const id of ids.split(' ')){
+   const site=scenes.find(p=>p.id===id), lessons=placeLessons(id);
+   for(const room of new Set(lessons.map(l=>l.room))){
+    const label=rooms[room]||locationLabels[id];
+    const prefix=site.zh===label[1]||site.zh.startsWith(label[1])||label[1].startsWith(site.zh)?'':site.zh+' · ';
+    const o=new Option(prefix+label[1]+'  /  '+label[2],lessons.find(l=>l.room===room).id);
+    group.append(o);
+   }
+  }
+  map.append(group)
+ });
+ map.onchange=()=>{
+  const first=allLessons.find(l=>l.id===map.value);
+  map.value='';if(!first)return;
+  const l=placeLessons(first.placeId).find(x=>x.room===first.room&&!done.includes(x.id))||first;
+  window.jumpToLesson(l)
+ }
 }
+setupMap();
 function compactLabel(py,zh,en){
  return [['py',py],['zh',zh],['en',en]].map(([lang,value])=>'<span class="label-line '+lang+'" data-language="'+lang+'"'+(!show[lang]?' hidden':'')+'>'+escapeHtml(value)+'</span>').join('');
 }
-setupCafeMenu($,applyLanguageVisibility,toast);
+const setDrinkShop=setupCafeMenu($,applyLanguageVisibility,toast);
 function updateSceneLabels(){
- $('cafeBoard').hidden=active.placeId!=='cafe';
+ $('cafeBoard').classList.toggle('tea-order',active.room==='bubble');
+ $('cafeBoard').classList.toggle('pair-order',active.id==='pair');setDrinkShop(active.room);
  const [py,zh,en]=sceneLabel();
  $('sceneNamePy').textContent=py;$('sceneName').textContent=zh;$('sceneNameEn').textContent=en+' · '+active.level;
  $('sceneTag').innerHTML=compactLabel(py,zh,en);
@@ -246,7 +269,10 @@ function placeSpeakerArrow(){
  if(!active||page===null||page<0||page>=active.lines.length||!speakerAnchor){a.hidden=true;return}
  const [x,y]=speakerAnchor,w=sceneCan.clientWidth,h=sceneCan.clientHeight;
  a.style.left=Math.max(20,Math.min(w-20,x))+'px';
- a.style.top=Math.max(42,Math.min(h-8,y-4))+'px';
+ const top=Math.max(16,Math.min(h-8,y-3));
+ a.style.top=top+'px';
+ a.style.maxHeight=Math.max(14,top-4)+'px';
+ a.style.maxWidth=Math.max(13,(top-4)*.82)+'px';
  a.hidden=false;
  const key=active.id+':'+page;
  if(arrowPageKey!==key){arrowPageKey=key;pulseSpeakerArrow()}

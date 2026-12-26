@@ -12,102 +12,98 @@ function fitCafeMenu(){
  }
 }
 function setupCafeMenu($,applyLanguages,notify){
- const key='ec-cafe-menu-v1';
- const defaults=[['kāfēi','咖啡','Coffee',18],['chá','茶','Tea',12],['nǎichá','奶茶','Milk tea',16],['niúnǎi','牛奶','Milk',10]];
- const limits=[96,12,96];
- const valid=rows=>Array.isArray(rows)&&rows.length===4&&rows.every(row=>
-  Array.isArray(row)&&row.length===4&&limits.every((len,i)=>typeof row[i]==='string'&&row[i].trim()&&row[i].length<=len)
-  &&Number.isFinite(row[3])&&row[3]>=0&&row[3]<=999.99&&Number(row[3].toFixed(2))===row[3]);
- let drinks=defaults;
- try{
-  const saved=JSON.parse(localStorage.getItem(key));
-  if(valid(saved))drinks=saved;
- }catch{}
- const dialog=$('cafeZoom'),view=$('menuView'),form=$('menuForm'),error=$('menuError');
- const boards=[$('cafeBoard'),$('largeMenu')];
+ const dialog=$('cafeZoom'),view=$('menuView'),form=$('menuForm'),error=$('menuError'),board=$('cafeBoard'),large=$('largeMenu'),panel=$('orderPanel');
+ const el=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+ const presets={cafe:[['咖啡',18],['拿铁',25],['美式咖啡',20],['卡布奇诺',28]],bubble:[['珍珠奶茶',16],['茉莉奶绿',15],['柠檬红茶',12],['芒果冰沙',18]]};
+ function identify(z,price){
+  const res=cafeNames.identify(z);if(!res)return ['','','',price];
+  let en=res.en;
+  // Preserve new brand names while translating the recognized drink type.
+  if(!en){
+   let i=1,end;
+   while(i<z.length&&!(end=cafeNames.identify(z.slice(i)))?.en)i++;
+   const name=pinyinPro.pinyin(z.slice(0,i),{toneType:'none',separator:''});
+   en=name.charAt(0).toUpperCase()+name.slice(1)+(end?.en?' '+end.en:'')
+  }
+  return [res.py,z,en,price]
+ }
+ let shop,key,drinks=[],picked=0;
+ const defaults=()=>presets[shop].map(a=>identify(...a));
+ function init(r){
+  board.hidden=!presets[r];if(board.hidden)return;
+  shop=r;key='ec-'+r+'-menu-v1';picked=0;drinks=defaults();
+  try{let a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a)&&a.length>0&&a.length<=24&&a.every(row=>Array.isArray(row)&&row.length===4&&row.slice(0,3).every(s=>typeof s==='string'&&s.trim())&&Number.isFinite(row[3])))drinks=a}catch{}
+  render()
+ }
+ function write(parent,values){
+  ['py','zh','en'].forEach((lang,i)=>{const t=el(i===1?'strong':'span',values[i]);t.dataset.language=lang;parent.append(t)})
+ }
  function render(){
-  for(const board of boards){
-   board.replaceChildren();
-   for(const row of drinks){
-    const item=document.createElement('span'),name=document.createElement('span'),cost=document.createElement('b');
-    item.className='drink';name.className='drinkName';
-    ['py','zh','en'].forEach((lang,i)=>{
-     const line=document.createElement(lang==='zh'?'strong':'span');
-     line.dataset.language=lang;line.textContent=row[i];name.append(line);
-    });
-    cost.textContent='¥'+row[3];item.append(name,cost);board.append(item)
-   }
+  for(let parent of [board,large]){
+   parent.replaceChildren();
+   const big=parent===large;
+   drinks.slice(0,big?24:4).forEach((row,i)=>{
+    const item=el(big?'button':'span',null,'drink'),name=el('span',null,'drinkName');
+    write(name,row);item.append(name,el('b','¥'+row[3]));parent.append(item);
+    if(big){item.setAttribute('aria-pressed',i===picked);item.onclick=()=>{picked=i;order()}}
+   });
+   if(!big&&drinks.length>4)parent.append(el('span','＋'+(drinks.length-4),'moreDrinks'));
   }
+  order()
  }
- for(const zh of cafeNames.suggestions){
-  const option=document.createElement('option');option.value=zh;$('drinkSuggestions').append(option)
- }
- const inputs=defaults.map((_,r)=>{
-  const group=document.createElement('div');group.className='menuFields';
-  $('menuInputs').append(group);
-  function field(label){
-   const container=document.createElement('label'),input=document.createElement('input');
-   container.textContent=label;input.required=true;input.autocomplete='off';
-   input.setAttribute('aria-label','饮品 '+(r+1)+' '+label);
-   container.append(input);group.append(container);return input
-  }
-  const name=field('中文名称'),price=field('金额（元）');
-  name.maxLength=limits[1];name.placeholder='例如 冰美式';
-  name.setAttribute('list','drinkSuggestions');
-  price.type='number';price.min='0';price.max='999.99';price.step='0.01';price.inputMode='decimal';
-  const preview=document.createElement('div'),py=document.createElement('span'),en=document.createElement('span');
-  preview.className='menuPreview';preview.id='drinkPreview'+r;
-  preview.setAttribute('aria-live','polite');name.setAttribute('aria-describedby',preview.id);
-  py.lang='zh-Latn';en.lang='en';preview.append(py,en);group.append(preview);
-  function update(){
-   const zh=name.value.trim().replaceAll(/\s+/g,'');
-   const result=cafeNames.identify(zh);
-   const previous=drinks.find(d=>d[1]===zh);
-   // Retain custom entries from the old four-field editor if the name is unchanged.
-   const legacy=previous&&!result?.en;
-   const pronunciation=legacy?previous[0]:result?.py||'';
-   const english=legacy?previous[2]:result?.en||'';
-   py.textContent=pronunciation;
-   en.textContent=english||(zh?'未识别，请换用常见名称':'等待输入中文');
-   en.lang=english?'en':'zh';
-   preview.classList.toggle('unknown',!!zh&&!english);
-   name.setCustomValidity(!zh?'请填写中文名称':!english?'暂未识别这个名称，请从候选中选择或改用常见名称。':'');
-   error.hidden=true;
-   return [pronunciation,zh,english,price.valueAsNumber]
-  }
-  name.oninput=e=>{if(!e.isComposing)update()};
-  name.oncompositionend=update;name.onchange=update;
-  price.oninput=()=>{error.hidden=true};
-  return {name,price,update}
+ const choices=[
+  ['杯型 · Size',[['中杯','zhōng bēi','medium'],['小杯','xiǎo bēi','small'],['大杯','dà bēi','large']]],
+  ['冰度 · Ice',[['正常冰','zhèngcháng bīng','regular ice'],['少冰','shǎo bīng','less ice'],['去冰','qù bīng','no ice'],['多冰','duō bīng','extra ice'],['热饮','rè yǐn','hot']]],
+  ['甜度 · Sugar',[['正常糖','zhèngcháng táng','regular sugar'],['七分糖','qī fēn táng','70% sugar'],['半糖','bàn táng','half sugar'],['三分糖','sān fēn táng','30% sugar'],['无糖','wú táng','no sugar']]]
+ ];
+ const selects=choices.map(([title,opts])=>{
+  const label=el('label',title),select=el('select');select.setAttribute('aria-label',title);opts.forEach(([z,p,e],i)=>select.add(new Option(z+' · '+e,i)));select.onchange=order;label.append(select);panel.append(label);return select
  });
- function fill(rows){
-  error.hidden=true;
-  inputs.forEach(({name,price,update},i)=>{name.value=rows[i][1];price.value=rows[i][3];update()});
+ const sentence=el('div',null,'orderLine'),play=el('button','🔊 朗读','primary');
+ panel.append(sentence,play);
+ function order(){
+  for(let [i,b] of Array.from(large.children).entries())b.setAttribute('aria-pressed',i===picked);
+  const [py,z,en,price]=drinks[picked], [size,ice,sugar]=selects.map((s,i)=>choices[i][1][s.selectedIndex]);
+  const zh='我要一杯'+z+'，'+size[0]+'，'+(ice[0]==='热饮'?'热的':ice[0])+'，'+sugar[0]+'。';
+  sentence.replaceChildren();
+  write(sentence,['Wǒ yào yì bēi '+py+', '+size[1]+', '+(ice[0]==='热饮'?'rè de':ice[1])+', '+sugar[1]+'.',zh,'I’d like a '+size[2]+' '+en+', '+ice[2]+', '+sugar[2]+'.']);
+  sentence.append(el('b','¥'+price));play.onclick=()=>readMandarin(zh,play);
+  if(dialog.open)applyLanguages()
  }
- function showMenu(){
-  form.hidden=true;view.hidden=false;applyLanguages();$('editMenu').focus()
+ for(let name of cafeNames.suggestions)$('drinkSuggestions').append(new Option(name,name));
+ const entries=$('menuInputs');
+ function entry(row){
+  let group=el('div',null,'menuFields'),preview=el('div',null,'menuPreview'),remove=el('button','×');
+  const name=el('input'),price=el('input');
+  name.required=price.required=true;name.value=row[1];price.type='number';price.min=0;price.max=99999;price.step='.01';price.value=row[3];
+  name.maxLength=24;name.placeholder='中文饮品名';name.setAttribute('list','drinkSuggestions');
+  remove.type='button';remove.onclick=()=>{if(entries.children.length>1){group.remove();renumber()}};
+  function update(){
+   const z=name.value.trim().replace(/\s+/g,'');
+   name.setCustomValidity(z?'':'请输入饮品名');
+   const old=drinks.find(d=>d[1]===z),v=old?[...old.slice(0,3),price.valueAsNumber]:identify(z,price.valueAsNumber);
+   preview.replaceChildren(el('span',v[0]),el('span',v[2]));error.hidden=true;return v
+  }
+  name.oninput=update;group.read=update;group.append(name,price,preview,remove);entries.append(group);update();renumber();return name
  }
- $('cafeBoard').onclick=()=>{form.hidden=true;view.hidden=false;dialog.showModal();applyLanguages()};
+ function renumber(){
+  [...entries.children].forEach((g,i)=>{['中文名称','金额（元）',null,'删除'].forEach((a,k)=>{if(a)g.children[k].setAttribute('aria-label','饮品 '+(i+1)+' '+a)});g.lastChild.disabled=entries.children.length===1});
+  $('addDrink').disabled=entries.children.length>=24
+ }
+ function fill(rows){entries.replaceChildren();rows.forEach(entry)}
+ function showMenu(){form.hidden=true;view.hidden=false;dialog.scrollTop=0;applyLanguages();$('editMenu').focus()}
+ $('addDrink').onclick=()=>entry(['','','','']).focus();
+ board.onclick=()=>{stopSpeech();dialog.showModal();showMenu()};
  $('closeBoard').onclick=()=>dialog.close();
- dialog.onclick=e=>{if(e.target===dialog&&form.hidden)dialog.close()};
+ dialog.onclose=()=>{stopSpeech();play.textContent='🔊 朗读'};
  dialog.oncancel=e=>{if(!form.hidden){e.preventDefault();showMenu()}};
- $('editMenu').onclick=()=>{
-  fill(drinks);form.hidden=false;view.hidden=true;form.scrollTop=0;inputs[0].name.focus()
- };
- $('defaultMenu').onclick=()=>fill(defaults);
- $('cancelMenu').onclick=showMenu;
+ $('editMenu').onclick=()=>{stopSpeech();fill(drinks);form.hidden=false;view.hidden=true;form.scrollTop=0;entries.querySelector('input').focus()};
+ $('defaultMenu').onclick=()=>fill(defaults());$('cancelMenu').onclick=showMenu;
  form.onsubmit=e=>{
-  e.preventDefault();
-  const rows=inputs.map(row=>row.update());
-  if(!form.reportValidity())return;
-  if(!valid(rows)){error.hidden=false;error.textContent='请填完整四项饮品信息，价格请填 0 至 999.99 元。';return}
-  try{localStorage.setItem(key,JSON.stringify(rows))}
-  catch{error.hidden=false;error.textContent='浏览器未允许本地存储，菜单尚未保存。';return}
-  drinks=rows;render();form.hidden=true;view.hidden=false;dialog.close();applyLanguages();notify('菜单已保存到此浏览器')
+  e.preventDefault();const rows=[...entries.children].map(g=>g.read());if(!form.reportValidity())return;
+  try{localStorage.setItem(key,JSON.stringify(rows))}catch{error.hidden=false;error.textContent='浏览器未允许本地存储，菜单尚未保存。';return}
+  drinks=rows;picked=0;render();showMenu()
  };
- render();
- if(window.ResizeObserver){
-  const observer=new ResizeObserver(fitCafeMenu);
-  boards.forEach(board=>observer.observe(board))
- }
+ if(window.ResizeObserver){const ob=new ResizeObserver(fitCafeMenu);ob.observe(board);ob.observe(large)}
+ return init
 }
