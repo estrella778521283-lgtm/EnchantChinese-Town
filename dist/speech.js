@@ -75,13 +75,20 @@
    audio.preload='auto';
    currentAudio=audio;
    notify('loading');
-   audio.onplaying=()=>{if(token===version){clearWatchdog();notify('playing')}};
+   let fallbackTriggered=false,playingNotified=false;
+   const fallbackOnce=()=>{
+    if(fallbackTriggered||token!==version)return;
+    fallbackTriggered=true;
+    audio.onplaying=audio.onended=audio.onerror=null;
+    currentAudio=null;clearWatchdog();
+    speakFallback(str,gender,token,notify);
+   };
+   const markPlaying=()=>{if(playingNotified||token!==version)return;playingNotified=true;clearWatchdog();notify('playing')};
+   audio.onplaying=markPlaying;
    audio.onended=()=>{if(token===version){currentAudio=null;clearWatchdog();notify('idle')}};
-   audio.onerror=()=>{if(token===version){currentAudio=null;speakFallback(str,gender,token,notify)}};
-   watchdog=setTimeout(()=>{if(token===version&&audio.paused){stop();speakFallback(str,gender,version+1,notify)}},4000);
-   audio.play().then(()=>{if(token===version){clearWatchdog();notify('playing')}}).catch(()=>{
-    if(token===version){currentAudio=null;speakFallback(str,gender,token,notify)}
-   });
+   audio.onerror=()=>{if(token===version)fallbackOnce()};
+   watchdog=setTimeout(()=>{if(token===version&&audio.paused){fallbackTriggered=true;stop();speakFallback(str,gender,version+1,notify)}},4000);
+   audio.play().then(markPlaying).catch(()=>{if(token===version)fallbackOnce()});
    return true;
   }
   return speakFallback(str,gender,token,notify);
