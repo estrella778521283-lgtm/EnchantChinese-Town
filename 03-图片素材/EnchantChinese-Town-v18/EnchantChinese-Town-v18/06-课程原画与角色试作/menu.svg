@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="338" viewBox="0 0 670 338">
+<defs><linearGradient id="a" x2=".9" y2="1"><stop stop-color="#345144"/><stop offset="1" stop-color="#142d27"/></linearGradient></defs>
+<rect width="670" height="338" fill="#653815" rx="5"/><rect x="4" y="4" width="662" height="330" stroke="#c9874e" stroke-width="7" fill="url(#a)" rx="4"/>
+<rect x="13" y="13" width="644" height="312" stroke="#bf9f6a" fill="none"/>
+<path d="M335 27V311 M28 169H642" stroke="#ab986d" stroke-width="1.4"/>
+<g transform="translate(48 57)" fill="#fff4dc" font-family="Liberation Serif,serif">
+<text font-size="28" fill="#ffe1a6">kāfēi</text>
+<text y="50" font-family="Noto Serif CJK SC" font-size="46" font-weight="bold">咖啡</text>
+<text y="87" font-size="29">Coffee</text>
+<text text-anchor="end" x="250" y="47" font-size="46" fill="#ffdf9f" font-weight="bold">¥18</text></g><g transform="translate(369 57)" fill="#fff4dc" font-family="Liberation Serif,serif">
+<text font-size="28" fill="#ffe1a6">chá</text>
+<text y="50" font-family="Noto Serif CJK SC" font-size="46" font-weight="bold">茶</text>
+<text y="87" font-size="29">Tea</text>
+<text text-anchor="end" x="250" y="47" font-size="46" fill="#ffdf9f" font-weight="bold">¥12</text></g><g transform="translate(48 200)" fill="#fff4dc" font-family="Liberation Serif,serif">
+<text font-size="28" fill="#ffe1a6">nǎichá</text>
+<text y="50" font-family="Noto Serif CJK SC" font-size="46" font-weight="bold">奶茶</text>
+<text y="87" font-size="29">Milk tea</text>
+<text text-anchor="end" x="250" y="47" font-size="46" fill="#ffdf9f" font-weight="bold">¥16</text></g><g transform="translate(369 200)" fill="#fff4dc" font-family="Liberation Serif,serif">
+<text font-size="28" fill="#ffe1a6">niúnǎi</text>
+<text y="50" font-family="Noto Serif CJK SC" font-size="46" font-weight="bold">牛奶</text>
+<text y="87" font-size="29">Milk</text>
+<text text-anchor="end" x="250" y="47" font-size="46" fill="#ffdf9f" font-weight="bold">¥10</text></g></svg>
