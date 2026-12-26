@@ -1,0 +1,25 @@
+﻿编号,中文,拼音,英文,量词,数量短语,课堂例句,使用场景,语言点,画面,类别,网页,缩略图,锚点X,锚点Y
+P001,书,shū,book,本,一本书,这本书很好看。,图书馆,这 + 量词 + 名词,打开,基础,web/P001.webp,thumb/P001.webp,0.5,0.8232
+P002,课本,kèběn,textbook,本,一本课本,请打开课本。,教室,请 + 动词,合上,基础,web/P002.webp,thumb/P002.webp,0.5,0.9219
+P003,本子,běnzi,notebook,个,一个本子,这是你的本子吗？,教室,用“吗”提问,合上,基础,web/P003.webp,thumb/P003.webp,0.5,0.9482
+P004,作业本,zuòyèběn,exercise book,本,一本作业本,我的作业本在哪儿？,教室,在哪儿,合上,基础,web/P004.webp,thumb/P004.webp,0.5,0.9453
+P005,纸,zhǐ,paper,张,一张纸,能给我一张纸吗？,教室,能……吗,单张,基础,web/P005.webp,thumb/P005.webp,0.5,0.917
+P006,铅笔,qiānbǐ,pencil,支,一支铅笔,我有两支铅笔。,教室,有 + 数量,黄色,基础,web/P006.webp,thumb/P006.webp,0.5,0.9482
+P007,圆珠笔,yuánzhūbǐ,ballpoint pen,支,一支圆珠笔,这支圆珠笔是蓝色的。,教室,颜色,蓝色,基础,web/P007.webp,thumb/P007.webp,0.5,0.9482
+P008,钢笔,gāngbǐ,fountain pen,支,一支钢笔,这是谁的钢笔？,图书馆,谁的,露出笔尖,基础,web/P008.webp,thumb/P008.webp,0.5,0.9482
+P009,橡皮,xiàngpí,eraser,块,一块橡皮,我能借一下你的橡皮吗？,教室,借一下,蓝色纸套,基础,web/P009.webp,thumb/P009.webp,0.5,0.8369
+P010,彩笔,cǎibǐ,colored markers,支,六支彩笔,你喜欢哪支彩笔？,美术课,哪 + 量词,六色,基础,web/P010.webp,thumb/P010.webp,0.5,0.9404
+P011,书包,shūbāo,schoolbag,个,一个书包,我的书包在椅子上。,教室,在……上,拉好拉链,基础,web/P011.webp,thumb/P011.webp,0.5,0.9482
+P012,铅笔盒,qiānbǐhé,pencil box,个,一个铅笔盒,铅笔盒里有什么？,教室,……里有什么,打开,基础,web/P012.webp,thumb/P012.webp,0.5,0.8906
+P013,尺子,chǐzi,ruler,把,一把尺子,你有尺子吗？,教室,有……吗,木尺,基础,web/P013.webp,thumb/P013.webp,0.5,0.9258
+P014,剪刀,jiǎndāo,scissors,把,一把剪刀,请把剪刀递给我。,手工课,把 + 物品 + 递给,红色手柄,基础,web/P014.webp,thumb/P014.webp,0.5,0.9434
+P015,胶水,jiāoshuǐ,glue,瓶,一瓶胶水,桌上还有胶水吗？,手工课,还有……吗,瓶装,基础,web/P015.webp,thumb/P015.webp,0.5,0.9482
+P016,字典,zìdiǎn,dictionary,本,一本字典,这个字我不认识，得查字典。,图书馆,得 + 动词,合上,基础,web/P016.webp,thumb/P016.webp,0.5,0.9482
+P017,电脑,diànnǎo,computer,台,一台电脑,我用电脑写作业。,宿舍,用 + 工具 + 动词,笔记本电脑,基础,web/P017.webp,thumb/P017.webp,0.5,0.875
+P018,平板电脑,píngbǎn diànnǎo,tablet,台,一台平板电脑,我常用平板电脑看视频。,宿舍,常 + 动词,竖屏,基础,web/P018.webp,thumb/P018.webp,0.5,0.9482
+P019,粉笔,fěnbǐ,chalk,支,一支粉笔,老师，粉笔用完了。,教室,动词 + 完,白色,基础,web/P019.webp,thumb/P019.webp,0.5,0.9014
+P020,黑板擦,hēibǎncā,board eraser,个,一个黑板擦,黑板擦在讲桌上。,教室,在……上,布带款,基础,web/P020.webp,thumb/P020.webp,0.5,0.8262
+P001-B,书,shū,book,本,一本书,请合上书。,教室,合上,合上,状态,web/P001-B.webp,thumb/P001-B.webp,0.5,0.9482
+P011-B,书包,shūbāo,schoolbag,个,一个书包,把课本放进书包里。,教室,放进……里,打开,状态,web/P011-B.webp,thumb/P011-B.webp,0.5,0.9482
+P012-B,铅笔盒,qiānbǐhé,pencil box,个,一个铅笔盒,请合上铅笔盒。,教室,合上,合上,状态,web/P012-B.webp,thumb/P012-B.webp,0.5,0.7715
+EX01,笔袋,bǐdài,pencil pouch,个,一个笔袋,我的笔袋是黄色的。,教室,颜色,拉链打开,扩展,web/EX01.webp,thumb/EX01.webp,0.5,0.7891

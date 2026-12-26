@@ -1,0 +1,458 @@
+[
+  {
+    "id": "P001",
+    "zh": "书",
+    "py": "shū",
+    "en": "book",
+    "measure": "本",
+    "phrase": "一本书",
+    "example": "这本书很好看。",
+    "scene": "图书馆",
+    "focus": "这 + 量词 + 名词",
+    "state": "打开",
+    "category": "基础",
+    "web": "web/P001.webp",
+    "thumb": "thumb/P001.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.8232
+    }
+  },
+  {
+    "id": "P002",
+    "zh": "课本",
+    "py": "kèběn",
+    "en": "textbook",
+    "measure": "本",
+    "phrase": "一本课本",
+    "example": "请打开课本。",
+    "scene": "教室",
+    "focus": "请 + 动词",
+    "state": "合上",
+    "category": "基础",
+    "web": "web/P002.webp",
+    "thumb": "thumb/P002.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9219
+    }
+  },
+  {
+    "id": "P003",
+    "zh": "本子",
+    "py": "běnzi",
+    "en": "notebook",
+    "measure": "个",
+    "phrase": "一个本子",
+    "example": "这是你的本子吗？",
+    "scene": "教室",
+    "focus": "用“吗”提问",
+    "state": "合上",
+    "category": "基础",
+    "web": "web/P003.webp",
+    "thumb": "thumb/P003.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P004",
+    "zh": "作业本",
+    "py": "zuòyèběn",
+    "en": "exercise book",
+    "measure": "本",
+    "phrase": "一本作业本",
+    "example": "我的作业本在哪儿？",
+    "scene": "教室",
+    "focus": "在哪儿",
+    "state": "合上",
+    "category": "基础",
+    "web": "web/P004.webp",
+    "thumb": "thumb/P004.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9453
+    }
+  },
+  {
+    "id": "P005",
+    "zh": "纸",
+    "py": "zhǐ",
+    "en": "paper",
+    "measure": "张",
+    "phrase": "一张纸",
+    "example": "能给我一张纸吗？",
+    "scene": "教室",
+    "focus": "能……吗",
+    "state": "单张",
+    "category": "基础",
+    "web": "web/P005.webp",
+    "thumb": "thumb/P005.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.917
+    }
+  },
+  {
+    "id": "P006",
+    "zh": "铅笔",
+    "py": "qiānbǐ",
+    "en": "pencil",
+    "measure": "支",
+    "phrase": "一支铅笔",
+    "example": "我有两支铅笔。",
+    "scene": "教室",
+    "focus": "有 + 数量",
+    "state": "黄色",
+    "category": "基础",
+    "web": "web/P006.webp",
+    "thumb": "thumb/P006.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P007",
+    "zh": "圆珠笔",
+    "py": "yuánzhūbǐ",
+    "en": "ballpoint pen",
+    "measure": "支",
+    "phrase": "一支圆珠笔",
+    "example": "这支圆珠笔是蓝色的。",
+    "scene": "教室",
+    "focus": "颜色",
+    "state": "蓝色",
+    "category": "基础",
+    "web": "web/P007.webp",
+    "thumb": "thumb/P007.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P008",
+    "zh": "钢笔",
+    "py": "gāngbǐ",
+    "en": "fountain pen",
+    "measure": "支",
+    "phrase": "一支钢笔",
+    "example": "这是谁的钢笔？",
+    "scene": "图书馆",
+    "focus": "谁的",
+    "state": "露出笔尖",
+    "category": "基础",
+    "web": "web/P008.webp",
+    "thumb": "thumb/P008.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P009",
+    "zh": "橡皮",
+    "py": "xiàngpí",
+    "en": "eraser",
+    "measure": "块",
+    "phrase": "一块橡皮",
+    "example": "我能借一下你的橡皮吗？",
+    "scene": "教室",
+    "focus": "借一下",
+    "state": "蓝色纸套",
+    "category": "基础",
+    "web": "web/P009.webp",
+    "thumb": "thumb/P009.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.8369
+    }
+  },
+  {
+    "id": "P010",
+    "zh": "彩笔",
+    "py": "cǎibǐ",
+    "en": "colored markers",
+    "measure": "支",
+    "phrase": "六支彩笔",
+    "example": "你喜欢哪支彩笔？",
+    "scene": "美术课",
+    "focus": "哪 + 量词",
+    "state": "六色",
+    "category": "基础",
+    "web": "web/P010.webp",
+    "thumb": "thumb/P010.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9404
+    }
+  },
+  {
+    "id": "P011",
+    "zh": "书包",
+    "py": "shūbāo",
+    "en": "schoolbag",
+    "measure": "个",
+    "phrase": "一个书包",
+    "example": "我的书包在椅子上。",
+    "scene": "教室",
+    "focus": "在……上",
+    "state": "拉好拉链",
+    "category": "基础",
+    "web": "web/P011.webp",
+    "thumb": "thumb/P011.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P012",
+    "zh": "铅笔盒",
+    "py": "qiānbǐhé",
+    "en": "pencil box",
+    "measure": "个",
+    "phrase": "一个铅笔盒",
+    "example": "铅笔盒里有什么？",
+    "scene": "教室",
+    "focus": "……里有什么",
+    "state": "打开",
+    "category": "基础",
+    "web": "web/P012.webp",
+    "thumb": "thumb/P012.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.8906
+    }
+  },
+  {
+    "id": "P013",
+    "zh": "尺子",
+    "py": "chǐzi",
+    "en": "ruler",
+    "measure": "把",
+    "phrase": "一把尺子",
+    "example": "你有尺子吗？",
+    "scene": "教室",
+    "focus": "有……吗",
+    "state": "木尺",
+    "category": "基础",
+    "web": "web/P013.webp",
+    "thumb": "thumb/P013.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9258
+    }
+  },
+  {
+    "id": "P014",
+    "zh": "剪刀",
+    "py": "jiǎndāo",
+    "en": "scissors",
+    "measure": "把",
+    "phrase": "一把剪刀",
+    "example": "请把剪刀递给我。",
+    "scene": "手工课",
+    "focus": "把 + 物品 + 递给",
+    "state": "红色手柄",
+    "category": "基础",
+    "web": "web/P014.webp",
+    "thumb": "thumb/P014.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9434
+    }
+  },
+  {
+    "id": "P015",
+    "zh": "胶水",
+    "py": "jiāoshuǐ",
+    "en": "glue",
+    "measure": "瓶",
+    "phrase": "一瓶胶水",
+    "example": "桌上还有胶水吗？",
+    "scene": "手工课",
+    "focus": "还有……吗",
+    "state": "瓶装",
+    "category": "基础",
+    "web": "web/P015.webp",
+    "thumb": "thumb/P015.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P016",
+    "zh": "字典",
+    "py": "zìdiǎn",
+    "en": "dictionary",
+    "measure": "本",
+    "phrase": "一本字典",
+    "example": "这个字我不认识，得查字典。",
+    "scene": "图书馆",
+    "focus": "得 + 动词",
+    "state": "合上",
+    "category": "基础",
+    "web": "web/P016.webp",
+    "thumb": "thumb/P016.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P017",
+    "zh": "电脑",
+    "py": "diànnǎo",
+    "en": "computer",
+    "measure": "台",
+    "phrase": "一台电脑",
+    "example": "我用电脑写作业。",
+    "scene": "宿舍",
+    "focus": "用 + 工具 + 动词",
+    "state": "笔记本电脑",
+    "category": "基础",
+    "web": "web/P017.webp",
+    "thumb": "thumb/P017.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.875
+    }
+  },
+  {
+    "id": "P018",
+    "zh": "平板电脑",
+    "py": "píngbǎn diànnǎo",
+    "en": "tablet",
+    "measure": "台",
+    "phrase": "一台平板电脑",
+    "example": "我常用平板电脑看视频。",
+    "scene": "宿舍",
+    "focus": "常 + 动词",
+    "state": "竖屏",
+    "category": "基础",
+    "web": "web/P018.webp",
+    "thumb": "thumb/P018.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P019",
+    "zh": "粉笔",
+    "py": "fěnbǐ",
+    "en": "chalk",
+    "measure": "支",
+    "phrase": "一支粉笔",
+    "example": "老师，粉笔用完了。",
+    "scene": "教室",
+    "focus": "动词 + 完",
+    "state": "白色",
+    "category": "基础",
+    "web": "web/P019.webp",
+    "thumb": "thumb/P019.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9014
+    }
+  },
+  {
+    "id": "P020",
+    "zh": "黑板擦",
+    "py": "hēibǎncā",
+    "en": "board eraser",
+    "measure": "个",
+    "phrase": "一个黑板擦",
+    "example": "黑板擦在讲桌上。",
+    "scene": "教室",
+    "focus": "在……上",
+    "state": "布带款",
+    "category": "基础",
+    "web": "web/P020.webp",
+    "thumb": "thumb/P020.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.8262
+    }
+  },
+  {
+    "id": "P001-B",
+    "zh": "书",
+    "py": "shū",
+    "en": "book",
+    "measure": "本",
+    "phrase": "一本书",
+    "example": "请合上书。",
+    "scene": "教室",
+    "focus": "合上",
+    "state": "合上",
+    "category": "状态",
+    "web": "web/P001-B.webp",
+    "thumb": "thumb/P001-B.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P011-B",
+    "zh": "书包",
+    "py": "shūbāo",
+    "en": "schoolbag",
+    "measure": "个",
+    "phrase": "一个书包",
+    "example": "把课本放进书包里。",
+    "scene": "教室",
+    "focus": "放进……里",
+    "state": "打开",
+    "category": "状态",
+    "web": "web/P011-B.webp",
+    "thumb": "thumb/P011-B.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9482
+    }
+  },
+  {
+    "id": "P012-B",
+    "zh": "铅笔盒",
+    "py": "qiānbǐhé",
+    "en": "pencil box",
+    "measure": "个",
+    "phrase": "一个铅笔盒",
+    "example": "请合上铅笔盒。",
+    "scene": "教室",
+    "focus": "合上",
+    "state": "合上",
+    "category": "状态",
+    "web": "web/P012-B.webp",
+    "thumb": "thumb/P012-B.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.7715
+    }
+  },
+  {
+    "id": "EX01",
+    "zh": "笔袋",
+    "py": "bǐdài",
+    "en": "pencil pouch",
+    "measure": "个",
+    "phrase": "一个笔袋",
+    "example": "我的笔袋是黄色的。",
+    "scene": "教室",
+    "focus": "颜色",
+    "state": "拉链打开",
+    "category": "扩展",
+    "web": "web/EX01.webp",
+    "thumb": "thumb/EX01.webp",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.7891
+    }
+  }
+]

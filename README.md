@@ -31,6 +31,7 @@ python -m http.server 8000 --directory dist
 | `dist/world.js`、`dist/spring.js`、`dist/spring.css` | 地点坐标、行走、选取、街景绘制和地图样式 |
 | `dist/app.js`、`dist/curriculum.js`、`dist/vocabulary.js`、`dist/places.js`、`dist/staff.js` | 课程界面、对话和生词 |
 | `dist/illustrations.js`、`dist/outdoors.js`、`dist/art/` | 场景、人物、道具和绘图逻辑 |
+| [学习用品素材库](dist/art/props/school/) | 24 张透明道具图、缩略图和中英双语教学索引，含拼音、量词与例句 |
 | `dist/cafe-menu.js`、`dist/cafe-names.js`、`dist/vendor/` | 咖啡店菜单、饮品词库、拼音库及其许可 |
 | `dist/speech.js`、`dist/audio/` | 普通话语音和练习提示音 |
 | `docs/` | 课程配图索引与历史项目笔记 |
