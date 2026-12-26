@@ -41,7 +41,7 @@ updateProgress();
 function openLesson(s){let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+l.episode+' · '+l.title+(l.planned?'（策划）':'');return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
 function back(){stopSpeech();stopFeedbackSound();active=null;hideSpeakerArrow();document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
-$('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();
+$('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();$('voiceBtn').onclick=()=>{initVoiceUI.paint();$('voiceDialog').showModal()};$('closeVoice').onclick=()=>$('voiceDialog').close();
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // One independent language control for every learning sentence.
 function triLine(zh,py,en,variant=''){
@@ -101,16 +101,16 @@ function applyLanguageVisibility(){
 function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('#replay,.example-replay').forEach(b=>{b.textContent=b.id==='replay'?'🔊 重播':'🔊 朗读';b.removeAttribute('aria-busy')});const note=document.querySelector('.audio-note');if(note)note.textContent='普通话 · Mandarin'}
 function stopFeedbackSound(){incorrectAudio.pause();try{incorrectAudio.currentTime=0}catch{}}
 function playIncorrect(){if(!show.sfx)return;stopFeedbackSound();incorrectAudio.play().catch(()=>{})}
-function readMandarin(text,button=null){
+function readMandarin(text,button=null,extra={}){
  stopFeedbackSound();stopSpeech();
  const stateText={loading:'准备朗读… · Loading',playing:'正在朗读 · Speaking',idle:'普通话 · Mandarin',blocked:'请点击重播 · Tap to play',unsupported:'此浏览器不支持朗读 · Not supported','no-voice':'请安装普通话语音 · Mandarin voice unavailable',error:'朗读失败，请重试 · Try again'};
  window.TownSpeech.speak(text,state=>{
   if(button&&button.isConnected){button.textContent=state==='playing'||state==='loading'?'🔊 朗读中…':button.id==='replay'?'🔊 重播':'🔊 朗读';button.setAttribute('aria-busy',String(state==='loading'||state==='playing'))}
   const note=document.querySelector('.audio-note');if(note)note.textContent=stateText[state]||stateText.idle;
   else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
- });
+ },extra);
 }
-function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;pulseSpeakerArrow();readMandarin(active.lines[page][0],$('replay'))}
+function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;pulseSpeakerArrow();const role=active.role?.[active.lines[page][3]];readMandarin(active.lines[page][0],$('replay'),{role})}
 // Negative page numbers are the word cards. Page zero is the first line of dialogue.
 function go(n){
  if(!active)return;
@@ -195,7 +195,7 @@ if(learning){
  const index=example[0].indexOf(word[0]);
  sentence.replaceChildren(example[0].slice(0,index),mark,example[0].slice(index+word[0].length));
  $('wordFace').onclick=$('replay').onclick=playWord;
- $('readExample').onclick=()=>readMandarin(example[0],$('readExample'));
+ $('readExample').onclick=()=>readMandarin(example[0],$('readExample'),{role:active.role?.[example[3]]});
  if(show.auto)playWord();
 }
 else if(page<n){$('replay').onclick=playLine;$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
@@ -539,3 +539,34 @@ function drawSceneGeometry(){if(['track','pool','river'].includes(active.placeId
 }
 window.addEventListener('resize',()=>{drawScene()});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(active&&!$('lesson').hidden)drawScene()}).observe(sceneCan);
+/* Voice configuration: neural female/male voices, role assignment, rate and fallback. */
+function initVoiceUI(){
+ const speech=window.TownSpeech,list=$('roleGenderList');if(!speech||!list)return;
+ const paint=()=>{
+  const o=speech.getOptions();
+  [['voiceSource','source'],['voiceMode','mode'],['voiceRate','rate']].forEach(([id,key])=>{
+   $(id).querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('active',String(b.dataset.v)===String(o[key])));
+  });
+  const rg=speech.getRoleGender();
+  list.replaceChildren(...Object.keys(rg).map(r=>{
+   const b=document.createElement('button');b.type='button';b.dataset.role=r;
+   b.className='role-chip '+(rg[r]==='m'?'male':'female');
+   b.textContent=(rg[r]==='m'?'♂ ':'♀ ')+r;return b;
+  }));
+ };
+ const seg=(id,key,cast)=>{$(id).onclick=e=>{
+  const b=e.target.closest('button[data-v]');if(!b)return;
+  speech.setOptions({[key]:cast?cast(b.dataset.v):b.dataset.v});paint();stopSpeech();
+ }};
+ seg('voiceSource','source');seg('voiceMode','mode');seg('voiceRate','rate',Number);
+ list.onclick=e=>{const b=e.target.closest('button[data-role]');if(!b)return;
+  const r=b.dataset.role,cur=speech.getRoleGender()[r]||'f';
+  speech.setRoleGender(r,cur==='f'?'m':'f');paint();stopSpeech();
+ };
+ const sample='那我们坐一会儿吧。';
+ $('voiceTestF').onclick=()=>readMandarin(sample,null,{gender:'f'});
+ $('voiceTestM').onclick=()=>readMandarin(sample,null,{gender:'m'});
+ $('voiceTestDe').onclick=()=>readMandarin('我累得走不动了。',null,{gender:'f'});
+ initVoiceUI.paint=paint;paint();
+}
+initVoiceUI();

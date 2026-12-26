@@ -1,0 +1,4654 @@
+[
+ {
+  "text": "你想喝什么？",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我想喝一杯咖啡。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你要热的还是冰的？",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我要热的，谢谢！",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "想",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "喝",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "杯",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "咖啡",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "还是",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我想喝茶。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不想喝咖啡。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这个面包多少钱？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一个五块钱。",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我买两个。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一共十块钱。",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "面包",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "多少钱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "块",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "买",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一共",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我买两个面包。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不买面包。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我的书在哪儿？",
+  "roles": [
+   "学生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "在桌子上。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那支笔呢？",
+  "roles": [
+   "学生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "笔在书的旁边。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "书",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "哪儿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "桌子",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "笔",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "旁边",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "书在桌子上。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "书不在桌子上。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "同学们好！",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "王老师好！",
+  "roles": [
+   "大明"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们开始上课吧。",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你每天几点上课？",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我每天八点上课。",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我七点半上课，比你早。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "对，你比我早半个小时。",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "同学们",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "老师",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "上课",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "每天",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "早",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我比你早半个小时。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我没有你那么早。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "地铁站离这儿远吗？",
+  "roles": [
+   "游客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "不远，走五分钟就到了。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我应该往哪儿走？",
+  "roles": [
+   "游客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "一直往前走。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "地铁站",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "离",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "远",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "分钟",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "往前走",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "地铁站离这儿很近。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "地铁站离这儿不远。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "请把护照给我。",
+  "roles": [
+   "工作人员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好的，给您。",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "请把行李放在这里。",
+  "roles": [
+   "工作人员"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "好，谢谢！",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "护照",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "给",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "行李",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "放",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这里",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不要把行李放在这里。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你刚才在操场跑了几圈？",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我跑了两圈。你呢？",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我还没跑完一圈。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "那我陪你再跑一圈吧！",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我跑了两圈。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这个泳池真大！你会不会游泳？",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我会游泳，但是我不会游蛙泳。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我也想学蛙泳。",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我们一起去找教练吧！",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我会游泳。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不会游泳。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你看，山下有一条河！",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "河上有桥吗？",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "有，左边有一座木桥。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我们过桥去对岸看看吧！",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "河上有一座桥。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "河上没有桥。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你好，包子怎么卖？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "十块钱三个。",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "来三个！",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好的！",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "包子",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "怎么卖",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "块钱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "来三个",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我买两个包子。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不买包子。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "老板，我要一个西瓜和两个苹果。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一共多少钱？",
+  "roles": [
+   "店员",
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一共12元。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "老板",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "西瓜",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "苹果",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "元",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一共二十块钱。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "一共不到二十块钱。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你好，请问茶馆在哪儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "茶馆在那儿。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "谢谢你。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "不客气。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "请问，洗手间在哪儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "请问",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "茶馆",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "那儿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "洗手间",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "先直走，再右拐。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "不要往左拐。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我的手机去哪儿了？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你的手机在沙发上呢。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "手机",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "沙发",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "上",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "手机在沙发上。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "手机不在沙发上。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我要去医院。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你怎么了？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我肚子不舒服。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "医院",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "怎么了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "肚子",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不舒服",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我现在不疼了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我开车送你去医院。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我已经打车了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "车在楼下了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那你路上小心点儿。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好的。",
+  "roles": [
+   "女生",
+   "患者"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "开车",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "已经",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "打车",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "楼下",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "小心",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我还没打车。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "手机尾号是多少？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "六七八九。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "怎么还没到？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "马上就到了。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "尾号",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "多少",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "还没",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "马上",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "到",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "车已经到了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "车还没到。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你西瓜吃多了。",
+  "roles": [
+   "医生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "回去休息休息就好了。",
+  "roles": [
+   "医生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "谢谢大夫。",
+  "roles": [
+   "患者"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "吃多了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "回去",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "休息",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "大夫",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们休息休息吧。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们先不休息。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你现在怎么样？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "刚刚吃了药。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "觉得好多了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那你好好休息吧。",
+  "roles": [
+   "男生",
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "怎么样",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "刚刚",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "药",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "觉得",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "好多了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我刚刚吃了药。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我还没吃药。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你今天身体怎么样？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "放心吧。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "比昨天好多了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那我们明天出去玩儿吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "身体",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "放心",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "昨天",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "明天",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "出去",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "今天比昨天好多了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "今天没有昨天那么好。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "那你明天想去哪里玩儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我想去学校附近的商场。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "去逛街吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "不，去拼豆。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "学校",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "附近",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "商场",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "逛街",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "拼豆",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我不想去学校附近的商场。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你想吃什么？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "中餐、日料还是法餐？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你有推荐的吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "这家火锅很好吃。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那我也尝尝看。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "中餐",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "推荐",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "火锅",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "好吃",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "尝尝",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "你吃中餐还是日料？",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不吃中餐，也不吃日料。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你能吃辣吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我不会吃辣。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那我们点一个鸳鸯锅吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一个微辣一个不辣。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "这样我也可以试试微辣。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "辣",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "点",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "鸳鸯锅",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "微辣",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "试试",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我能吃辣。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我不能吃辣。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "一共243元。",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我扫您。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们AA.",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "欢迎下次光临。",
+  "roles": [
+   "店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "扫",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "欢迎",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "下次",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "光临",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一共二百四十三元。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "一共不到三百元。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你吃饱了吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我吃得太饱了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "想出去逛一逛。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "正好我想买杯奶茶喝。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "吃饱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "逛一逛",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "正好",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "奶茶",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我没吃饱。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "早上好！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "早！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "你吃早饭了吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "还没有。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们一起去吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好啊！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "早上好",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "早饭",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "还没有",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一起",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我吃了早饭。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我还没吃早饭。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "明天我们去爬山吧！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好啊，去哪儿？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "去香山，坐地铁能到。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "几点走？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "早上八点。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "爬山",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "香山",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "坐地铁",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "几点",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "坐地铁能到。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "坐地铁不能到。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "请问，地铁站怎么走？",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "往前走，前面就是。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我要去火车站，坐几号线？",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "先坐二号线，再换四号线。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "好的，谢谢！",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "前面",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "火车站",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "几号线",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "换",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "先别下车。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "是这站下车换乘吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "是这里下车。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "换4号线。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那我们准备下车吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "站",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "下车",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "换乘",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "准备",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们准备下车吧。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们先不下车。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "去机场是哪个出口？",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "走B口。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "机场",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "哪个",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "出口",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不走A口。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们去哪里托运行李？",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "去值机柜台。",
+  "roles": [
+   "路人"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "请出示证件。",
+  "roles": [
+   "工作人员"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "这是我们的护照。",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "托运",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "值机柜台",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "出示",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "证件",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "请不要忘记护照。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这是你们的机票。",
+  "roles": [
+   "工作人员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好的，谢谢。",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我们现在去安检吧。",
+  "roles": [
+   "旅客"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "机票",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "现在",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "安检",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们先别去安检吧。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "排队的人太多了。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "那个队伍的人不多。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们去排那个队伍吧。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "排队",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "太多了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "队伍",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这个队伍的人不太多。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我的座位是32A，靠窗。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我的座位靠过道。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我也想坐靠窗的座位。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我们可以换个座位吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "座位",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "靠窗",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "过道",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们可以换个座位。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们不可以换座位。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "您想喝点什么？",
+  "roles": [
+   "空乘"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我要一杯橙汁。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "我要一瓶水。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "给您。",
+  "roles": [
+   "空乘"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "谢谢！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "橙汁",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "瓶",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "水",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我不要橙汁。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们到了吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "还没到。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "快到了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "哇！好漂亮啊！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "快到了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "漂亮",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们快到了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们还没到。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "醒醒，我们到了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "这么快？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "该下飞机了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "我的手机呢？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "在你手上呢！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "醒醒",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这么快",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "该",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "下飞机",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "现在还不该下飞机。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们现在去哪儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "先去取行李。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "然后呢？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "再去找我的朋友，他来接我们。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好，走吧！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "先",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "取行李",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "然后",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "找",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "接",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "先取行李，再找朋友。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "先别去找朋友。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "哪个是你的行李箱？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那个黑色的。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "是这个吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "不是，是右边那个黑色的大行李箱。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "行李箱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "黑色",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "右边",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "大",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "右边那个黑色的大行李箱。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "不是左边那个小行李箱。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "快来帮我一下！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "怎么了？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "太重了，我拿不动。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "让我来！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你都带了什么啊？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "帮",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "重",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "拿不动",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "让我来",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "带",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这个箱子我拿得动。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这个箱子我拿不动。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "哪个是你的朋友？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那个戴眼镜的。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "他看起来真年轻！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "他都三十五岁了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "真的吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "戴",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "眼镜",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "看起来",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "年轻",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "岁",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "他看起来很年轻。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "他看起来不太年轻。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你等很久了吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我两点就到了。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "现在都三点了！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "不好意思，我们现在才出来。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "没事儿！",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "等",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "很久",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不好意思",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "才",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "没事儿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我三点才到。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "行李放哪儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "把行李放在后备箱里吧。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "把这个包也放进去吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "不用，你拿着吧。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "后备箱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "放进去",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不用",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "拿着",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "把行李放在后备箱里。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "不要把行李放在后备箱里。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "车怎么这么多？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "现在是下班高峰期。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "车越来越多了。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "我们离酒店还有多远？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "下班",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "高峰期",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "越来越",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "酒店",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "多远",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "车没有变得更多。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "先吃饭，还是先去酒店？",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "先吃饭吧，我饿了。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "吃什么呢？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "可以吃面，或者吃饺子。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "我都行！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "吃饭",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "饿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "或者",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "饺子",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "都行",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我不吃面，也不吃饺子。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "今天我请客！",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们可以点什么？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "想吃什么就点什么。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "真的？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "当然！",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "请客",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "真的",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "当然",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "不想吃的可以不点。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "到了，就是这家。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "这儿挺漂亮的！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "前台在哪儿？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "就在那边。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "挺",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "前台",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "那边",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这儿挺漂亮的。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这儿不太漂亮。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你好，我们订了房间。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "请出示一下护照。",
+  "roles": [
+   "前台"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "除了护照，还需要什么？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "还需要您的手机号。",
+  "roles": [
+   "前台"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "订",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "房间",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "需要",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "手机号",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "除了护照，还需要手机号。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "除了护照，什么也不需要。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "电梯来了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "先让他们出来吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "电梯里走出来了三个人。",
+  "roles": [
+   "旁白"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "现在可以进去了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "电梯",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "让",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "出来",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "进去",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "电梯里没有走出来人。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这个房间怎么样？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "又大又干净。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "床也很舒服。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我都不想出去了！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "干净",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "床",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "舒服",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "房间又大又干净。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "房间不大，也不干净。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我好渴啊！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "冰箱里有水吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一瓶水也没有。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那我去买吧。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "渴",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "冰箱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一瓶",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "冰箱里有一瓶水。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "冰箱里一瓶水也没有。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "晚上出去逛逛吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我累得很。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "好，明天见！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "晚上",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "逛逛",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "累得很",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我不太累。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你还不睡觉吗？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我还没洗澡呢。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "洗了澡就睡。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "好，那你早点儿休息！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "睡觉",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "洗澡",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "早点儿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "还没洗澡就别睡。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你们吃早饭了吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我吃了。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我也吃了。",
+  "roles": [
+   "朋友"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "除了我，你们都吃了？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "谁让你起得这么晚！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "除了",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "都",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "晚",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "除了我，你们都吃了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "除了我，你们都没吃。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "今天去爬山吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "如果不下雨，我们就去。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "如果下雨呢？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那就继续睡觉！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "如果",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "下雨",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "继续",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "如果下雨，我们就不去。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "爬山真无聊。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我们一边爬山，一边聊天吧。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "聊什么？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "聊聊你的女朋友？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我没有女朋友！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "无聊",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一边",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "聊天",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "女朋友",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我们一边爬山，一边聊天。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们爬山时不聊天。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你怎么越走越慢了？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我越爬越累。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "快到山顶了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你刚才也是这么说的！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "慢",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "越爬越累",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "山顶",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "刚才",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我越爬越不想走了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "休息一下吧。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我累得走不动了。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "那我们坐一会儿吧。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一下",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "走不动",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "一会儿",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我没那么累，还走得动。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你拍了几张照片？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "五张。",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "拍得怎么样？",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "张张都好看！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "拍",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "张",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "照片",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "好看",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "张张都好看。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这些照片不都好看。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我们终于到了！",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "这里真漂亮！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "只要坚持，就能到山顶。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "下次我们坐缆车吧！",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "终于",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "坚持",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "缆车",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "如果不坚持，就很难到山顶。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ }
+]
