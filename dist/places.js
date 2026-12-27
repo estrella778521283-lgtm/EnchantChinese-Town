@@ -125,6 +125,12 @@ function buildPlaces(scenes,all,words,practice){
  lesson('fitting mall','试穿和换尺码','店员 顾客',
  '这条裙子合适吗？/Does this dress fit?;有点儿小。/It’s a bit small.;您要试试中号吗？/Would you like to try a medium?;好，请帮我换一条。/Yes. Could you get me another one?',
  '合适/fit well;有点儿/a little;中号/medium size;换/change','说大小|有点儿 + 形容词|“有点儿小”表示比想要的小。','这条裙子有点儿小。/This dress is a little small.','这条裙子不太合适。/This dress doesn’t fit very well.','她为什么要换？/Why does she want another dress?;有点儿小。/It’s a little small.;太大了。/It’s too big.');
+ lesson('baOffice school office','把字句① 谁把我的苹果吃了？','小林 小安',
+ '谁把我的苹果吃了？/Who ate my apple?;对不起，我把你的苹果吃了。我以为是我的。/Sorry, I ate your apple. I thought it was mine.;没关系。对了，老师的书呢？/That’s OK. By the way, where’s the teacher’s book?;在我这儿。我把书交给谁？/I have it. Who should I give it to?;把书交给王老师吧。/Give it to Ms. Wang.;王老师不在，我把书放在哪儿？/She’s out. Where should I put the book?;把书放在老师的桌子上吧。/Put it on the teacher’s desk.;好，我把书放在这儿了。/OK, I’ve put it here.',
+ '把/marks the thing being acted on;苹果/apple;吃/eat;交给/hand to;放在/put in or on;桌子/desk','谁把什么怎么了？|谁 + 把 + 什么 + 动作 + 了|“我吃了你的苹果”也可以说“我把你的苹果吃了”。说书放在哪儿，用“放在 + 地点”。说交给谁，用“交给 + 人”。',0,'把书放在老师的桌子上吧。/Put the book on the teacher’s desk.','王老师不在，书放在哪儿？/Where does the book go while Ms. Wang is away?;老师的桌子上。/On the teacher’s desk.;书包里。/In the schoolbag.');
+ lesson('baClean school school','把字句② 放学后打扫教室','王老师 大明',
+ '放学了，大明，请把窗户打开。/School is over. Daming, please open the window.;好。老师，黑板也要擦吗？/OK. Should I wipe the board too?;要，请把黑板擦干净。/Yes, please wipe the board clean.;我把黑板擦干净了。椅子呢？/I’ve wiped it clean. What about the chairs?;把椅子摆好，再把垃圾扔掉。/Arrange the chairs, then throw away the rubbish.;都打扫好了，可以走了吗？/It’s all clean. Can I go now?;可以，走的时候记得把门关上。/Yes. Remember to close the door when you leave.;好，老师再见！/OK, goodbye!',
+ '窗户/window;打开/open;擦干净/wipe clean;摆好/arrange neatly;扔掉/throw away;关上/close','打扫得怎么样？|把 + 物品 + 动词 + 结果补语|“擦”是动作，“干净”是结果。“擦了”只说做过这个动作，“擦干净了”还告诉我们黑板已经干净了。','我把黑板擦干净了。/I wiped the board clean.','我把黑板擦了。/I wiped the board.','离开教室前要做什么？/What should you do before leaving?;把门关上。/Close the door.;把门打开。/Open the door.');
  lesson('office school','交作业','学生 王老师',
  '王老师，我来交作业。/Ms. Wang, I’m here to hand in my homework.;请把作业放在桌子上。/Please put it on the desk.;放在书旁边吗？/Beside the book?;对，谢谢。/Yes, thanks.',
  '交/hand in;作业/homework;放/put;旁边/beside','把字句|把 + 东西 + 放在 + 地点|说清楚把东西放到哪里。否定词放在“把”前面。',1,'别把作业放在椅子上。/Don’t put the homework on the chair.','作业放在哪儿？/Where should the homework go?;桌子上/on the desk;椅子上/on the chair');
@@ -265,7 +271,7 @@ function buildPlaces(scenes,all,words,practice){
  get('ep25').role.push('安检员');
  get('ep25').lines.push(['请把包放在托盘里。','Qǐng bǎ bāo fàng zài tuōpán li.','Please put your bag in the tray.',2],['好的，谢谢。','Hǎo de, xièxie.','Okay, thank you.',0]);
  words.ep25.push(['托盘','tuōpán','tray']);
- const order='fruit fruitCompare fruitMost scale ep4 trackCompare mall clothing fitting ep12b school hall office register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
+ const order='fruit fruitCompare fruitMost scale ep4 trackCompare mall clothing fitting ep12b school hall office baOffice baClean register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
  const rank=l=>order.includes(l.id)?order.indexOf(l.id):1000;
  all.sort((a,b)=>rank(a)-rank(b));
 }

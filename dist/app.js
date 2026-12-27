@@ -208,7 +208,7 @@ function renderLesson(){
   html=wordCard(word,example);
  }
  else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
-else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.id==='trackCompare'||active.id==='fruitMost'||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.id==='trackCompare'||active.id==='fruitMost'||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
+else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 
 $('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
@@ -240,12 +240,12 @@ else if(page===n){
  answered=yes;$('next').disabled=!yes;
 })}
 
- comparisonLesson(active.id,page,n);
+ interactiveLesson(active.id,page,n);
 }
 
-// Comparison lessons use the existing pager and completion state.
-function comparisonLesson(id,step,n){
- if(!['fruitCompare','fruitMost','trackCompare'].includes(id)||step<0||step>n)return;
+// Interactive lessons use the existing pager and completion state.
+function interactiveLesson(id,step,n){
+ if(!['fruitCompare','fruitMost','trackCompare','baOffice','baClean'].includes(id)||step<0||step>n)return;
  const root=document.createElement('section');
  root.className='cmp';
  root.innerHTML=`<style>
@@ -268,6 +268,8 @@ function comparisonLesson(id,step,n){
  const market=prices.map((x,i)=>x+'<br>'+[4,6,10][i]+' 元／斤');
  const pair=['🍉 西瓜<br>12 元／个','🍎 苹果<br>2 元／个'];
  if(step<n){
+  if(id==='baOffice')panel.innerHTML=tags(step<2?['🍎 谁','把','我的苹果','吃了？']:step<5?['📚 把书','交给','王老师']:['📚 把书','放在','老师的桌子上']);
+  if(id==='baClean')panel.innerHTML=tags([['窗户','打','开'],['黑板','擦','干净'],['黑板','擦','干净'],['黑板','擦','干净'],['椅子','摆','好'],['垃圾','扔','掉'],['门','关','上'],['门','关','上']][step].map((w,i)=>i===0?'把'+w:i===2?'<strong style="color:#087364">'+w+'</strong>':w));
   if(id==='fruitMost')panel.innerHTML=tags(market.slice(0,step<2?1:step<4?2:3));
   if(id==='fruitCompare')panel.innerHTML=tags(step<4?pair:['🍎 大苹果<br>2 元／个','🍎 小苹果<br>1.8 元／个']);
   if(id==='trackCompare'&&[1,3,5].includes(step))demo(step===5?['我','比他','跳得','高']:['他','比我','跑得','快'],step===3);
@@ -321,6 +323,23 @@ function comparisonLesson(id,step,n){
    out.textContent='✓ '+note;
    button(panel,i===tasks.length-1?'完成练习':'下一题',()=>quiz(tasks,i+1)).className='main'
   }))
+ }
+ if(id==='baOffice'){
+  quiz([
+   [tags(['🍎 我吃了你的苹果。']),'换成“把”字句，意思不变。',['我把你的苹果吃了。','你把我的苹果吃了。'],0,'我 → 把 → 你的苹果 → 吃了。'],
+   ['','想知道吃苹果的人，怎么问？',['你把什么吃了？','谁把我的苹果吃了？'],1,'问做动作的人，把“谁”放在句首。'],
+   [tags(['📚 书 → 王老师']),'我把书 ___ 王老师。',['放在','交给'],1,'交给谁？交给王老师。'],
+   [tags(['📚 书 → 老师的桌子上']),'老师不在，把书放在哪儿？',['把书放在老师的桌子上。','把书放在我的书包里。'],0,'放在哪儿？放在老师的桌子上。']
+  ]);return
+ }
+ if(id==='baClean'){
+  quiz([
+   [tags(['🪟 教室里有点闷。']),'请把窗户 ___，透透气。',['关上','打开'],1,'把窗户打开。“开”说的是结果。'],
+   ['','哪句话能确定黑板已经干净了？',['我把黑板擦干净了。','我把黑板擦了。'],0,'“擦”是动作，“干净”是结果。'],
+   ['','椅子有点乱，请把椅子 ___。',['扔掉','摆好'],1,'把椅子摆好，让教室更整齐。'],
+   [tags(['🗑️ 纸屑 → 垃圾桶']),'请把垃圾 ___。',['扔掉','关上'],0,'把垃圾扔掉。'],
+   ['','离开教室时，老师让大明做什么？',['把门打开。','把门关上。'],1,'把门关上。“上”表示门关严了。']
+  ]);return
  }
  if(id==='fruitCompare'){
   const v=tags(pair);
