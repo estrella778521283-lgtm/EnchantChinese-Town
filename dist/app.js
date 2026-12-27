@@ -208,7 +208,7 @@ function renderLesson(){
   html=wordCard(word,example);
  }
  else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
-else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
+else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.id==='trackCompare'||active.id==='fruitMost'||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.id==='trackCompare'||active.id==='fruitMost'||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 
 $('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
@@ -240,6 +240,152 @@ else if(page===n){
  answered=yes;$('next').disabled=!yes;
 })}
 
+ comparisonLesson(active.id,page,n);
+}
+
+// Comparison lessons use the existing pager and completion state.
+function comparisonLesson(id,step,n){
+ if(!['fruitCompare','fruitMost','trackCompare'].includes(id)||step<0||step>n)return;
+ const root=document.createElement('section');
+ root.className='cmp';
+ root.innerHTML=`<style>
+ .cmp{padding:10px 4px;color:#214b49;text-align:center;font-size:16px;line-height:1.55}
+ .cmp button,.cmp .tag{font:inherit;font-weight:650;color:#203d45;background:#eef7f4;border:1px solid #bddbd3;border-radius:14px;padding:9px 10px;min-height:44px;cursor:pointer}
+ .cmp button:focus-visible,.cmp button[aria-pressed=true]{outline:3px solid #127b77;outline-offset:1px}
+ .cmp .row{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px auto}
+ .cmp .tag{flex:1;padding:6px 2px;background:#fff9eb;border-color:#e8d6b4;cursor:default}
+ .cmp .blocks{flex-wrap:nowrap;position:relative}
+ .cmp .blocks>*{padding:10px 1px;flex:1;border:0;border-radius:12px;font-weight:700;white-space:nowrap;touch-action:none;user-select:none}
+ .cmp .main{background:#146b61;color:white}
+ .cmp output{display:block;margin:9px auto;font-weight:650}
+ .cmp h3{margin:5px auto;font-size:18px}
+ </style>`;
+ const panel=document.createElement('div');root.append(panel);
+ const content=$('content');
+ const prices=['🍎 苹果','🍊 橙子','🍇 葡萄'];
+ function tags(items){return '<div class="row">'+items.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div>'}
+ const colors=["#ffe29a","#baddff","#bfead4","#ffd0cc"];
+ const market=prices.map((x,i)=>x+'<br>'+[4,6,10][i]+' 元／斤');
+ const pair=['🍉 西瓜<br>12 元／个','🍎 苹果<br>2 元／个'];
+ if(step<n){
+  if(id==='fruitMost')panel.innerHTML=tags(market.slice(0,step<2?1:step<4?2:3));
+  if(id==='fruitCompare')panel.innerHTML=tags(step<4?pair:['🍎 大苹果<br>2 元／个','🍎 小苹果<br>1.8 元／个']);
+  if(id==='trackCompare'&&[1,3,5].includes(step))demo(step===5?['我','比他','跳得','高']:['他','比我','跑得','快'],step===3);
+  content.append(root);return;
+ }
+ content.replaceChildren(root);
+ function button(parent,label,action){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b
+ }
+ function row(parent){const r=document.createElement('div');r.className='row blocks';parent.append(r);return r}
+ function demo(words,reverse=false){
+  const r=row(panel);
+  const blocks=words.map((w,i)=>{const el=document.createElement('span');el.textContent=w;el.style.background=colors[i];r.append(el);return el});
+  if(reverse)r.insertBefore(blocks[2],blocks[1]);
+  const swap=button(panel,'⇄ 换一种说法',()=>{
+   const a=blocks[1],b=blocks[2],dx=b.offsetLeft-a.offsetLeft;
+   reverse=!reverse;r.insertBefore(reverse?b:a,reverse?a:b);
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   swap.disabled=true;
+   const moves=[a,b].map((el,i)=>{
+    const d=i?-dx:dx;
+    return el.animate([{transform:'translateX('+(-d)+'px)'},{transform:'translate('+(-d/2)+'px,'+(i?28:-28)+'px)'},{transform:'none'}],{duration:780,easing:'ease-in-out'}).finished
+   });
+   Promise.allSettled(moves).then(()=>swap.disabled=false)
+  });
+  r.setAttribute('aria-live','polite');
+ }
+ function complete(){
+  answered=true;$('next').disabled=false;
+  panel.innerHTML='<h3>✓ 练习完成 · Well done!</h3>';
+  button(panel,'再练一次',()=>{answered=false;go(n)});
+ }
+ if(answered){complete();return}
+ function quiz(tasks,i=0){
+  if(i===tasks.length){complete();return}
+  const [visual,prompt,options,answer,note]=tasks[i];
+  panel.innerHTML='<small>练习 '+(i+1)+' / '+tasks.length+'</small>'+visual+'<h3>'+prompt+'</h3><div class="row"></div><output role="status"></output>';
+  const r=panel.querySelector('.row:last-of-type'),out=panel.querySelector('output');
+  const picked=[];
+  options.forEach((label,k)=>button(r,label,()=>{
+   const order=Array.isArray(answer);
+   if(k!==(order?answer[picked.length]:answer)){
+    out.textContent=order?'看看剩下的价格，先选便宜的。':'再试一次 · Try again';return
+   }
+   if(order){
+    picked.push(k);r.children[k].disabled=true;
+    out.textContent=picked.map(j=>options[j]).join(' → ');
+    if(picked.length<answer.length)return
+   }
+   for(const b of r.children)b.disabled=true;
+   out.textContent='✓ '+note;
+   button(panel,i===tasks.length-1?'完成练习':'下一题',()=>quiz(tasks,i+1)).className='main'
+  }))
+ }
+ if(id==='fruitCompare'){
+  const v=tags(pair);
+  quiz([
+   [v,'西瓜比苹果贵多少钱？',['十二块钱','十块钱'],1,'12 − 2 = 10。贵十块钱。'],
+   [v,'怎么问差价？',['西瓜比苹果贵多少？','西瓜多少钱？'],0,'“贵多少”问差价。'],
+   [v,'西瓜比苹果贵吗？',['不，苹果更贵。','对，西瓜更贵。'],1,'也可以问“西瓜比苹果贵不贵？”'],
+   [v,'“西瓜比苹果贵”还可以怎么说？',['苹果没有西瓜那么贵。','西瓜没有苹果那么贵。'],0,'苹果比西瓜便宜十块钱。'],
+   [tags(['🍎 大苹果 2 元','🍎 小苹果 1.8 元']),'大苹果比小苹果……',['贵得多。','贵一点。'],1,'只差两角，贵一点。'],
+   [tags(['🍎 × 5','🍊 × 3']),'苹果比橙子……',['多两个。','少两个。'],0,'再加两个橙子，苹果和橙子就一样多了。']
+  ]);return
+ }
+ if(id==='fruitMost'){
+  const v=tags(market);
+  const melons=['小','中','大'].map((x,i)=>'<span style="font-size:'+(20+12*i)+'px">🍉</span><br>'+['A','B','C'][i]);
+  quiz([
+   [tags(market.slice(0,2)),'苹果和橙子，哪个更贵？',prices.slice(0,2),1,'橙子比苹果贵。'],
+   [v,'葡萄比橙子 ___ 贵。',['更','最'],0,'葡萄比橙子更贵。'],
+   [v,'点一下最便宜的水果。',prices,0,'苹果最便宜，葡萄最贵。'],
+   [v,'从便宜到贵依次点击。',[prices[2],prices[0],prices[1]],[1,2,0],'苹果 → 橙子 → 葡萄'],
+   [tags(melons.slice(0,2)),'哪个西瓜更大？',['A','B'],1,'B 比 A 大。'],
+   [tags(melons),'哪个西瓜最大？',['A','B','C'],2,'C 最大，A 最小。']
+  ]);return
+ }
+ const sets=[['他','比我','跑得','快'],['他','比我','跳得','高'],['她','比我','游得','快'],['他','比我','投得','远']];
+ function sortWords(i){
+  if(i===sets.length){complete();return}
+  const words=sets[i];
+  panel.innerHTML='<h3>排一排 · '+(i+1)+' / '+sets.length+'</h3>拖动词块，或点两个词块交换位置。<br><small>Drag or select two blocks to swap.</small>';
+  const r=row(panel),order=[3,2,0,1];
+  const out=document.createElement('output');out.setAttribute('role','status');panel.append(out);
+  let selected=null;
+  function exchange(a,b){
+   [order[a],order[b]]=[order[b],order[a]];selected=null;out.textContent='';draw()
+  }
+  function draw(){
+   r.replaceChildren();
+   order.forEach((k,j)=>{
+    const b=button(r,words[k],()=>{
+     if(selected!==null){exchange(selected,j);r.children[j].focus();return}
+     selected=j;b.setAttribute('aria-pressed','true')
+    });
+    b.style.background=colors[k];b.setAttribute('aria-pressed','false');
+    b.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0)return;
+     b.setPointerCapture(e.pointerId);
+     b.onpointermove=m=>{b.style.transform='translate('+(m.clientX-e.clientX)+'px,'+(m.clientY-e.clientY)+'px)';b.style.zIndex=2;b.style.position='relative'};
+     b.onpointerup=b.onpointercancel=m=>{
+      b.onpointermove=null;b.style.transform='';b.style.zIndex='';
+      if(m.type==='pointercancel')return;
+      const dest=[...r.children].findIndex(el=>{const rect=el.getBoundingClientRect();return m.clientX>=rect.left&&m.clientX<=rect.right&&m.clientY>=rect.top-12&&m.clientY<=rect.bottom+12});
+      if(dest>=0&&dest!==j)exchange(j,dest)
+     }
+    }
+   })
+  }
+  draw();
+  const check=button(panel,'检查答案',()=>{
+   if(order[0]!==0||order[3]!==3){out.textContent='先说谁，最后说动作做得怎么样。';return}
+   check.remove();r.remove();out.textContent='✓ 两种说法，意思一样。';
+   demo(words,order[1]===2);
+   button(panel,i===sets.length-1?'完成练习':'下一题',()=>sortWords(i+1)).className='main'
+  });check.className='main'
+ }
+ sortWords(0)
 }
 function finishLesson(){
  if(!answered&&!done.includes(active.id)){go(active.lines.length);return}
