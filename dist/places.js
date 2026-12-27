@@ -101,6 +101,27 @@ function buildPlaces(scenes,all,words,practice){
  lesson('fruit fruit','挑水果','顾客 店员',
  '我想买个西瓜。/I’d like a watermelon.;这个怎么样？/How about this one?;这个太大了，有小一点的吗？/This one is too big. Do you have a smaller one?;有，这个小一点。/Yes. This one is a little smaller.',
  '西瓜/watermelon;太/too;大/big;小一点/a little smaller','比较大小|形容词 + 一点|买东西时，可以用“小一点”表示想换个稍小的。','这个小一点。/This one is a little smaller.','这个不够小。/This one isn’t small enough.','顾客想买什么？/What does the customer want?;西瓜/watermelon;香蕉/bananas','HSK 1–2');
+ lesson('fruitCost fruit fruit','贵一点还是贵得多？','顾客 店员',
+ '一个西瓜和一个苹果各多少钱？/How much for one watermelon and one apple?;一个西瓜十二块，一个苹果两块。/A watermelon is twelve yuan and an apple is two.;这个西瓜比这个苹果贵得多！/This watermelon costs much more than this apple!;是啊，这个苹果没有这个西瓜那么贵。/Right, this apple isn’t as expensive as this watermelon.',
+ '一个/one;贵/expensive;贵得多/much more expensive;苹果/apple','说大差别|A 比 B + 形容词 + 得多|“贵一点”表示差价小，“贵得多”表示差价大。这里比较的是各买一个的价钱。',2,'这个西瓜只比这个苹果贵一点。/This watermelon costs only a little more than this apple.','十二块和两块，差价大吗？/Is there a big difference between twelve and two yuan?;差价大。/Yes, a big difference.;只差一点。/Only a small difference.');
+ lesson('fruitCount fruit fruit','再买两个就一样多了','顾客 店员',
+ '篮子里有几个苹果、几个橙子？/How many apples and oranges are in the basket?;有五个苹果，三个橙子。/Five apples and three oranges.;苹果比橙子多两个。请再给我两个橙子。/There are two more apples than oranges. Two more oranges, please.;好，现在苹果和橙子一样多了。/Sure. Now there are as many apples as oranges.',
+ '篮子/basket;橙子/orange;多两个/two more;一样多/the same number','比较个数|A 比 B 多 + 数量短语；A 和 B 一样多|五个比三个多两个。再放两个橙子，两种水果就各有五个了。','苹果比橙子多两个。/There are two more apples than oranges.','苹果比橙子少两个。/There are two fewer apples than oranges.','再放两个橙子以后，哪种水果多？/After adding two oranges, which fruit is there more of?;苹果和橙子一样多。/There are equal numbers of both.;苹果比橙子多两个。/There are two more apples.');
+ lesson('fruitSize fruit fruit','哪个西瓜大？','顾客 店员',
+ '这两个西瓜，哪个大？/Which of these watermelons is bigger?;左边的西瓜比右边的大。/The one on the left is bigger than the one on the right.;那我要右边的，两个人吃。/Then I’ll take the one on the right for two people.;好，我帮您装起来。/Sure, I’ll bag it for you.',
+ '左边/left;右边/right;比/than;大/big','比大小|A 比 B + 形容词|先说要介绍的西瓜，再用“比”引出另一个。形容词前通常不加“很”。',1,'左边的西瓜比右边的小。/The watermelon on the left is smaller.','哪个西瓜小？/Which watermelon is smaller?;右边的。/The one on the right.;左边的。/The one on the left.');
+ lesson('fruitSweet fruit fruit','甜一点的苹果','顾客 店员',
+ '我想买甜一点的苹果。/I’d like slightly sweeter apples.;红苹果比青苹果甜一点。/The red apples are a little sweeter than the green ones.;差得多吗？/Is there a big difference?;不多，您尝尝。/Not much. Try one.',
+ '红苹果/red apple;青苹果/green apple;甜/sweet;一点/a little','说小差别|A 比 B + 形容词 + 一点|把“一点”放在“甜”后面，表示甜度只差一点。',1,'红苹果比青苹果甜得多。/The red apples are much sweeter.','红苹果比青苹果甜多少？/How much sweeter are the red apples?;甜一点。/A little sweeter.;甜得多。/Much sweeter.');
+ lesson('fruitPrice fruit fruit','一斤差多少钱？','顾客 店员',
+ '梨和苹果怎么卖？/How much are the pears and apples?;梨六块钱一斤，苹果四块钱一斤。/Pears are six yuan per jin and apples are four.;梨每斤比苹果贵两块钱。/Pears cost two yuan more per jin than apples.;对，您要哪种？/Right. Which would you like?',
+ '梨/pear;每斤/per jin;贵/expensive;两块钱/two yuan','说具体差价|A 比 B + 形容词 + 数量短语|六块减四块是两块。“贵”后面说的是差价。',2,'梨每斤比苹果贵六块钱。/Pears cost six yuan more per jin.','买一斤苹果比买一斤梨便宜多少？/How much less is a jin of apples than a jin of pears?;两块钱。/Two yuan.;四块钱。/Four yuan.');
+ lesson('fruitEqual fruit fruit','两串葡萄一样重吗？','顾客 店员',
+ '这两串葡萄哪串重？/Which bunch of grapes is heavier?;我称一下，这串和那串一样重。/Let me weigh them. This bunch weighs as much as that one.;都是一斤吗？/Do they both weigh one jin?;对，都是一斤。/Yes, one jin each.',
+ '串/bunch;葡萄/grapes;一样/the same;重/heavy','说相同点|A 和 B 一样 + 形容词|“一样”放在形容词前。“一样重”只说明重量相同。','这串和那串一样重。/This bunch weighs as much as that one.','这串比那串重。/This bunch is heavier.','两串葡萄的重量怎么样？/How do the two bunches compare in weight?;一样重。/They weigh the same.;这串重一点。/This one is a little heavier.');
+ lesson('fruitSour fruit fruit','哪种水果没那么酸？','顾客 店员',
+ '我怕酸，橙子和柠檬选哪个好？/I don’t like sour fruit. Should I get oranges or lemons?;橙子没有柠檬那么酸。/Oranges aren’t as sour as lemons.;那我买两个橙子。/Then I’ll take two oranges.;好，给您。/Sure, here you go.',
+ '橙子/orange;柠檬/lemon;酸/sour;那么/that','说程度较低|A 没有 B 那么 + 形容词|“橙子没有柠檬那么酸”也可以说“柠檬比橙子酸”。',1,'柠檬没有橙子那么酸。/Lemons aren’t as sour as oranges.','哪种水果更酸？/Which fruit is more sour?;柠檬。/Lemons.;橙子。/Oranges.');
  lesson('scale fruit','苹果有多重？','顾客 店员',
  '苹果多少钱一斤？/How much are the apples per jin?;四块钱一斤。/Four yuan per jin.;麻烦您称一下这两个苹果。/Could you weigh these two apples?;正好两斤，八块钱。/Exactly two jin. That’s eight yuan.',
  '苹果/apple;斤/jin (500 g);称/weigh;正好/exactly','请人帮忙|麻烦您 + 动词 + 一下|“一下”让请求听起来更客气。',2,'这两个不用称了。/There’s no need to weigh these two.','两个苹果多少钱？/How much do both apples cost?;八块钱/eight yuan;四块钱/four yuan');
@@ -256,7 +277,7 @@ function buildPlaces(scenes,all,words,practice){
  get('ep25').role.push('安检员');
  get('ep25').lines.push(['请把包放在托盘里。','Qǐng bǎ bāo fàng zài tuōpán li.','Please put your bag in the tray.',2],['好的，谢谢。','Hǎo de, xièxie.','Okay, thank you.',0]);
  words.ep25.push(['托盘','tuōpán','tray']);
- const order='fruit scale ep4 mall clothing fitting ep12b school hall office register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
+ const order='fruit fruitSize fruitSweet fruitCost fruitPrice fruitCount fruitEqual fruitSour scale ep4 mall clothing fitting ep12b school hall office register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
  const rank=l=>order.includes(l.id)?order.indexOf(l.id):1000;
  all.sort((a,b)=>rank(a)-rank(b));
 }
