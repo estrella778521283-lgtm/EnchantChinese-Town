@@ -1,0 +1,78 @@
+#firstDayScene {position:absolute;inset:0;z-index:1;overflow:hidden;background:#faf8ef;pointer-events:none;container-type:size}
+#firstDayScene[hidden],#firstDayScene [hidden]{display:none}
+.fd-wall,.fd-desk{position:absolute;inset:0}
+.fd-wall,.fd-desk{background:center / cover url("art/classroom.webp") no-repeat}
+/* Frame the original classroom so the shared shoe line sits on the platform. */
+#firstDayScene:is([data-day="2"],[data-day="3"],[data-day="4"],[data-day="school"]) > .fd-wall{
+ background-size:max(210cqw,246cqh) auto;
+ background-position:calc(61% - 11cqw) calc(71.4% + var(--foot-offset,21cqh));
+}
+#firstDayScene[data-day="school"]{--foot-offset:12.4cqh}
+.fd-front{width:max(104cqw,176cqh);aspect-ratio:756/500;position:absolute;left:55%;top:48%;transform:translate(-50%,-50%)}
+#firstDayScene[data-day="hall"] .fd-wall{background-image:url("art/hall.webp")}
+#firstDayScene[data-day="hall"] .fd-cast{inset-inline:8%}
+/* Keep the desk, other furniture and both people in one 756 x 500 coordinate space.
+   Crop the room around the hand-in area as a unit at different viewport sizes. */
+.fd-office{
+ --room-width:max(151.2cqh,100cqw);
+ position:absolute;width:var(--room-width);aspect-ratio:756/500;
+ left:clamp(calc(100cqw - var(--room-width)),calc(50cqw - var(--room-width) * .61),0px);
+ top:calc(13.5cqh - var(--room-width) * .08929);
+}
+.fd-office,.fd-office::after{background:url("art/office.webp") center / 100% 100% no-repeat}
+.fd-office .fd-cast{inset:0;padding:0}
+.fd-office .fd-student{position:absolute;transform:translateX(-50%);width:22%}
+.fd-office [data-person="teacher"]{left:49%;bottom:10%;height:77%}
+.fd-office [data-person="david"]{left:73%;bottom:8%;height:81%}
+.fd-office .fd-student::before{bottom:1.05%;height:4%;width:52%;background:radial-gradient(ellipse,#57352161,transparent 70%)}
+/* The front desk, mug and books occlude the teacher's lower body. */
+.fd-office::after{
+ content:"";position:absolute;inset:0;
+ clip-path:polygon(
+  0.00% 60.4%,43.39% 60.4%,43.39% 62.26%,46.26% 62.34%,
+  46.26% 61.22%,46.56% 60.98%,47.35% 60.74%,48.54% 60.62%,
+  49.87% 60.66%,51.12% 60.86%,51.59% 61.16%,51.53% 65.7%,
+  62.90% 66.46%,62.90% 68.6%,62.13% 70.8%,61.90% 100%,
+  0.00% 100%
+ );
+}
+.fd-alex{position:absolute;height:52%;left:31%;top:26%;clip-path:inset(0 0 50%);transform:translateX(-50%)}
+.fd-desk{clip-path:polygon(21.42% 51.3%,42.4% 51.3%,42.4% 72.8%,21.42% 72.8%)}
+.fd-molly{position:absolute;aspect-ratio:1;top:23%;left:53%;width:16%;border-radius:50%;background:#fff8e8;box-shadow:0 0 0 .5cqh #fff9e254,0 6px 16px #172d2830}
+.fd-molly img{display:block;width:100%}
+.fd-group{position:absolute;display:flex;gap:1cqw;bottom:5%;left:50%;transform:translateX(-50%);background:#fffdf7f2;padding:1.1cqh 1.9cqh;border-radius:100vmax;box-shadow:0 5px 24px #42332429}
+.fd-group img{width:min(12cqw,14cqh);border-radius:50%}
+.fd-cast{position:absolute;inset:0 1%;display:flex;align-items:end;justify-content:space-around;padding-bottom:5cqh}
+.fd-student{position:relative;flex:1;min-width:0;height:min(81cqh,83cqw)}
+/* Character height and transparent shoe padding are independent of pose and speaker. */
+.fd-student[data-person="teacher"]{--height:94%;--sole:1.65%}
+.fd-student[data-person="xiaoya"]{--height:91%;--sole:.28%}
+.fd-student[data-person="mary"]{--height:97%;--sole:.09%}
+.fd-student img{bottom:var(--sole,0%);position:absolute;left:50%;transform:translateX(-50%);height:var(--height,100%);width:auto;max-width:none;filter:drop-shadow(.22cqh .45cqh .6cqh #462d2221)}
+.fd-student:before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56%;height:5%;border-radius:50%;background:radial-gradient(ellipse,#734d364a,transparent 70%)}
+#firstDayScene[data-day="4"] .fd-cast{right:34%}
+.fd-calendar{position:absolute;background:#fffdf7;border:1px solid #e0dfce;box-shadow:0 1cqh 3cqh #30291c20;text-align:center}
+.fd-calendar{border-radius:2.2cqh;right:4%;width:29%;top:50%;transform:translateY(-50%);display:grid;gap:1cqh;padding:4cqh 1cqw;border-top:1.7cqh solid #4e8064}
+.fd-calendar strong{font:700 min(6.8cqw,10cqh)/1.4 system-ui;color:#295e46;border-block:1px dashed #c7d4c2;margin:1.5cqh 0}
+.fd-calendar [data-language="zh"]{font-size:min(4cqw,6cqh);font-weight:700}
+.fd-calendar [data-language="en"]{font-size:min(2.4cqw,3.8cqh);color:#596e5e}
+#lesson:has(#firstDayScene:not([hidden])) .dialogue-trigger .zh{font-size:clamp(24px,min(2.85vw,5vh),48px);line-height:1.45;text-wrap:pretty}
+#lesson:has(#firstDayScene:not([hidden])) .dialogue-trigger .py{font-size:clamp(17px,min(1.65vw,3vh),28px)}
+@container (aspect-ratio > 17/10){
+ .fd-front{width:100cqw;top:53%;left:50%}
+ .fd-alex{height:min(49%,76cqh);top:calc(51.3% - min(23.8%,37cqh))}
+ .fd-molly{top:calc(51.3% - 39cqh);width:34cqh;aspect-ratio:1}
+}
+@container (aspect-ratio < 1/1){.fd-front{width:154cqh;left:57%}.fd-student{height:81cqw}.fd-group{bottom:9%}}
+/* The clocks have a reserved row so that the figures never shift between lines. */
+#firstDayScene[data-day="school"] .fd-cast{padding-bottom:14cqh}
+#firstDayScene[data-day="school"] .fd-student{height:min(72cqh,82cqw)}
+.fd-time{
+ position:absolute;left:50%;top:calc(100% + .9cqh);transform:translateX(-50%);
+ display:flex;align-items:center;gap:.38em;white-space:nowrap;
+ background:#fffef8;color:#254e40;border:1px solid #b9cabc;border-radius:2em;
+ box-shadow:0 .45cqh 1.45cqh #48362114;
+ padding:.28em .62em;font:700 min(4.55cqh,4.2cqw)/1.15 system-ui;
+ font-variant-numeric:tabular-nums;
+}
+.fd-time svg{width:1.07em;height:1.07em;color:#577a69}

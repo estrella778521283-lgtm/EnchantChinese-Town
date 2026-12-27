@@ -1,0 +1,102 @@
+const itemLibrary = {
+ "book": "书",
+ "items/P001": "书（打开）",
+ "items/P002": "课本",
+ "items/P003": "本子",
+ "items/P004": "作业本",
+ "items/P005": "纸",
+ "items/P006": "铅笔",
+ "items/P007": "圆珠笔",
+ "items/P008": "钢笔",
+ "items/P009": "橡皮",
+ "items/P010": "彩笔",
+ "items/P011": "书包",
+ "items/P012": "铅笔盒",
+ "items/P013": "尺子",
+ "items/P014": "剪刀",
+ "items/P015": "胶水",
+ "items/P016": "字典",
+ "items/P017": "电脑",
+ "items/P018": "平板电脑",
+ "items/P019": "粉笔",
+ "items/P020": "黑板擦",
+ "items/P001-B": "书（合上）",
+ "items/P011-B": "书包（打开）",
+ "items/P012-B": "铅笔盒（合上）",
+ "items/EX01": "笔袋",
+ "phone": "手机",
+ "suitcase": "行李箱",
+ "passport": "护照",
+ "water": "水",
+ "goggles": "泳镜",
+ "shoe": "运动鞋",
+ "coffee": "咖啡",
+ "bun": "包子",
+ "teaTable": "茶桌"
+};
+
+// Artwork and hit targets use the same normalized coordinates. Fixed props belong
+// to their lesson, vocabulary illustrations only to the corresponding word.
+function mountSceneItems(stage,uri){
+ const root=document.createElement('div');
+ root.id='sceneItems'; stage.append(root);
+ const title=src=>itemLibrary[src]||'自定义物品';
+ function render(settings,meta){
+  const {prop,trio,table,original,day}=meta;
+  const W=stage.clientWidth,H=stage.clientHeight,unit=Math.min(W,H);
+  const items=[];
+  if(day===3){
+   const size=Math.min(.17*W,.21*H);
+   items.push({key:'lessonBook',src:'book',size,x:.337,y:.91-size/(2*H),disc:true,angle:-9})
+  }
+  if(day===4)items.push({key:'lessonSchedule',src:'calendar',name:'课程表',size:.28*unit,x:.815,y:.5,card:document.querySelector('#firstDayScene .fd-calendar')});
+  if(table){
+   const size=.536*Math.min(H,.655*W);
+   items.push({key:'teaTable',src:'teaTable',size,x:.5,y:.976-size/(2*H)})
+  }
+  if(prop){
+   const size=1.06*(original?Math.min(W*.165,H*.19):Math.min(W*(trio?.173:.235),H*.278));
+   items.push({key:'word-'+prop,src:prop,size,x:original?.12:trio?.664:.5,y:original?.845:trio?.724:.61,disc:true})
+  }
+  for(const [key,v] of Object.entries(settings)){
+   if(key.startsWith('extra-')&&v.initial)items.push({key,src:v.initial,size:.215*unit,x:v.left,y:v.top,extra:true})
+  }
+  const kept=new Set(),list=[],area=root.getBoundingClientRect();
+  for(const item of items){
+   const key=item.key,v=settings[key]||{},src=v.src||item.src,scale=v.scale||1;
+   const name=src==='calendar'?item.name:title(src);
+   const offsetX=v.x||0,offsetY=v.y||0;
+   let node;
+   if(item.card){
+    item.card.hidden=src!=='calendar'||!!v.hide;
+    item.card.style.translate=(offsetX*W)+'px '+(offsetY*H)+'px';
+    item.card.style.transform='translateY(-50%) scale('+scale+')';
+   }
+   if(src==='calendar')node=item.card;
+   else{
+    node=document.getElementById('object-'+key);
+    if(!node){
+     node=document.createElement('div');node.id='object-'+key;
+     const im=new Image();im.draggable=false;node.append(im);root.append(node)
+    }
+    kept.add(node);
+    const im=node.firstChild,url=uri(src);
+    if(im.getAttribute('src')!==url)im.src=url;
+    im.alt=name;node.hidden=!!v.hide;
+    node.className='scene-object'+((v.disc??item.disc)?' disc':'');
+    node.style.left=((item.x+offsetX)*100)+'%';
+    node.style.top=((item.y+offsetY)*100)+'%';
+    node.style.width=item.size*scale+'px';
+    node.style.transform='translate(-50%,-50%) rotate('+(v.angle??(v.src?0:item.angle||0))+'deg)';
+    im.style.transform=v.flip?'scaleX(-1)':'';
+   }
+   list.push({key,src:item.src,name,object:true,extra:item.extra,hidden:!!v.hide,disc:!!item.disc,card:src==='calendar',bounds(){
+    const r=node.getBoundingClientRect();
+    return {x:r.left-area.left,y:r.top-area.top,w:r.width,h:r.height}
+   }})
+  }
+  for(const el of Array.from(root.children))if(!kept.has(el))el.remove();
+  return list
+ }
+ return {render}
+}

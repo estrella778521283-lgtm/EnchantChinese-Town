@@ -66,6 +66,93 @@
   ]
  },
  {
+  "text": "一个西瓜和一个苹果各多少钱？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "一个西瓜十二块，一个苹果两块。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "西瓜比苹果贵。",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "对，西瓜比苹果贵十块钱。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "那我买一个苹果，便宜一点的有吗？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "有，小苹果比大苹果便宜一点。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "贵",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "便宜",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "十块钱",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "苹果没有西瓜那么贵。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
   "text": "苹果多少钱一斤？",
   "roles": [
    "顾客"
@@ -82,6 +169,107 @@
   ],
   "kinds": [
    "line"
+  ]
+ },
+ {
+  "text": "橙子呢？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "六块钱一斤。橙子比苹果贵。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那葡萄呢？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "葡萄更贵，十块钱一斤。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "这三种水果，哪种最贵？",
+  "roles": [
+   "顾客"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "葡萄最贵，苹果最便宜。",
+  "roles": [
+   "水果店员"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "橙子",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "葡萄",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "更",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "最",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "葡萄比橙子更贵。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这三种水果里，葡萄最贵。",
+  "roles": [],
+  "kinds": [
+   "grammar"
   ]
  },
  {
@@ -162,6 +350,98 @@
   ],
   "kinds": [
    "line"
+  ]
+ },
+ {
+  "text": "你和小华，谁跑得快？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "他比我跑得快。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line",
+   "grammar"
+  ]
+ },
+ {
+  "text": "他跑得比你快很多吗？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "他跑得比我快。只快一点。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "那谁跳得高？",
+  "roles": [
+   "男生"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我比他跳得高。",
+  "roles": [
+   "女生"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "跑",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "快",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "跳",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "高",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "他跑得比我快。",
+  "roles": [],
+  "kinds": [
+   "grammar"
   ]
  },
  {
@@ -482,9 +762,9 @@
   ]
  },
  {
-  "text": "同学们好！今天我们来比较上课时间。",
+  "text": "大家好！",
   "roles": [
-   "王老师"
+   "杨老师"
   ],
   "kinds": [
    "line",
@@ -492,9 +772,31 @@
   ]
  },
  {
-  "text": "小林和小安每天几点上课？",
+  "text": "老师，您好！",
   "roles": [
-   "王老师"
+   "全班同学"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "你们好！",
+  "roles": [
+   "茉莉"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "你好！",
+  "roles": [
+   "全班同学"
   ],
   "kinds": [
    "line",
@@ -502,18 +804,213 @@
   ]
  },
  {
-  "text": "小林七点半上课，小安八点上课。",
+  "text": "大家",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "您",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "你们",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "你好",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "你好，我叫大卫。你叫什么名字？",
   "roles": [
-   "大明"
+   "大卫"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我叫小雅，是泰国人。你呢？",
+  "roles": [
+   "小雅"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我是英国人。",
+  "roles": [
+   "大卫"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你们好！我叫阿泰，我也是泰国人。",
+  "roles": [
+   "阿泰"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "叫",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "什么",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "名字",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "泰国人",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "英国人",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "也",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我叫大卫。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "你叫什么名字？",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "大卫，这是你的书吗？",
+  "roles": [
+   "玛丽"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "不是我的。",
+  "roles": [
+   "大卫"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "小雅，是你的吗？",
+  "roles": [
+   "玛丽"
   ],
   "kinds": [
    "line"
   ]
  },
  {
-  "text": "那谁上课早？",
+  "text": "是我的，谢谢！",
   "roles": [
-   "王老师"
+   "小雅"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "这",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "你的",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "吗",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我的",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "这是我的书。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "这不是我的书。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "今天星期几？",
+  "roles": [
+   "大卫"
   ],
   "kinds": [
    "line",
@@ -521,27 +1018,189 @@
   ]
  },
  {
-  "text": "小林比小安早半个小时。",
+  "text": "今天星期三。下午两点有游泳课。",
   "roles": [
-   "大明"
+   "小雅"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "你会游泳吗？",
+  "roles": [
+   "大卫"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "会。你呢？",
+  "roles": [
+   "小雅"
   ],
   "kinds": [
    "line"
+  ]
+ },
+ {
+  "text": "今天",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "星期三",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "下午",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "两点",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "会",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "游泳",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "小雅，你今天几点来的？",
+  "roles": [
+   "杨老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我七点半来的。",
+  "roles": [
+   "小雅"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "那大卫呢？",
+  "roles": [
+   "杨老师"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "我七点四十来的。",
+  "roles": [
+   "大卫"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我比大卫来得早。杨老师，您呢？",
+  "roles": [
+   "小雅"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我七点来的，比你们都早。",
+  "roles": [
+   "杨老师"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "七点半",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "七点四十",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "比",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "来得早",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "小雅比大卫来得早。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "杨老师比小雅来得早。",
+  "roles": [],
+  "kinds": [
+   "grammar"
   ]
  },
  {
   "text": "你去哪儿？",
   "roles": [
-   "小林"
+   "小雅"
   ],
   "kinds": [
    "line"
   ]
  },
  {
-  "text": "我去找王老师。",
+  "text": "我去找杨老师。",
   "roles": [
-   "小安"
+   "大卫"
   ],
   "kinds": [
    "line",
@@ -551,7 +1210,7 @@
  {
   "text": "她的办公室在哪儿？",
   "roles": [
-   "小林"
+   "小雅"
   ],
   "kinds": [
    "line",
@@ -561,7 +1220,7 @@
  {
   "text": "在走廊的右边。",
   "roles": [
-   "小安"
+   "大卫"
   ],
   "kinds": [
    "line",
@@ -597,9 +1256,9 @@
   ]
  },
  {
-  "text": "王老师，我来交作业。",
+  "text": "杨老师，我来交作业。",
   "roles": [
-   "学生"
+   "大卫"
   ],
   "kinds": [
    "line",
@@ -609,7 +1268,7 @@
  {
   "text": "请把作业放在桌子上。",
   "roles": [
-   "王老师"
+   "杨老师"
   ],
   "kinds": [
    "line",
@@ -620,7 +1279,7 @@
  {
   "text": "放在书旁边吗？",
   "roles": [
-   "学生"
+   "大卫"
   ],
   "kinds": [
    "line",
@@ -630,7 +1289,7 @@
  {
   "text": "对，谢谢。",
   "roles": [
-   "王老师"
+   "杨老师"
   ],
   "kinds": [
    "line"
@@ -652,6 +1311,244 @@
  },
  {
   "text": "别把作业放在椅子上。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "谁把我的苹果吃了？",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "对不起，我把你的苹果吃了。我以为是我的。",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "没关系。对了，老师的书呢？",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "在我这儿。我把书交给谁？",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "把书交给王老师吧。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "王老师不在，我把书放在哪儿？",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "把书放在老师的桌子上吧。",
+  "roles": [
+   "小林"
+  ],
+  "kinds": [
+   "line",
+   "grammar",
+   "example"
+  ]
+ },
+ {
+  "text": "好，我把书放在这儿了。",
+  "roles": [
+   "小安"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "把",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "吃",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "交给",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "放在",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "放学了，大明，请把窗户打开。",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好。老师，黑板也要擦吗？",
+  "roles": [
+   "大明"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "要，请把黑板擦干净。",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "我把黑板擦干净了。椅子呢？",
+  "roles": [
+   "大明"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "把椅子摆好，再把垃圾扔掉。",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "都打扫好了，可以走了吗？",
+  "roles": [
+   "大明"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "可以，走的时候记得把门关上。",
+  "roles": [
+   "王老师"
+  ],
+  "kinds": [
+   "line",
+   "example"
+  ]
+ },
+ {
+  "text": "好，老师再见！",
+  "roles": [
+   "大明"
+  ],
+  "kinds": [
+   "line"
+  ]
+ },
+ {
+  "text": "窗户",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "打开",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "擦干净",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "摆好",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "扔掉",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "关上",
+  "roles": [],
+  "kinds": [
+   "word"
+  ]
+ },
+ {
+  "text": "我把黑板擦干净了。",
+  "roles": [],
+  "kinds": [
+   "grammar"
+  ]
+ },
+ {
+  "text": "我把黑板擦了。",
   "roles": [],
   "kinds": [
    "grammar"
@@ -1046,13 +1943,6 @@
  },
  {
   "text": "一点儿",
-  "roles": [],
-  "kinds": [
-   "word"
-  ]
- },
- {
-  "text": "比",
   "roles": [],
   "kinds": [
    "word"
@@ -1600,13 +2490,6 @@
   ]
  },
  {
-  "text": "跑",
-  "roles": [],
-  "kinds": [
-   "word"
-  ]
- },
- {
   "text": "圈",
   "roles": [],
   "kinds": [
@@ -1622,20 +2505,6 @@
  },
  {
   "text": "泳池",
-  "roles": [],
-  "kinds": [
-   "word"
-  ]
- },
- {
-  "text": "会",
-  "roles": [],
-  "kinds": [
-   "word"
-  ]
- },
- {
-  "text": "游泳",
   "roles": [],
   "kinds": [
    "word"

@@ -179,7 +179,7 @@ window.drawOutdoorLesson=function(id){
   let [a,b]=at((i?1:-1)*(pool?1.8:2.22),front);
   const k=1.4;
   person(v,a,b,{hair:i?1:0,skin:i?skins[1]:skins[0],shirt:i?'#448499':'#dc784e'},(i?.38:-.38)-(pool?1.31:.18),0,false,k);
-  if(i===currentSpeaker())setSpeakerAnchor(v.project(a,2.05*k,b))
+
  }
  v.flush()
 };

@@ -1,16 +1,27 @@
 // Check actual pages after all room, actor, and vocabulary overrides.
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const {allLessons,scenes,rooms,lessonWords,storyArt,speech,files}=require('./load_lessons');
+const {allLessons,scenes,rooms,lessonWords,storyArt,openingDay,castLibrary,itemLibrary,speech,files}=require('./load_lessons');
 const root=path.resolve(__dirname,'../dist'),images=new Set(),voices=speech.getRoleGender();
 const index=['# 课程配图索引','','由 node tools/check_assets.js 生成。场景合绘图已包含人物，请勿再叠加立绘。点击图片名可查看网页配图。','','| 地点与场景 | 课程 | 构图 | 底图 | 角色与道具 |','|---|---|---|---|---|'];
 let cues=0,pages=0;
 const link=k=>'['+k+'](../dist/art/'+k+'.webp)';
+function artwork(l,i){
+ const day=openingDay.sceneKey(l);
+ if(!day)return storyArt.plan(l,i);
+ const keys=day===1?['teacher','molly',...openingDay.faces.map(n=>n+'-avatar-listen')]:openingDay.poses[day];
+ const cast=keys.map((key,k)=>({src:'firstday/'+key,c:day===1?(k===0?1:k===1?3:2):k+1}));
+ return {back:day==='hall'||day==='office'?day:'classroom',cast,actor:l.lines[i]?.[3]+1,prop:day===3?'book':null};
+}
+for(const k of [...Object.values(castLibrary).flatMap(Object.keys),...Object.keys(itemLibrary)]){
+ const resource=k.replace(/^items\//,'props/school/web/');
+ assert.ok(fs.existsSync(path.join(root,'art',resource+'.webp')),resource);
+}
 const list=allLessons.map(l=>{
- const base=storyArt.plan(l,null), nouns=lessonWords[l.id],assets=new Set(),speakers={};
+ const base=artwork(l,null), nouns=lessonWords[l.id],assets=new Set(),speakers={};
  assert.ok(nouns?.length,l.id);
  for(const [word] of nouns) assert.ok(l.lines.some(line=>line[0].includes(word)),l.id+' '+word);
  for(let i=-nouns.length;i<=l.lines.length+2;i++){
-  const p=storyArt.plan(l,i);pages++;
+  const p=artwork(l,i);pages++;
   assert.equal(p.back,base.back);assert.deepEqual(p.cast,base.cast);
   for(const k of [...p.cast.map(a=>a.src),p.prop].filter(Boolean))assets.add(k);
   if(!l.lines[i])continue;

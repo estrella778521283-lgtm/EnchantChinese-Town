@@ -4,7 +4,7 @@ const rooms={
  fruit:['Shuǐguǒ qū','水果挑选区','Fruit display'],scale:['Chēngzhòng qū','称重区','Weighing station'],payFruit:['Shuǐguǒdiàn shōuyíntái','水果店收银台','Fruit checkout'],
  breakfast:['Zǎocāndiàn','早餐店','Breakfast shop'],bubble:['Nǎichádiàn','奶茶店','Bubble tea shop'],mart:['Biànlìdiàn','便利店','Convenience store'],
  clothing:['Fúzhuāngdiàn','服装店','Clothing shop'],beads:['Pīndòudiàn','拼豆店','Bead studio'],fitting:['Shìyījiān','试衣间','Fitting room'],mall:['Shāngchǎng dàtīng','商场大厅','Mall lobby'],
- school:['Jiàoshì','教室','Classroom'],hall:['Zǒuláng','走廊','Corridor'],office:['Lǎoshī bàngōngshì','老师办公室','Teachers’ office'],
+ school:['Jiàoshì','教室','Classroom'],hall:['Zǒuláng','走廊','Corridor'],office:['Bàngōngshì','办公室','Office'],
  apartment:['Gōngyù kètīng','公寓客厅','Living room'],kitchen:['Chúfáng','厨房','Kitchen'],bedroom:['Wòshì','卧室','Bedroom'],
  hotel:['Jiǔdiàn dàtīng','酒店大堂','Hotel lobby'],elevator:['Diàntī kǒu','电梯口','Elevator lobby'],room:['Jiǔdiàn kèfáng','酒店客房','Hotel room'],
  airport:['Zhíjī guìtái','值机柜台','Check-in counter'],security:['Ānjiǎn chù','安检处','Security checkpoint'],gate:['Dēngjīkǒu','登机口','Boarding gate'],baggage:['Xíngli tíqǔ chù','行李提取处','Baggage claim'],arrivals:['Dàodá dàtīng','到达大厅','Arrivals hall'],pickupTaxi:['Jīchǎng shàngchē diǎn','机场上车点','Airport taxi pick-up'],
@@ -89,7 +89,7 @@ function buildPlaces(scenes,all,words,practice){
  function say(z){
   let p=pinyinPro.pinyin(z,{toneSandhi:true}).replace(/nǎ ér/g,'nǎr').replace(/nà ér/g,'nàr').replace(/diǎn ér/g,'diǎnr').replace(/huì ér/g,'huìr').replace(/jiù dé/g,'jiù děi').replace(/ dé /g,' de ').replace(/^bù liǎo/,'bù le').replace(/qún zǐ/g,'qúnzi').replace(/shì shì/g,'shìshi').replace(/hái shì/g,'háishi').replace(/duō shǎo/g,'duōshao').replace(/xiè xiè/g,'xièxie').replace(/xiǎo ān/g,'Xiǎo’ān').replace(/xiǎo lín/g,'Xiǎolín').replace(/wáng lǎo/g,'Wáng lǎo').replace(/shàng hǎi/g,'Shànghǎi').replace(/gè(?= |$)/g,'ge').replace(/shuí/g,'shéi');
   for(let word of phrases)p=p.replaceAll(word,word.replaceAll(' ',''));
-  return p.replace(/\s*([，。！？、])/g,(_,c)=>({'，':',','。':'.','！':'!','？':'?','、':','})[c]).replace(/(^|[.!?] )([a-zà-ž])/g,(_,a,c)=>a+c.toUpperCase());
+  return p.replace(/yáng lǎoshī/g,'Yáng lǎoshī').replace(/\s*([，。！？、])/g,(_,c)=>({'，':',','。':'.','！':'!','？':'?','、':','})[c]).replace(/(^|[.!?] )([a-zà-ž])/g,(_,a,c)=>a+c.toUpperCase());
  }
  const tri=s=>{let [z,e]=s.split('/');return [z,say(z),e].join('|')};
  const list=s=>s.split(';').map(tri).join(';');
@@ -131,11 +131,17 @@ function buildPlaces(scenes,all,words,practice){
  lesson('baClean school school','把字句② 放学后打扫教室','王老师 大明',
  '放学了，大明，请把窗户打开。/School is over. Daming, please open the window.;好。老师，黑板也要擦吗？/OK. Should I wipe the board too?;要，请把黑板擦干净。/Yes, please wipe the board clean.;我把黑板擦干净了。椅子呢？/I’ve wiped it clean. What about the chairs?;把椅子摆好，再把垃圾扔掉。/Arrange the chairs, then throw away the rubbish.;都打扫好了，可以走了吗？/It’s all clean. Can I go now?;可以，走的时候记得把门关上。/Yes. Remember to close the door when you leave.;好，老师再见！/OK, goodbye!',
  '窗户/window;打开/open;擦干净/wipe clean;摆好/arrange neatly;扔掉/throw away;关上/close','打扫得怎么样？|把 + 物品 + 动词 + 结果补语|“擦”是动作，“干净”是结果。“擦了”只说做过这个动作，“擦干净了”还告诉我们黑板已经干净了。','我把黑板擦干净了。/I wiped the board clean.','我把黑板擦了。/I wiped the board.','离开教室前要做什么？/What should you do before leaving?;把门关上。/Close the door.;把门打开。/Open the door.');
- lesson('office school','交作业','学生 王老师',
- '王老师，我来交作业。/Ms. Wang, I’m here to hand in my homework.;请把作业放在桌子上。/Please put it on the desk.;放在书旁边吗？/Beside the book?;对，谢谢。/Yes, thanks.',
- '交/hand in;作业/homework;放/put;旁边/beside','把字句|把 + 东西 + 放在 + 地点|说清楚把东西放到哪里。否定词放在“把”前面。',1,'别把作业放在椅子上。/Don’t put the homework on the chair.','作业放在哪儿？/Where should the homework go?;桌子上/on the desk;椅子上/on the chair');
- lesson('hall school','课间问路','小林 小安',
- '你去哪儿？/Where are you going?;我去找王老师。/I’m going to see Ms. Wang.;她的办公室在哪儿？/Where is her office?;在走廊的右边。/On the right side of the corridor.',
+ add('office','school','office','交作业','大卫 杨老师',
+ `杨老师，我来交作业。|Yáng lǎoshī, wǒ lái jiāo zuòyè.|Ms. Yang, I’m here to hand in my homework.
+请把作业放在桌子上。|Qǐng bǎ zuòyè fàng zài zhuōzi shàng.|Please put it on the desk.
+放在书旁边吗？|Fàng zài shū pángbiān ma?|Beside the book?
+对，谢谢。|Duì, xièxie.|Yes, thanks.`,
+ list('交/hand in;作业/homework;放/put;旁边/beside'),'把字句|把 + 东西 + 放在 + 地点|说清楚把东西放到哪里。否定词放在“把”前面。',
+ '请把作业放在桌子上。|Qǐng bǎ zuòyè fàng zài zhuōzi shàng.|Please put it on the desk.',
+ '别把作业放在椅子上。|Bié bǎ zuòyè fàng zài yǐzi shàng.|Don’t put the homework on the chair.',
+ tri('作业放在哪儿？/Where should the homework go?'),'桌子上|zhuōzi shàng|on the desk','椅子上|yǐzi shàng|on the chair','HSK 2–3');
+ lesson('hall school','课间问路','小雅 大卫',
+ '你去哪儿？/Where are you going?;我去找杨老师。/I’m going to see Ms. Yang.;她的办公室在哪儿？/Where is her office?;在走廊的右边。/On the right side of the corridor.',
  '找/look for;办公室/office;走廊/corridor;右边/right side','问地点|人或地方 + 在哪儿|问位置用“在哪儿”，回答用“在”加地点。','办公室在右边。/The office is on the right.','办公室不在左边。/The office isn’t on the left.','办公室在哪边？/Which side is the office on?;右边/right;左边/left','HSK 1–2');
  lesson('gate airport','在登机口等飞机','旅客 工作人员',
  '请问，开始登机了吗？/Excuse me, has boarding started?;还没有。/Not yet.;还要等多久？/How much longer do we have to wait?;再等十分钟就可以登机了。/You can board in another ten minutes.',
@@ -169,7 +175,6 @@ function buildPlaces(scenes,all,words,practice){
  '明天/tomorrow;起床/get up;早/early;出门/leave home','说时间|时间 + 动词|先说几点，再说做什么。','我们六点半起床。/We get up at six thirty.','我们不在七点起床。/We don’t get up at seven.','他们几点出门？/When do they leave?;七点/seven;六点半/six thirty','HSK 1–2');
  // Corrections to stories which changed location or speaker mid-scene.
  function rewrite(id,roles,dialogue,lex){return edit(id,roles,talk(dialogue),lex&&list(lex))}
- rewrite('school','王老师 大明','同学们好！今天我们来比较上课时间。/Hello, class! Today we’ll compare class times.;王老师好！/Hello, Ms. Wang!;小林和小安每天几点上课？/What time do Xiaolin and Xiao’an start class every day?;小林七点半上课，小安八点上课。/Xiaolin starts at seven thirty and Xiao’an at eight.;那谁上课早？/So who starts earlier?;小林比小安早半个小时。/Xiaolin starts half an hour earlier than Xiao’an.').title='谁上课更早？';
  rewrite('ep5','男生 路人','你好，请问茶馆在哪儿？/Excuse me, where’s the teahouse?;先往前走，再往右拐。/Go straight, then turn right.;在那家水果店旁边吗？/Is it next to the fruit shop?;对，就在那儿。/Yes, right there.','请问/excuse me;茶馆/teahouse;往前走/go straight;右拐/turn right;那儿/there');
  rewrite('ep13','男生 女生','我们点牛肉还是羊肉？/Shall we order beef or lamb?;你有什么推荐吗？/What would you recommend?;这家的牛肉很好吃。/The beef here is really good.;那就点牛肉吧。/Let’s order beef, then.','牛肉/beef;羊肉/lamb;推荐/recommend;好吃/delicious').title='火锅店里点菜';
  rewrite('ep14','男生 女生','你能吃辣吗？/Can you eat spicy food?;我不太能吃辣。/I can’t handle very spicy food.;那就点个鸳鸯锅吧，一边微辣，一边不辣。/Then let’s order a split hot pot, one side mildly spicy and the other not spicy.;好，我也想试试微辣的。/Good idea. I’d like to try the mild side too.');
@@ -271,7 +276,54 @@ function buildPlaces(scenes,all,words,practice){
  get('ep25').role.push('安检员');
  get('ep25').lines.push(['请把包放在托盘里。','Qǐng bǎ bāo fàng zài tuōpán li.','Please put your bag in the tray.',2],['好的，谢谢。','Hǎo de, xièxie.','Okay, thank you.',0]);
  words.ep25.push(['托盘','tuōpán','tray']);
- const order='fruit fruitCompare fruitMost scale ep4 trackCompare mall clothing fitting ep12b school hall office baOffice baClean register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
+ // 开学第一天. Keep episode identifiers stable so existing progress survives edits.
+ function firstDay(num,title,roles,lines,lex,head,pos,neg,q,right,other){
+   const l=add('firstday-'+num,'school','school',title,roles,lines,lex,head,pos,neg,q,right,other,'入门 · Beginner');
+   l.episode='第'+num+'课 · 开学第一天';
+   l.firstDay=num;
+ }
+ firstDay(1,'大家好！','杨老师 全班同学 茉莉',
+ `大家好！|Dàjiā hǎo!|Hello, everyone!|0
+老师，您好！|Lǎoshī, nín hǎo!|Hello, Ms. Yang!|1
+你们好！|Nǐmen hǎo!|Hi, everyone!|2
+你好！|Nǐ hǎo!|Hi!|1`,
+ '大家|dàjiā|everyone;老师|lǎoshī|teacher;您|nín|you (polite);你们|nǐmen|you (plural);你好|nǐ hǎo|hello',
+ '课堂问候|你好 / 您好 / 你们好|对一位同学说“你好”。向老师问好可以用“您好”。茉莉面对全班，所以说“你们好”。',
+ '老师，您好！|Lǎoshī, nín hǎo!|Hello, Ms. Yang!','你们好！|Nǐmen hǎo!|Hello, everyone!',
+ '杨老师说“大家好”，同学们怎么回答？|Yáng lǎoshī shuō “Dàjiā hǎo”, tóngxuémen zěnme huídá?|How do the students greet Ms. Yang in return?',
+ '老师，您好！|Lǎoshī, nín hǎo!|Hello, Ms. Yang!','你们好！|Nǐmen hǎo!|Hello, everyone!');
+ firstDay(2,'你叫什么名字？','大卫 小雅 阿泰',
+ `你好，我叫大卫。你叫什么名字？|Nǐ hǎo, wǒ jiào Dàwèi. Nǐ jiào shénme míngzi?|Hi, I’m David. What’s your name?|0
+我叫小雅，是泰国人。你呢？|Wǒ jiào Xiǎoyǎ, shì Tàiguó rén. Nǐ ne?|I’m Xiaoya. I’m Thai. How about you?|1
+我是英国人。|Wǒ shì Yīngguó rén.|I’m British.|0
+你们好！我叫阿泰，我也是泰国人。|Nǐmen hǎo! Wǒ jiào Ātài, wǒ yě shì Tàiguó rén.|Hi! I’m Atai. I’m Thai too.|2`,
+ '叫|jiào|to be called;什么|shénme|what;名字|míngzi|name;泰国人|Tàiguó rén|Thai;英国人|Yīngguó rén|British;也|yě|also',
+ '介绍自己|我叫 ＋ 名字|用“我叫……”介绍自己。想知道对方的名字，就把名字换成“什么名字”。',
+ '我叫大卫。|Wǒ jiào Dàwèi.|My name is David.','你叫什么名字？|Nǐ jiào shénme míngzi?|What’s your name?',
+ '谁说“我也是泰国人”？|Shéi shuō “Wǒ yě shì Tàiguó rén”?|Who says “I’m Thai too”?',
+ '阿泰|Ātài|Atai','大卫|Dàwèi|David');
+ firstDay(3,'这是你的书吗？','玛丽 大卫 小雅',
+ `大卫，这是你的书吗？|Dàwèi, zhè shì nǐ de shū ma?|David, is this your book?|0
+不是我的。|Bú shì wǒ de.|It’s not mine.|1
+小雅，是你的吗？|Xiǎoyǎ, shì nǐ de ma?|Xiaoya, is it yours?|0
+是我的，谢谢！|Shì wǒ de, xièxie!|It’s mine. Thank you!|2`,
+ '这|zhè|this;你的|nǐ de|your / yours;书|shū|book;吗|ma|yes-no question particle;我的|wǒ de|my / mine',
+ '确认物品的主人|这是 ＋ 你的 ＋ 书 ＋ 吗？|“的”说明东西属于谁。已经知道说的是书，就可以用“我的”代替“我的书”。句末加“吗”来提问。',
+ '这是我的书。|Zhè shì wǒ de shū.|This is my book.','这不是我的书。|Zhè bú shì wǒ de shū.|This isn’t my book.',
+ '这是大卫的书吗？|Zhè shì Dàwèi de shū ma?|Is this David’s book?',
+ '不是，是小雅的。|Bú shì, shì Xiǎoyǎ de.|No, it’s Xiaoya’s.','是，是大卫的。|Shì, shì Dàwèi de.|Yes, it’s David’s.');
+ firstDay(4,'你会游泳吗？','大卫 小雅',
+ `今天星期几？|Jīntiān xīngqī jǐ?|What day is it today?|0
+今天星期三。下午两点有游泳课。|Jīntiān xīngqīsān. Xiàwǔ liǎng diǎn yǒu yóuyǒng kè.|It’s Wednesday. We have swimming at two this afternoon.|1
+你会游泳吗？|Nǐ huì yóuyǒng ma?|Can you swim?|0
+会。你呢？|Huì. Nǐ ne?|Yes. How about you?|1
+我不会游泳。|Wǒ bú huì yóuyǒng.|I can’t swim.|0`,
+ '今天|jīntiān|today;星期三|xīngqīsān|Wednesday;下午|xiàwǔ|afternoon;两点|liǎng diǎn|two o’clock;会|huì|can (a learned skill);游泳|yóuyǒng|to swim',
+ '询问本领|你会 ＋ 动作 ＋ 吗？|“会”用来表达学会的本领。小雅会游泳，大卫不会游泳。表示没有学会时，在“会”前面加“不”。',
+ '我会游泳。|Wǒ huì yóuyǒng.|I can swim.','我不会游泳。|Wǒ bú huì yóuyǒng.|I can’t swim.',
+ '小雅会游泳吗？|Xiǎoyǎ huì yóuyǒng ma?|Can Xiaoya swim?',
+ '会。|Huì.|Yes, she can.','不会。|Bú huì.|No, she can’t.');
+ const order='fruit fruitCompare fruitMost scale ep4 trackCompare mall clothing fitting ep12b firstday-1 firstday-2 firstday-3 firstday-4 school hall office baOffice baClean register ep10 ep11 pharmacy cafe pair pickup coffeeSeat ep13 ep14 full ep16 ep38 airport ep23 ep24 ep25 gate ep30 ep31 ep32 ep33 ep34 ep35 ep9 ep36 ep37 fare'.split(' ');
  const rank=l=>order.includes(l.id)?order.indexOf(l.id):1000;
  all.sort((a,b)=>rank(a)-rank(b));
 }

@@ -2,7 +2,21 @@ const scenes=[
 {id:'cafe',zh:'咖啡店',en:'Café',icon:'☕',color:'#eac6a0',roof:'#b66a48',pos:[-4.8,-3.6],level:'HSK 1–2',topic:'想 / 要 · 量词',role:['店员','顾客'],lines:[['你想喝什么？','Nǐ xiǎng hē shénme?','What would you like to drink?',0],['我想喝一杯咖啡。','Wǒ xiǎng hē yì bēi kāfēi.','I would like a cup of coffee.',1],['你要热的还是冰的？','Nǐ yào rè de háishi bīng de?','Would you like it hot or iced?',0],['我要热的，谢谢！','Wǒ yào rè de, xièxie!','Hot, please. Thank you!',1]],grammar:['想 / 要：表达愿望和需求','主语 + 想 / 要 + 动词 / 名词','“想”表示愿望，“要”可表示具体需求。选择疑问句用“还是”。','我想喝茶。','Wǒ xiǎng hē chá. · I would like tea.','我不想喝咖啡。','Wǒ bù xiǎng hē kāfēi. · I don’t want coffee.'],question:'你想喝什么？',opts:['我想喝一杯茶。','我在喝哪儿？','我喝什么吗？'],answer:0},
 {id:'bakery',zh:'面包店',en:'Bakery',icon:'🥐',color:'#f1d9a1',roof:'#cf8954',pos:[0,-3.6],level:'HSK 1–2',topic:'多少钱 · 数量',role:['顾客','店员'],lines:[['这个面包多少钱？','Zhège miànbāo duōshao qián?','How much is this bread?',0],['一个五块钱。','Yí ge wǔ kuài qián.','Five yuan each.',1],['我买两个。','Wǒ mǎi liǎng ge.','I’ll buy two.',0],['一共十块钱。','Yígòng shí kuài qián.','Ten yuan altogether.',1]],grammar:['询问价格与数量','数量 + 量词 + 名词；……多少钱？','量词前通常用“两”表示数量二；价格中“块”是常用口语单位。','我买两个面包。','Wǒ mǎi liǎng ge miànbāo. · I’ll buy two loaves.','我不买面包。','Wǒ bù mǎi miànbāo. · I won’t buy bread.'],question:'你要买 two loaves of bread，怎么说？',opts:['我买二面包。','我买两个面包。','我买面包两。'],answer:1},
 {id:'library',zh:'图书馆',en:'Library',icon:'📚',color:'#adc9d1',roof:'#487f91',pos:[4.8,-3.6],level:'HSK 1–2',topic:'在 · 方位词',role:['学生','朋友'],lines:[['我的书在哪儿？','Wǒ de shū zài nǎr?','Where is my book?',0],['在桌子上。','Zài zhuōzi shàng.','It’s on the table.',1],['那支笔呢？','Nà zhī bǐ ne?','What about that pen?',0],['笔在书的旁边。','Bǐ zài shū de pángbiān.','The pen is beside the book.',1]],grammar:['在：说明人或物品的位置','人 / 物 + 在 + 处所 + 方位词','“在”后面的词语表示位置。如：上、下、里、旁边。','书在桌子上。','Shū zài zhuōzi shàng. · The book is on the table.','书不在桌子上。','Shū bú zài zhuōzi shàng. · The book is not on the table.'],question:'The pen is in the bag. 怎么说？',opts:['笔在书包上。','笔是书包。','笔在书包里。'],answer:2},
-{id:'school',zh:'学校',en:'School',icon:'🏫',color:'#efc9c2',roof:'#ab5e60',pos:[-4.8,3.6],level:'HSK 1–3',topic:'问候 · 比较句',role:['王老师','大明','小林','小安'],lines:[['同学们好！','Tóngxuémen hǎo!','Hello, class!',0],['王老师好！','Wáng lǎoshī hǎo!','Hello, Teacher Wang!',1],['我们开始上课吧。','Wǒmen kāishǐ shàngkè ba.','Let’s begin class.',0],['你每天几点上课？','Nǐ měitiān jǐ diǎn shàngkè?','What time do you have class every day?',2],['我每天八点上课。','Wǒ měitiān bā diǎn shàngkè.','I have class at eight every day.',3],['我七点半上课，比你早。','Wǒ qī diǎn bàn shàngkè, bǐ nǐ zǎo.','I have class at 7:30, earlier than you.',2],['对，你比我早半个小时。','Duì, nǐ bǐ wǒ zǎo bàn ge xiǎoshí.','Right, you’re half an hour earlier than me.',3]],grammar:['比较句：A 比 B + 形容词','A + 比 + B + 形容词 (+ 数量差)','表示两个对象存在差异。否定可用“A 没有 B 那么……”；注意不等于“A 比 B 不……”。','我比你早半个小时。','Wǒ bǐ nǐ zǎo bàn ge xiǎoshí. · I am half an hour earlier than you.','我没有你那么早。','Wǒ méiyǒu nǐ nàme zǎo. · I am not as early as you.'],question:'哪个句子表示“小林比小安早”？',opts:['小林没有小安那么早。','小林比小安早。','小林比早小安。'],answer:1},
+{id:'school',zh:'学校',en:'School',icon:'🏫',color:'#efc9c2',roof:'#ab5e60',pos:[-4.8,3.6],level:'HSK 1–3',topic:'开学第一天 · 比较句',
+ title:'谁上课更早？',role:['杨老师','小雅','大卫'],
+ lines:[
+  ['小雅，你今天几点来的？','Xiǎoyǎ, nǐ jīntiān jǐ diǎn lái de?','Xiaoya, what time did you get here today?',0],
+  ['我七点半来的。','Wǒ qī diǎn bàn lái de.','I got here at seven thirty.',1],
+  ['那大卫呢？','Nà Dàwèi ne?','How about you, David?',0],
+  ['我七点四十来的。','Wǒ qī diǎn sìshí lái de.','I got here at seven forty.',2],
+  ['我比大卫来得早。杨老师，您呢？','Wǒ bǐ Dàwèi lái de zǎo. Yáng lǎoshī, nín ne?','I got here earlier than David. How about you, Ms. Yang?',1],
+  ['我七点来的，比你们都早。','Wǒ qī diǎn lái de, bǐ nǐmen dōu zǎo.','I got here at seven, earlier than both of you.',0]
+ ],
+ arrivals:[{time:'07:00',line:5},{time:'07:30',line:1},{time:'07:40',line:3}],
+ grammar:['谁来得早？','A 比 B 来得早','小雅七点半到，大卫七点四十到。说谁来得早，就把谁放在“比”前面。',
+ '小雅比大卫来得早。','Xiǎoyǎ bǐ Dàwèi lái de zǎo. · Xiaoya arrived earlier than David.',
+ '杨老师比小雅来得早。','Yáng lǎoshī bǐ Xiǎoyǎ lái de zǎo. · Ms. Yang arrived earlier than Xiaoya.'],
+ question:'哪句话说得对？',opts:['大卫比小雅来得早。','杨老师比大卫来得早。','小雅比杨老师来得早。'],answer:1},
 {id:'subway',zh:'地铁站',en:'Metro',icon:'🚇',color:'#b8d6be',roof:'#438368',pos:[0,3.6],level:'HSK 2–3',topic:'离 · 就',role:['游客','路人'],lines:[['地铁站离这儿远吗？','Dìtiězhàn lí zhèr yuǎn ma?','Is the subway station far from here?',0],['不远，走五分钟就到了。','Bù yuǎn, zǒu wǔ fēnzhōng jiù dào le.','Not far. It’s only a five-minute walk.',1],['我应该往哪儿走？','Wǒ yīnggāi wǎng nǎr zǒu?','Which way should I go?',0],['一直往前走。','Yìzhí wǎng qián zǒu.','Keep going straight ahead.',1]],grammar:['离：表示两地之间的距离','A + 离 + B + 远 / 近 / 距离','“就”可以强调所需时间短。“离”后面是作为参照的地点。','地铁站离这儿很近。','Dìtiězhàn lí zhèr hěn jìn. · The station is close to here.','地铁站离这儿不远。','Dìtiězhàn lí zhèr bù yuǎn. · The station is not far from here.'],question:'Which sentence means “The station is not far from here”?',opts:['地铁站离这儿不远。','地铁站从这儿远。','地铁站很离这儿。'],answer:0},
 {id:'airport',zh:'飞机场',en:'Airport',icon:'✈️',color:'#d2d9f0',roof:'#6778ae',pos:[4.8,3.6],level:'HSK 3–4',topic:'把字句 · 祈使',role:['工作人员','旅客'],lines:[['请把护照给我。','Qǐng bǎ hùzhào gěi wǒ.','Please give me your passport.',0],['好的，给您。','Hǎo de, gěi nín.','Sure, here you are.',1],['请把行李放在这里。','Qǐng bǎ xíngli fàng zài zhèlǐ.','Please put your luggage here.',0],['好，谢谢！','Hǎo, xièxie!','Okay, thank you!',1]],grammar:['把字句：强调处置和结果','主语 + 把 + 宾语 + 动词 + 其他成分','“把”字句中，宾语通常是确定的，动词后常有结果、去向或位置等成分。','请把行李放在这里。','Qǐng bǎ xíngli fàng zài zhèlǐ. · Please put your luggage here.','不要把行李放在这里。','Bú yào bǎ xíngli fàng zài zhèlǐ. · Don’t put your luggage here.'],question:'请选择正确的把字句。',opts:['请放把行李这里。','请行李把放在这里。','请把行李放在这里。'],answer:2}
 ];
@@ -12,7 +26,11 @@ const practiceText={
  cafe:{question:['你想喝什么？','Nǐ xiǎng hē shénme?','What would you like to drink?'],opts:[['Wǒ xiǎng hē yì bēi chá.','I would like a cup of tea.'],['Wǒ zài hē nǎr?','I am drinking where?'],['Wǒ hē shénme ma?','Do I drink what?']]},
  bakery:{question:['哪句话表示你要买两个面包？','Nǎ jù huà biǎoshì nǐ yào mǎi liǎng ge miànbāo?','Which sentence means “I’ll buy two loaves of bread”?'],opts:[['Wǒ mǎi èr miànbāo.','I buy two bread.'],['Wǒ mǎi liǎng ge miànbāo.','I’ll buy two loaves of bread.'],['Wǒ mǎi miànbāo liǎng.','I buy bread two.']]},
  library:{question:['哪句话表示笔在书包里？','Nǎ jù huà biǎoshì bǐ zài shūbāo lǐ?','Which sentence means “The pen is in the bag”?'],opts:[['Bǐ zài shūbāo shàng.','The pen is on the bag.'],['Bǐ shì shūbāo.','The pen is a bag.'],['Bǐ zài shūbāo lǐ.','The pen is in the bag.']]},
- school:{question:['哪个句子表示“小林比小安早”？','Nǎ ge jùzi biǎoshì “Xiǎolín bǐ Xiǎo’ān zǎo”?','Which sentence means “Xiaolin is earlier than Xiao’an”?'],opts:[['Xiǎolín méiyǒu Xiǎo’ān nàme zǎo.','Xiaolin is not as early as Xiao’an.'],['Xiǎolín bǐ Xiǎo’ān zǎo.','Xiaolin is earlier than Xiao’an.'],['Xiǎolín bǐ zǎo Xiǎo’ān.','Xiaolin compared with early Xiao’an.']]},
+ school:{question:['哪句话说得对？','Nǎ jù huà shuō de duì?','Which statement is correct?'],opts:[
+  ['Dàwèi bǐ Xiǎoyǎ lái de zǎo.','David arrived earlier than Xiaoya.'],
+  ['Yáng lǎoshī bǐ Dàwèi lái de zǎo.','Ms. Yang arrived earlier than David.'],
+  ['Xiǎoyǎ bǐ Yáng lǎoshī lái de zǎo.','Xiaoya arrived earlier than Ms. Yang.']
+ ]},
  subway:{question:['哪句话表示地铁站离这儿不远？','Nǎ jù huà biǎoshì dìtiězhàn lí zhèr bù yuǎn?','Which sentence means “The station is not far from here”?'],opts:[['Dìtiězhàn lí zhèr bù yuǎn.','The station is not far from here.'],['Dìtiězhàn cóng zhèr yuǎn.','The station from here far.'],['Dìtiězhàn hěn lí zhèr.','The station very from here.']]},
  airport:{question:['请选择正确的把字句。','Qǐng xuǎnzé zhèngquè de bǎ zì jù.','Choose the correct bǎ sentence.'],opts:[['Qǐng fàng bǎ xíngli zhèlǐ.','Please put / bǎ / luggage / here.'],['Qǐng xíngli bǎ fàng zài zhèlǐ.','Please luggage / bǎ / put here.'],['Qǐng bǎ xíngli fàng zài zhèlǐ.','Please put your luggage here.']]}
 };
@@ -40,9 +58,9 @@ const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="au
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
-function openLesson(s){stopSpeech();stopFeedbackSound();hideSpeakerArrow();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+(rooms[l.room]&&ls.length>1&&(l.room!==l.placeId||l.room==='cafe')&&rooms[l.room][1]!==l.title?rooms[l.room][1]+' · ':'')+(l.episode.startsWith('第')?l.episode+' · ':'')+l.title;return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
+function openLesson(s){stopSpeech();stopFeedbackSound();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;syncFirstDayURL(active);page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+(rooms[l.room]&&ls.length>1&&(l.room!==l.placeId||l.room==='cafe')&&rooms[l.room][1]!==l.title?rooms[l.room][1]+' · ':'')+(l.episode.startsWith('第')?l.episode+' · ':'')+l.title;return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
 $('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
-function back(){stopSpeech();stopFeedbackSound();active=null;hideSpeakerArrow();document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
+function back(){syncFirstDayURL(null);stopSpeech();stopFeedbackSound();active=null;document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();$('voiceBtn').onclick=()=>{initVoiceUI.paint();$('voiceDialog').showModal()};$('closeVoice').onclick=()=>$('voiceDialog').close();
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // One independent language control for every learning sentence.
@@ -55,6 +73,7 @@ function grammarExample(label,zh,pair){
 }
 // Compact trilingual labels use the same independent language controls as the dialogue.
 const locationLabels={
+ fruit:['Shuǐguǒdiàn','水果店','Fruit shop'],
  track:['Cāochǎng','操场','Sports Field'],pool:['Yǒngchí','泳池','Swimming Pool'],river:['Hébiān','河边','Riverside'],
  cafe:['Kāfēidiàn','咖啡店','Café'], bakery:['Miànbāodiàn','面包店','Bakery'],
  library:['Túshūguǎn','图书馆','Library'], school:['Xuéxiào','学校','School'],
@@ -66,6 +85,8 @@ const locationLabels={
  street:['Jiēdào','街道','Street']
 };
 const roleLabels={
+ '茉莉':['Mòli','Molly Two'],'杨老师':['Yáng lǎoshī','Ms. Yang'],'全班同学':['Quán bān tóngxué','Class'],
+ '阿泰':['Ātài','Atai'],'小雅':['Xiǎoyǎ','Xiaoya'],'玛丽':['Mǎlì','Mary'],'大卫':['Dàwèi','David'],
  ...Object.fromEntries(townStaff.map(c=>[c.zh,[c.py,c.en]])),
  '司机':['Sījī','Driver'],'护士':['Hùshi','Nurse'],'药师':['Yàoshī','Pharmacist'],
  '顾客':['Gùkè','Customer'],'学生':['Xuésheng','Student'],
@@ -76,7 +97,11 @@ const roleLabels={
  '女生':['Nǚshēng','Female Speaker'],'男生':['Nánshēng','Male Speaker'],'旁白':['Pángbái','Narrator'],
  '空乘':['Kōngchéng','Flight Attendant']
 };
-function sceneLabel(){return rooms[active.room]||locationLabels[active.placeId]}
+function sceneLabel(){
+ // The header names the shop, while navigation still distinguishes its counters.
+ if(['fruit','cafe','restaurant'].includes(active.placeId))return locationLabels[active.placeId];
+ return rooms[active.room]||locationLabels[active.placeId];
+}
 function setupMap(){
  const map=$('mapSelect');
  const groups=['cafe bubble bakery breakfast restaurant fruit mart mall','school library track pool','apartment hospital hotel','street road subway airport plane','river mountain'];
@@ -133,7 +158,7 @@ function readMandarin(text,button=null,extra={}){
   else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
  },extra);
 }
-function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;pulseSpeakerArrow();const role=active.role?.[active.lines[page][3]];readMandarin(active.lines[page][0],$('replay'),{role})}
+function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;const role=active.role?.[active.lines[page][3]];readMandarin(active.lines[page][0],$('replay'),{role})}
 // Negative page numbers are the word cards. Page zero is the first line of dialogue.
 function go(n){
  if(!active)return;
@@ -153,7 +178,7 @@ function playWord(){
 }
 function renderLesson(){
  if(!active)return;
- stopSpeech();stopFeedbackSound();hideSpeakerArrow();
+ stopSpeech();stopFeedbackSound();
 
  const n=active.lines.length,line=active.lines[page],words=lessonWords[active.id],learning=page<0;
  const first=-words.length,menu=page===null;
@@ -208,7 +233,7 @@ function renderLesson(){
   html=wordCard(word,example);
  }
  else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
-else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
+else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.firstDay||active.arrivals?'例句一 / Example 1':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.firstDay||active.arrivals?'例句二 / Example 2':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 
 $('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
@@ -426,27 +451,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech
 document.addEventListener('keydown',e=>{if(active&&!$('cafeZoom').open&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(page===null){if(e.key==='ArrowRight')$('jumpWords').click();return}if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
 /* Spatial geometry renderer: 3D cuboids projected from a rotating orthographic camera. */
 const sceneCan=$('sceneCanvas');
-let speakerAnchor=null,arrowPageKey='';
-function hideSpeakerArrow(){speakerAnchor=null;arrowPageKey='';const a=$('speakerArrow');a.hidden=true;a.classList.remove('bounce')}
-function setSpeakerAnchor(point){speakerAnchor=point}
-function placeSpeakerArrow(){
- const a=$('speakerArrow');
- if(!active||page===null||page<0||page>=active.lines.length||!speakerAnchor){a.hidden=true;return}
- const [x,y]=speakerAnchor,w=sceneCan.clientWidth,h=sceneCan.clientHeight;
- a.style.left=Math.max(20,Math.min(w-20,x))+'px';
- const top=Math.max(16,Math.min(h-8,y-3));
- a.style.top=top+'px';
- a.style.maxHeight=Math.max(14,top-4)+'px';
- a.style.maxWidth=Math.max(13,(top-4)*.82)+'px';
- a.hidden=false;
- const key=active.id+':'+page;
- if(arrowPageKey!==key){arrowPageKey=key;pulseSpeakerArrow()}
-}
-function pulseSpeakerArrow(){
- const a=$('speakerArrow');if(a.hidden||!speakerAnchor)return;
- a.classList.remove('bounce');void a.offsetWidth;a.classList.add('bounce');
-}
-
 function shade(hex,k){let c=parseInt(hex.slice(1),16);return '#'+[c>>16,(c>>8)&255,c&255].map(v=>Math.round(Math.min(255,v*k)).toString(16).padStart(2,'0')).join('')}
 function renderer(canvas,rot,scale,centerY,tilt=.56){
  let W=canvas.clientWidth,H=canvas.clientHeight, d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(W*d)||canvas.height!==Math.round(H*d)){canvas.width=Math.round(W*d);canvas.height=Math.round(H*d)}let ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);let shapes=[];
@@ -513,7 +517,7 @@ function drawAircraftCabin(){
  }
  const seatCols=[-3.30,-1.69,1.69,3.30],rows=[1.65,4.0,6.35,8.7,11.05];
  let speaker=active.lines[page]?.[3]??-1;
- function marker(x,y,z){setSpeakerAnchor(P(x,y,z))}
+
  function seatBack(x,z){
    box(x-.65,0,z+.27,1.30,.18,.56,'#526a7d');
    box(x-.70,.55,z+.55,1.4,1.24,.22,'#476b8c');
@@ -545,9 +549,9 @@ function drawAircraftCabin(){
      box(x+k*.36-.09,.91,z-.37,.18,.15,.36,skin);
    }
    box(x-.075,1.69,z-.10,.15,.025,.018,'#a96159');
-   if(mark)marker(x,2.19,z-.12);
+
  }
- function attendant(z){let x=0;for(let k of [-1,1]){box(k*.13-.11,0,z-.04,.22,.76,.29,'#415970');box(k*.13-.13,0,z-.09,.26,.12,.38,'#344854')}box(-.30,.76,z-.03,.60,.65,.37,'#6d8e95');box(-.32,1.32,z-.05,.64,.16,.41,'#e9eadf');box(-.22,1.48,z-.05,.44,.49,.42,'#efc5a0');box(-.25,1.93,z-.08,.50,.17,.49,'#59483f');for(let k of [-1,1]){box(k*.39-.08,.83,z-.055,.16,.53,.22,'#6d8e95');box(k*.39-.07,.76,z-.09,.14,.12,.22,'#efc5a0');box(k*.105-.025,1.77,z-.07,.05,.05,.023,'#354149')}if(speaker===2)marker(x,2.11,z)}
+ function attendant(z){let x=0;for(let k of [-1,1]){box(k*.13-.11,0,z-.04,.22,.76,.29,'#415970');box(k*.13-.13,0,z-.09,.26,.12,.38,'#344854')}box(-.30,.76,z-.03,.60,.65,.37,'#6d8e95');box(-.32,1.32,z-.05,.64,.16,.41,'#e9eadf');box(-.22,1.48,z-.05,.44,.49,.42,'#efc5a0');box(-.25,1.93,z-.08,.50,.17,.49,'#59483f');for(let k of [-1,1]){box(k*.39-.08,.83,z-.055,.16,.53,.22,'#6d8e95');box(k*.39-.07,.76,z-.09,.14,.12,.22,'#efc5a0');box(k*.105-.025,1.77,z-.07,.05,.05,.023,'#354149')}}
  // Distant rows first, then the main row. Each seat is a separate single chair.
  for(let j=rows.length-1;j>=0;j--){let z=rows[j];for(let x of seatCols)seatBack(x,z);
    if(j===0){passenger(seatCols[0],z,'#cf865e','#604739','#f2c69c',false,speaker===0);passenger(seatCols[1],z,'#5b8e9a','#493e36','#e8b58f',true,speaker===1);}
@@ -572,7 +576,7 @@ function standingTraveler(r,x,z,role){
  for(let k of [-1,1]){r.box(x+k*.13-.105,0,z-.13,.21,.73,.26,'#455c69');r.box(x+k*.13-.12,0,z-.03,.24,.13,.35,'#d6ded9')}
  r.box(x-.30,.71,z-.19,.60,.68,.40,shirt);r.box(x-.23,1.4,z-.20,.46,.53,.46,skin);r.box(x-.27,1.82,z-.25,.54,.19,.54,hair);
  for(let k of [-1,1]){r.box(x+k*.38-.08,.72,z-.14,.16,.59,.23,shirt);r.box(x+k*.38-.08,.67,z-.14,.16,.14,.23,skin);r.box(x+k*.13-.028,1.68,z+.265,.056,.055,.025,'#36444a')}
- if(currentSpeaker()===role)setSpeakerAnchor(r.project([x,2.07,z]));
+
 }
 function drawTaxiCabin(){
  const r=transitView(.31,10.8,.72),c=r.ctx;
@@ -604,7 +608,7 @@ function drawTaxiCabin(){
   for(let k of [-1,1]){let zz=z+k*.18-.115;r.box(x+.13,.76,zz,.60,.23,.23,'#455b69');r.box(x+.62,.39,zz,.23,.49,.23,'#455b69');r.box(x+.61,.31,zz,.41,.14,.26,'#e8eae0')}
   r.box(x-.36,.96,z-.27,.54,.65,.57,shirt);r.box(x-.27,1.62,z-.21,.46,.51,.46,skin);r.box(x-.30,2.04,z-.25,.54,.17,.54,hair);r.box(x-.31,1.80,z-.25,.15,.28,.53,hair);r.box(x+.14,1.88,z+.254,.065,.055,.025,'#374448');
   for(let k of [-1,1]){let zz=z+k*.34-.08;r.box(x-.10,1.05,zz,.33,.22,.16,shirt);r.box(x+.18,1.04,zz,.35,.14,.16,skin)}
-  if(currentSpeaker()===role)setSpeakerAnchor(r.project([x-.03,2.23,z]));
+
  }
  seat(-2.15,-1.38,2.77);seat(.87,-1.38);seat(.87,.18);
  seated(-2.05,-.76,1);seated(-2.05,.76,0);seated(.93,-.76,2);
@@ -662,7 +666,7 @@ function drawStreetLesson(){
  standingTraveler(r,-3.45,2.15,0);standingTraveler(r,1.95,2.19,1);if(active.id==='ep35')standingTraveler(r,-.60,1.30,2);r.flush();
 }
 
-function drawScene(){if(!active||$('lesson').hidden)return;speakerAnchor=null;storyArt.paint()}
+function drawScene(){if(!active||$('lesson').hidden)return;castEditor.begin(active);storyArt.paint()}
 function drawSceneGeometry(){if(['track','pool','river'].includes(active.placeId)){window.drawOutdoorLesson(active.placeId);return}if(active.placeId==='plane'){drawAircraftCabin();return;}if(active.placeId==='road'){drawTaxiCabin();return;}if(active.placeId==='subway'){drawMetroLesson();return;}if(active.placeId==='street'){drawStreetLesson();return;}let s={...active,id:active.placeId},w=sceneCan.clientWidth,h=sceneCan.clientHeight;if(!w||!h)return;let r=renderer(sceneCan,.38,Math.min(w/11.5,h/7.3),h*.75,.49);let ctx=r.ctx;ctx.fillStyle=s.color;ctx.fillRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#f6f4df');bg.addColorStop(1,'#d5e9db');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  if(s.id!=='mountain'){
  r.flat([[-5,0,-3.4],[5,0,-3.4],[5,0,3.4],[-5,0,3.4]],'#e5d3b4');r.flat([[-5,0,-3.4],[5,0,-3.4],[5,3.65,-3.4],[-5,3.65,-3.4]],s.color);r.flat([[-5,0,-3.4],[-5,0,3.4],[-5,3.65,3.4],[-5,3.65,-3.4]],shade(s.color,.87));
@@ -716,7 +720,7 @@ function drawSceneGeometry(){if(['track','pool','river'].includes(active.placeId
   function pine(x,z,k){r.box(x-.065*k,0,z-.065*k,.13*k,1.4*k,.13*k,'#8d7555');for(let i=0;i<3;i++){let y=.5*k+i*.42*k,q=(.56-i*.10)*k,t=[x,y+.85*k,z];r.poly([[x-q,y,z-q],[x+q,y,z-q],t],'#527f66');r.poly([[x+q,y,z-q],[x+q,y,z+q],t],'#638e6c');r.poly([[x+q,y,z+q],[x-q,y,z+q],t],'#77a278');r.poly([[x-q,y,z+q],[x-q,y,z-q],t],'#5c896d')}}
   for(const [x,z,k] of (summit||viewpoint?[[-4.6,-.7,.85],[4.45,1.5,.8]]:[[-4.4,-1.6,1.12],[-4.8,1.8,.8],[4.6,.8,.85],[3.55,-2.1,.7]]))pine(x,z,k);
  }
- function person(x,z,shirt,hair,skin,sign){r.box(x-.23,0,z-.14,.2,.67,.29,'#475c65');r.box(x+.05,0,z-.14,.2,.67,.29,'#475c65');r.box(x-.3,.67,z-.2,.61,.76,.42,shirt);r.box(x-.47,.65,z-.145,.16,.65,.22,shirt);r.box(x+.32,.65,z-.145,.16,.65,.22,shirt);r.box(x-.22,1.43,z-.21,.46,.54,.44,skin);r.box(x-.27,1.87,z-.25,.55,.19,.52,hair);r.box(x-.26,1.64,z-.25,.11,.29,.51,hair);r.box(x-.11,1.66,z+.24,.055,.05,.025,'#35434d');r.box(x+.1,1.66,z+.24,.055,.05,.025,'#35434d');if(sign)setSpeakerAnchor(r.project([x,2.12,z]))}
+ function person(x,z,shirt,hair,skin,sign){r.box(x-.23,0,z-.14,.2,.67,.29,'#475c65');r.box(x+.05,0,z-.14,.2,.67,.29,'#475c65');r.box(x-.3,.67,z-.2,.61,.76,.42,shirt);r.box(x-.47,.65,z-.145,.16,.65,.22,shirt);r.box(x+.32,.65,z-.145,.16,.65,.22,shirt);r.box(x-.22,1.43,z-.21,.46,.54,.44,skin);r.box(x-.27,1.87,z-.25,.55,.19,.52,hair);r.box(x-.26,1.64,z-.25,.11,.29,.51,hair);r.box(x-.11,1.66,z+.24,.055,.05,.025,'#35434d');r.box(x+.1,1.66,z+.24,.055,.05,.025,'#35434d');}
  let speaker=currentSpeaker();
  const cast=[...new Set(s.lines.map(line=>line[3]))].filter(role=>active.role[role]!=='旁白').sort((a,b)=>a-b);
  const shirts=['#cf865e','#5b8e9a','#667e72','#a589ac'],hairs=['#624737','#493e36','#53433b','#493e36'],skins=['#f2c69c','#e8b58f','#e9b88f','#eec49c'];

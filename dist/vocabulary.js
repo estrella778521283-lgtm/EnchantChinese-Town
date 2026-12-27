@@ -3,7 +3,7 @@ const lessonWords = {
   "cafe": [["想", "xiǎng", "would like to"], ["喝", "hē", "to drink"], ["杯", "bēi", "cup"], ["咖啡", "kāfēi", "coffee"], ["还是", "háishi", "or (in a question)"]],
   "bakery": [["面包", "miànbāo", "bread"], ["多少钱", "duōshao qián", "how much"], ["块", "kuài", "yuan (spoken)"], ["买", "mǎi", "to buy"], ["一共", "yígòng", "in total"]],
   "library": [["书", "shū", "book"], ["哪儿", "nǎr", "where"], ["桌子", "zhuōzi", "table"], ["笔", "bǐ", "pen"], ["旁边", "pángbiān", "beside"]],
-  "school": [["同学们", "tóngxuémen", "classmates"], ["老师", "lǎoshī", "teacher"], ["上课", "shàngkè", "to have class"], ["每天", "měitiān", "every day"], ["早", "zǎo", "early"]],
+  "school": [["今天","jīntiān","today"],["几点","jǐ diǎn","what time"],["七点半","qī diǎn bàn","seven thirty"],["七点四十","qī diǎn sìshí","seven forty"],["比","bǐ","than"],["来得早","lái de zǎo","arrive early"]],
   "subway": [["地铁站", "dìtiězhàn", "subway station"], ["离", "lí", "from (a place)"], ["远", "yuǎn", "far"], ["分钟", "fēnzhōng", "minute"], ["往前走", "wǎng qián zǒu", "to go straight ahead"]],
   "airport": [["护照", "hùzhào", "passport"], ["给", "gěi", "to give"], ["行李", "xíngli", "luggage"], ["放", "fàng", "to put"], ["这里", "zhèlǐ", "here"]],
   "ep2": [["包子", "bāozi", "steamed bun with filling"], ["怎么卖", "zěnme mài", "how much does it cost"], ["块钱", "kuài qián", "yuan (spoken)"], ["来三个", "lái sān ge", "I’ll take three"]],

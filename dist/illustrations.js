@@ -4,33 +4,17 @@ const storyArt=(()=>{
  const cache=new Map();
  function load(name){
   if(cache.has(name))return cache.get(name);
-  const img=new Image();img.src='art/'+name+'.webp';
+  const img=new Image();img.src=castEditor.uri(name);
   let pending=img.decode().then(()=>img);cache.set(name,pending);
   if(cache.size>32)cache.delete(cache.keys().next().value);
   return pending
  }
  const castByRole={'男生':10,'女生':9,'顾客':9,'朋友':3,'大明':3,'小林':1,'小安':3,'学生':1,'路人':1,'王老师':4,'医生':5,'患者':10,'旅客':10,'游客':10,'司机':7,'护士':6};
  const plates={school:'classroom',apartment:'living',coffeeSeat:'lounge'};
- // A seated cast or a staffed desk is one fixed composition. No extra sprites
- // are layered over its furniture. Keys are role IDs, points are crown positions.
- const shots={
-   before_swap:{10:[.334,.105],9:[.692,.128]},
-   plane_seats:{9:[.30,.128],10:[.634,.111]},
-   cabin:{9:[.231,.21],10:[.48,.18],23:[.797,.045]},
-   taxifront:{10:[.248,.144],7:[.747,.16]},
-   taxirear:{9:[.218,.135],3:[.49,.166],10:[.797,.116]},
-   hotpot3:{10:[.223,.155],3:[.50,.163],9:[.806,.151]},
-   hotpot2:{10:[.332,.095],9:[.677,.116]},
-   payFood:{9:[.232,.111],20:[.736,.111]},
-   payFruit:{9:[.259,.085],26:[.72,.101]},
-   scale:{9:[.243,.057],16:[.745,.088]},
-   mart:{9:[.242,.1],17:[.72,.108]},
-   pharmacy:{10:[.212,.06],24:[.75,.119]},
-   airport:{10:[.24,.088],8:[.82,.161]},
-   register:{10:[.244,.091],6:[.74,.093]},
-   hotel:{10:[.228,.084],21:[.738,.115]},
-   bubble:{9:[.293,.324],15:[.718,.322]}
- };
+ // Original illustrations remain intact until an editable layout is saved.
+ const shots=sceneEdges;
+ const roomsForEdit={before_swap:'aircraft',plane_seats:'aircraft',cabin:'plane',
+  taxifront:'road',taxirear:'taxicabin',hotpot2:'restaurant',hotpot3:'restaurant'};
  function shotFor(l,has){
    switch(l.room){
     case 'road':return has(7)?'taxifront':'taxirear';
@@ -41,7 +25,7 @@ const storyArt=(()=>{
    }
  }
  function paintShot(ctx,bg,W,H,shot,actor){
-  const points=shots[shot], menu=shot==='bubble';
+  const menu=shot==='bubble';
   // Preserve the field of view at the sides, seat backs, and room for the cue.
   const minAspect=({hotpot3:1.34,taxirear:1.34,cabin:1.41,before_swap:1.37,plane_seats:1.38,taxifront:1.31})[shot]||1.21;
   const a=bg.width/bg.height;
@@ -55,14 +39,46 @@ const storyArt=(()=>{
    ctx.restore();ctx.fillStyle='rgba(31,39,36,.32)';ctx.fillRect(0,0,W,H)
   }
   ctx.drawImage(bg,x,y,w,h);
-  const tip=points[actor];
-  if(tip)setSpeakerAnchor([x+tip[0]*w,y+tip[1]*h]);
+  paintContour(ctx,shot,actor,x,y,w,h);
   if(menu){
    const board=$('cafeBoard');
    board.style.setProperty('--teaTop',Math.round(y+.016*h)+'px');
    board.style.setProperty('--teaHeight',Math.round(h*.261)+'px');
    board.style.setProperty('--teaWidth',Math.round(w*.386)+'px')
   }
+ }
+
+ // The fruit plate ends at the baskets. Extend the wooden display and tile
+ // floor beneath it so the actors' feet always have a clear foreground.
+ function fruitShop(ctx,bg,W,H){
+  const unit=Math.min(W,H), floor=H-.158*unit, rail=floor-.114*unit;
+  ctx.save();
+  const zoom=Math.max(W/bg.width,rail/bg.height);
+  const w=bg.width*zoom,h=bg.height*zoom;
+  ctx.drawImage(bg,(W-w)/2,(rail-h)*.36,w,h);
+  const gradient=(from,to,stops)=>{
+   const g=ctx.createLinearGradient(0,from,0,to);
+   stops.forEach(([at,color])=>g.addColorStop(at,color));return g
+  };
+  ctx.fillStyle=gradient(floor,H,[[0,'#a67959'],[.15,'#d5af8e'],[.6,'#f6d9b8'],[1,'#ffe9ce']]);
+  ctx.fillRect(0,floor,W,H-floor);
+  ctx.beginPath();
+  for(let x=-.5*unit;x<W+.5*unit;x+=.21*unit){
+   ctx.moveTo(x,floor);ctx.lineTo(W*.5+(x-W*.5)*1.34,H)
+  }
+  for(const a of [.32,.82]){const y=floor+(H-floor)*a;ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.lineWidth=unit*.002;ctx.strokeStyle='#99563150';ctx.stroke();
+  ctx.fillStyle=gradient(rail,floor,[[0,'#a76632'],[.2,'#91522e'],[.47,'#b97640'],[.82,'#a96535'],[1,'#714025']]);
+  ctx.fillRect(0,rail,W,floor-rail);
+  for(let x=0;x<W;x+=.083*unit){
+   ctx.fillStyle='#55311c77';ctx.fillRect(x,rail,.0025*unit,floor-rail);
+   ctx.fillStyle='#ffca813f';ctx.fillRect(x+.0025*unit,rail,.004*unit,floor-rail);
+  }
+  const trim=.023*unit;
+  ctx.fillStyle=gradient(rail,rail+trim,[[0,'#7e4626'],[.13,'#ffdb96'],[.36,'#e9ac68'],[.87,'#c38246'],[1,'#5b2c18']]);
+  ctx.fillRect(0,rail,W,trim);
+  ctx.fillStyle='#4f281a80';ctx.fillRect(0,floor-.012*unit,W,.012*unit);
+  ctx.restore()
  }
 
  function plan(l,n){
@@ -74,6 +90,19 @@ const storyArt=(()=>{
   if(id==='ep33')group.push(3);
   const has=c=>group.includes(c);
   const shot=shotFor(l,has);
+  if(shot&&castEditor.layered()){
+   // Keep the left-to-right order of the original silhouettes.
+   const startX=key=>parseFloat(shots[shot][key].slice(1));
+   const people=Object.keys(shots[shot]).sort((a,b)=>startX(a)-startX(b));
+   back=roomsForEdit[shot]||shot;
+   people.forEach((key,i)=>{
+    const c=Number(key),src=c<=10?'c'+key+'_listen':townStaff.find(s=>s.id===c).src;
+    const x=(i+.5)/people.length;
+    cast.push({c,src,x,b:1,h:people.length===3?.54:.63,limit:.5,close:true,clip:1,portrait:true,
+     flip:(x>.5)!==([2,10].includes(c)||c>=15)})
+   });
+   return {actor,cast,back,prop:n<0?props[lessonWords[id].at(n)[0]]:null}
+  }
   if(shot){
    const back=['before_swap','plane_seats'].includes(shot)?shot:'stories/'+shot;
    return {actor,cast:[],back,shot,special:shots[shot],prop:n<0?props[lessonWords[id].at(n)[0]]:null}
@@ -120,8 +149,13 @@ const storyArt=(()=>{
   }else if(r==='coffeeSeat'){
    put(10,'coffeeM',.258,.962,.777,.422,.48);
    put(9,'coffeeF',.742,.962,.777,.422,.615);
-   put(0,'teaTable',.5,.994,.505,.347)
-  }else if(['beads','breakfast','bakery','fruit','office','river','library'].includes(r)){
+
+  }else if(r==='fruit'){
+   stand(9,.30,.956,.795);
+   // The saved turnaround has 20px of transparent padding at either end.
+   put(16,'stand/16-three_quarter',.70,.956+.795*20/988,.795*1024/988,.46,.5,0,true);
+   cast.at(-1).floor=true
+  }else if(['beads','breakfast','bakery','office','river','library'].includes(r)){
    const trio=castOrder.length===3;
    castOrder.forEach((c,i)=>close(c,(trio?[.167,.483,.823]:[.206,.79])[i],trio?.899:1.018))
   }else{
@@ -147,50 +181,88 @@ const storyArt=(()=>{
  let version=0;
  async function paint(){
   let token=++version,l=active,n=page;
+  if(openingDay.render(l,n))return;
   const {cast,prop,back,actor,shot}=plan(l,n);
   try{
-   const [bg,...images]=await Promise.all([back,...cast.map(r=>r.src),...(prop?[prop]:[])].map(load));
+   const slots=[];
+   for(const a of cast){
+    a.key='actor'+a.c;a.v=a.c?castEditor.value(a.key):{x:0,y:0,scale:1}
+   }
+   cast.sort((a,b)=>Number(!!a.v.front)-Number(!!b.v.front));
+   const [bg,...images]=await Promise.all([back,...cast.map(r=>r.v.src||r.src)].map(load));
    if(token!==version||active!==l||n!==page)return;
    const W=sceneCan.clientWidth,H=sceneCan.clientHeight,d=Math.min(devicePixelRatio||1,2);
    if(!W||!H)return;
    sceneCan.width=Math.round(W*d);sceneCan.height=Math.round(H*d);
    let ctx=sceneCan.getContext('2d');ctx.scale(d,d);
    if(shot)paintShot(ctx,bg,W,H,shot,actor);
+   else if(back==='fruit')fruitShop(ctx,bg,W,H);
    else if(['cafe','pickup','hotel'].includes(back))ctx.drawImage(bg,0,0,W,H);
    else{
     const scale=Math.max(W/bg.width,H/bg.height),w=scale*bg.width,h=scale*bg.height;
     ctx.drawImage(bg,(W-w)/2,(H-h)/2,w,h)
+   }
+   if(back==='bubble'){
+    const menu=$('cafeBoard');
+    for(const key of ['--teaTop','--teaHeight','--teaWidth'])menu.style.removeProperty(key)
    }
    for(let [i,a] of cast.entries()){
     const p=images[i],ratio=p.width/p.height;
     const dining=back==='lounge',unit=Math.min(H,W*.655);
     // A shared scale prevents narrower viewports from shrinking just one cast member.
     const framing=Math.min(H,W*(cast.length>=3?.841:1.02));
-    const ht=a.floor?Math.min(H,W)*a.h:a.close?framing*a.h:dining?unit*(a.c===0?.536:.86):Math.min(H*a.h,W*a.limit/ratio),wd=ht*ratio,
-     x=dining?W*.5+(a.x-.5)*unit*1.61:W*a.x,y=dining?H-.024*H-(1-a.b)*unit-ht:H*a.b-ht;
+    const v=a.v;
+    const fruitBust=back==='fruit' && /^(staff\/|c[0-9]+_)/.test(v.src||'');
+    const mirror=(fruitBust && v.src==='staff/ec16_greengrocer'?false:!!a.flip)!==!!v.flip;
+    const base=a.floor?Math.min(H,W)*a.h:a.close?framing*a.h:dining?unit*.86:Math.min(H*a.h,W*a.limit/ratio);
+    const ht=base*v.scale*castEditor.fit(a.src,v.src),wd=ht*ratio,clip=v.front?H:H*a.clip;
+    let x=(dining?W*.5+(a.x-.5)*unit*1.61:W*a.x)+v.x*W;
+    let y=(fruitBust?H:dining?H-.024*H-(1-a.b)*unit:H*a.b)+v.y*H-ht;
+    const speaking=a.c===actor;
+    const badge=a.portrait&&(v.circle??!v.src);
+    const size=Math.min(H*.44,W*(cast.length===3?.288:.37))*v.scale;
+    if(badge)y=H*(back==='bubble'?.63:.55)+H*v.y-size/2;
     ctx.save();
-    if(a.floor){
+    if(a.floor&&!fruitBust){
      const foot=x+((a.c===12?.11:0)*wd);
-     ctx.translate(foot,y+ht-1);ctx.scale(ht*.14,ht*.02);
+     ctx.translate(foot,y+ht-1-((v.src||a.src).startsWith('stand/16-')?ht*20/1024:0));ctx.scale(ht*.14,ht*.02);
      const shade=ctx.createRadialGradient(0,0,.02,0,0,1);
      shade.addColorStop(0,'#42241554');shade.addColorStop(1,'#32181700');
      ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();ctx.save()
     }
-    ctx.beginPath();
-    ctx.rect(0,0,W,H*a.clip);
-    ctx.clip();
-    ctx.translate(x,y);if(a.flip)ctx.scale(-1,1);
-    if(!a.floor){ctx.shadowColor='#31180829';ctx.shadowBlur=6;ctx.shadowOffsetY=3}
-    ctx.drawImage(p,-wd/2,0,wd,ht);ctx.restore();
-    if(a.c===actor)setSpeakerAnchor([x+(a.ax-.5)*wd*(a.flip?-1:1),y+a.ay*ht])
+    ctx.beginPath();ctx.rect(0,0,W,clip);ctx.clip();
+    ctx.translate(x,y);if(mirror)ctx.scale(-1,1);
+    if(badge){
+     ctx.beginPath();ctx.arc(0,size/2,size/2,0,2*Math.PI);
+     ctx.shadowColor=speaking?'#ffad20':'#25170855';ctx.shadowBlur=speaking?22:10;
+     ctx.fillStyle='#fff9ec';ctx.fill();ctx.strokeStyle=speaking?'#ffbf3d':'#fffefa';ctx.lineWidth=speaking?9:4;ctx.stroke();
+     ctx.shadowBlur=0;ctx.clip();
+     const ph=size*Math.max(1,Math.min(2,1.04/ratio));
+     ctx.drawImage(p,-ph*ratio/2,0,ph*ratio,ph)
+    }else{
+     if(speaking){
+      // Build one silhouette from the sprite alpha, with a warm, contrasting rim.
+      if('filter' in ctx){
+       const r=1.8*d;
+       ctx.filter=[...[[r,0],[-r,0],[0,r],[0,-r]].map(([i,j])=>'drop-shadow('+i+'px '+j+'px 0 #fffada)'),
+        'drop-shadow(0 0 '+4*d+'px #ffb32c)','drop-shadow(0 0 '+6*d+'px #ffb32c)'].join(' ')
+      }else{
+       ctx.shadowColor='#ffc039';ctx.shadowBlur=12*d;
+       for(let j=0;j<4;j++)ctx.drawImage(p,-wd/2,0,wd,ht)
+      }
+     }else if(!a.floor){ctx.shadowColor='#31180829';ctx.shadowBlur=6;ctx.shadowOffsetY=3}
+     ctx.drawImage(p,-wd/2,0,wd,ht)
+    }
+    ctx.restore();
+    if(a.c){
+     const name=l.role.find(z=>(z===l.staff?.zh?l.staff.id:castByRole[z])===a.c)||'朋友';
+     const w=badge?size:Math.min(wd,ht*.91);
+     slots.push({key:a.key,order:a.x,name,src:a.src,speaking,portrait:a.portrait,
+      bounds:()=>({x:x-w/2,y,w,h:badge?size:Math.min(ht,clip-y)})})
+    }
    }
-   if(prop){
-    const p=images.at(-1),trio=cast.length>2,side=shot?Math.min(W*.165,H*.19):Math.min(W*(trio?.173:.235),H*.278),z=.83*side/Math.max(p.width,p.height);
-    ctx.save();ctx.translate(W*(shot?.12:trio?.664:.5),H*(shot?.845:trio?.724:.61));ctx.shadowColor='#33241238';ctx.shadowBlur=22;ctx.fillStyle='#fffdf4f5';ctx.beginPath();ctx.arc(0,0,side*.53,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-    ctx.drawImage(p,-p.width*z/2,-p.height*z/2,p.width*z,p.height*z);ctx.restore()
-   }
-   placeSpeakerArrow()
-  }catch(e){if(token===version&&active===l&&n===page){console.warn('Scene art unavailable',back,e);drawSceneGeometry();placeSpeakerArrow()}}
+   castEditor.sync(slots.sort((a,b)=>a.order-b.order),!!shot,{prop,trio:cast.length>2,table:back==='lounge'});
+  }catch(e){if(token===version&&active===l&&n===page){console.warn('Scene art unavailable',back,e);drawSceneGeometry();castEditor.sync([]);if(castEditor.editing())toast("图片加载失败，请重置此人或取消编辑")}}
  }
  return {plan,paint};
 })();

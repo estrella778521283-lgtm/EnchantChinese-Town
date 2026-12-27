@@ -1,0 +1,84 @@
+#editCast{display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap;border-radius:12px;background:#fffefa;border:1px solid #9bb7a3;color:#23583d;font-weight:700;padding:7px 12px}
+#editCast:hover,#editCast[aria-expanded="true"]{background:#205d43;color:white}
+#editCast:disabled{opacity:.52}
+#lesson.cast-open .story-panel{display:none}
+#lesson.cast-open #courseShortcuts{visibility:hidden}
+@media(min-height:601px){#lesson #courseShortcuts[hidden]{display:flex!important;visibility:hidden}}
+#lesson.cast-open #cafeBoard{pointer-events:none}
+#castTools[hidden],#castOverlay[hidden],#castTools [hidden]{display:none!important}
+#castTools{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fffefa;border:1px solid #dbe3da;border-radius:20px;overflow:hidden;color:#193b30}
+#castTools .ct-head,#castTools footer{display:flex;align-items:center;gap:9px;padding:14px 18px;background:#fffefa;flex-wrap:wrap}
+#castTools .ct-head{border-bottom:1px solid #dde6de;justify-content:space-between}
+#castTools .ct-head strong{font-size:21px}
+#castTools .ct-body{overflow:auto;flex:1;padding:14px 18px;overscroll-behavior:contain}
+#castTools footer{border-top:1px solid #dbe3da}
+#castTools footer button:last-child{flex:1;background:#225c42;color:white}
+#castTools button,#castTools select{font:inherit;font-size:15px;font-weight:600;padding:9px 12px;border:1px solid #cddbd1;border-radius:11px;color:#274d3b;background:white;cursor:pointer}
+#castTools button:hover,#castTools button[aria-pressed=true]{background:#eaf5e9;border-color:#38845d}
+#castTools .ct-reset{border:0;padding-inline:0;background:none;color:#855635}
+#castTools p{color:#546b61;font-size:14px;line-height:1.55;margin:0 0 11px}
+#castTools .ct-note{background:#fff2db;color:#735220;border-radius:10px;padding:10px}
+#castTools label,.ct-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:8px 0 10px;font-size:16px;font-weight:650}
+#castTools select{flex:1;min-width:0;max-width:78%}
+#castTools .ct-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#castTools .ct-tabs button[aria-pressed=true]{background:#225c42;color:white}
+#castTools input[type=range]{width:100%;accent-color:#246c48;cursor:pointer;margin:0;min-height:20px}
+#castTools .ct-size{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+#castTools .ct-size button{padding:3px 11px;font-size:20px}
+#castTools .ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;margin-top:10px;max-height:clamp(170px,28vh,390px);overflow:auto;padding:2px}
+#castTools .ct-grid button{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;min-width:0;padding:7px 2px;font-size:13px;line-height:1.3}
+#castTools .ct-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #26784f}
+#castTools .ct-grid img{width:100%;height:clamp(72px,11vh,132px);object-fit:contain}
+#castTools .ct-divider{border-top:1px solid #dde6de;margin-top:14px;padding-top:7px}
+#castTools .ct-actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#castTools .ct-actions button{flex:auto}
+#castOverlay{position:absolute;inset:0;z-index:9;touch-action:none;user-select:none}
+#castOverlay .ct-hit{position:absolute;cursor:grab;pointer-events:auto;touch-action:none;border-radius:12px}
+#castOverlay .ct-hit.on{outline:2px dashed #fff;box-shadow:0 0 0 3px #226849b8}
+#castOverlay .ct-hit:hover{background:#fff7c317}
+#castOverlay .ct-hit:active{cursor:grabbing}
+#castOverlay .ct-hit.on::before{content:attr(data-name);position:absolute;top:0;left:50%;transform:translate(-50%,-60%);color:white;background:#216248;padding:4px 12px;border-radius:30px;font-size:14px;white-space:nowrap}
+#firstDayScene .ct-light{filter:drop-shadow(1.6px 0 0 #fff8d7) drop-shadow(-1.6px 0 0 #fff8d7) drop-shadow(0 1.6px 0 #fff8d7) drop-shadow(0 -1.6px 0 #fff8d7) drop-shadow(0 0 4px #ffb12c) drop-shadow(0 0 6px #ffb12c)}
+#firstDayScene .fd-group img.ct-light,#firstDayScene .fd-molly.ct-light{outline:3px solid #ffbf4e}
+#firstDayScene .fd-student img,#firstDayScene .fd-alex{transform-origin:50% 100%}
+.fd-podium{position:absolute;inset:0 0 48.7%;overflow:hidden}
+.fd-podium .fd-alex{top:50.68%;height:101.36%;clip-path:none;max-width:none}
+.fd-office .fd-student.ct-front,.fd-student.ct-front{z-index:3}
+.fd-podium.ct-front{overflow:visible;z-index:3}
+#firstDayScene .fd-group img{object-fit:contain;aspect-ratio:1}
+#firstDayScene .fd-molly img{object-fit:contain;height:100%;border-radius:50%}
+@media(max-height:610px),(max-width:940px){
+ #castTools .ct-head,#castTools footer,#castTools .ct-body{padding:7px 10px;gap:5px}
+ #castTools button,#castTools select{font-size:13px;padding:7px}
+ #castTools .ct-head strong{font-size:17px}
+ #editCast{padding:5px 8px;font-size:13px}
+}
+#sceneItems{position:absolute;inset:0;z-index:3;pointer-events:none}
+.scene-object{position:absolute;display:grid;place-items:center;aspect-ratio:1;filter:drop-shadow(0 3px 4px #362a182a)}
+.scene-object[hidden]{display:none}
+.scene-object.disc{background:#fffef8;border-radius:50%;border:1px solid #dedecf;box-shadow:0 4px 15px #37261c20;filter:none}
+.scene-object img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.scene-object.disc img{width:80%;height:80%}
+#castTools .ct-mode{display:flex;padding:4px;gap:4px;background:#edf2ea;border-radius:13px;margin-bottom:12px}
+#castTools .ct-mode button{flex:1;background:none;border-color:transparent;color:#577063;font-size:16px;padding:8px}
+#castTools .ct-mode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #13352521;color:#21593b}
+#castTools .ct-tabs{gap:6px;margin-bottom:8px}
+#castTools #castAdd{border:1px dashed #6c9982;color:#225b46;background:#f6fbf6}
+#castTools #castRemove{color:#984737}
+#castTools #castFlip[aria-pressed=true]::before{content:'✓ '}
+#castTools .ct-search{display:flex;align-items:center;gap:10px}
+#castTools #itemSearch{border-radius:10px;font:inherit;font-size:15px;background:white;border:1px solid #cddbd1;padding:8px 10px;flex:1;min-width:0}
+#castTools .ct-grid.props img{height:clamp(54px,8vh,90px)}
+#castTools .ct-grid.props{max-height:none;overflow:visible}
+#castTools .ct-grid.props p{grid-column:1/-1}
+#castTools .ct-body{scrollbar-gutter:stable}
+#castTools .ct-actions{margin:10px 0}
+#castTools .ct-actions button{padding:8px}
+#castTools #castScaleLabel{flex:1}
+#castTools #castNote button{display:block;margin-top:8px}
+#castTools .ct-head strong{font-size:clamp(16px,1.45vw,21px)}
+#castTools #castUpload{margin-top:6px;width:100%}
+#castTools .ct-body > p:last-of-type{margin-top:8px}
+#castTools #castStatus:empty{display:none}
+#castOverlay .ct-hit{touch-action:none}
+#castTools .ct-tabs button{max-width:100%}

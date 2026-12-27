@@ -4,6 +4,7 @@
  const synth=root.speechSynthesis,Utterance=root.SpeechSynthesisUtterance;
  const KEY='ec-voice';
  const DEFAULT_ROLE_GENDER={
+  '杨老师':'f','茉莉':'f','全班同学':'f','阿泰':'m','玛丽':'f','小雅':'f','大卫':'m',
   '店员':'m','顾客':'f','学生':'f','朋友':'m','王老师':'f','大明':'m',
   '小林':'f','小安':'m','游客':'m','路人':'f','工作人员':'f','旅客':'m',
   '男生':'m','女生':'f','旁白':'f','医生':'m','患者':'f','空乘':'f','前台':'f',

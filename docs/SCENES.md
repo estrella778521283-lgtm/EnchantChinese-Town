@@ -4,16 +4,25 @@
 
 | 地点与场景 | 课程 | 构图 | 底图 | 角色与道具 |
 |---|---|---|---|---|
-| 水果店 · 水果挑选区 | 挑水果 | 分层 | [fruit](../dist/art/fruit.webp) | [c9_listen](../dist/art/c9_listen.webp)、[staff/ec16_greengrocer](../dist/art/staff/ec16_greengrocer.webp) |
+| 水果店 · 水果挑选区 | 挑水果 | 分层 | [fruit](../dist/art/fruit.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/16-three_quarter](../dist/art/stand/16-three_quarter.webp) |
+| 水果店 · 水果挑选区 | 西瓜比苹果贵多少？ | 分层 | [fruit](../dist/art/fruit.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/16-three_quarter](../dist/art/stand/16-three_quarter.webp) |
+| 水果店 · 水果挑选区 | 哪种水果最贵？ | 分层 | [fruit](../dist/art/fruit.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/16-three_quarter](../dist/art/stand/16-three_quarter.webp) |
 | 水果店 · 称重区 | 苹果有多重？ | 合绘 | [stories/scale](../dist/art/stories/scale.webp) | 人物已入画 |
 | 水果店 · 水果店收银台 | 水果店结账 | 合绘 | [stories/payFruit](../dist/art/stories/payFruit.webp) | 人物已入画 |
+| 操场 · 操场 | 谁跑得快？ | 分层 | [track](../dist/art/track.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/10](../dist/art/stand/10.webp)、[shoe](../dist/art/shoe.webp) |
 | 商场 · 商场大厅 | 找店铺 | 分层 | [mall](../dist/art/mall.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/11](../dist/art/stand/11.webp) |
 | 商场 · 服装店 | 选一条裙子 | 分层 | [clothing](../dist/art/clothing.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/12](../dist/art/stand/12.webp) |
 | 商场 · 试衣间 | 试穿和换尺码 | 分层 | [fitting](../dist/art/fitting.webp) | [stand/9](../dist/art/stand/9.webp)、[stand/14](../dist/art/stand/14.webp) |
 | 商场 · 拼豆店 | 商场拼豆 | 分层 | [beads](../dist/art/beads.webp) | [c9_listen](../dist/art/c9_listen.webp)、[c10_listen](../dist/art/c10_listen.webp)、[staff/ec13_bead_tutor](../dist/art/staff/ec13_bead_tutor.webp) |
-| 学校 · 教室 | 谁上课更早？ | 分层 | [classroom](../dist/art/classroom.webp) | [podium](../dist/art/podium.webp)、[pupil](../dist/art/pupil.webp) |
-| 学校 · 走廊 | 课间问路 | 分层 | [hall](../dist/art/hall.webp) | [stand/1](../dist/art/stand/1.webp)、[stand/3](../dist/art/stand/3.webp) |
-| 学校 · 老师办公室 | 交作业 | 分层 | [office](../dist/art/office.webp) | [c1_listen](../dist/art/c1_listen.webp)、[c4_listen](../dist/art/c4_listen.webp) |
+| 学校 · 教室 | 大家好！ | 分层 | [classroom](../dist/art/classroom.webp) | [firstday/teacher](../dist/art/firstday/teacher.webp)、[firstday/molly](../dist/art/firstday/molly.webp)、[firstday/david-avatar-listen](../dist/art/firstday/david-avatar-listen.webp)、[firstday/xiaoya-avatar-listen](../dist/art/firstday/xiaoya-avatar-listen.webp)、[firstday/atai-avatar-listen](../dist/art/firstday/atai-avatar-listen.webp)、[firstday/mary-avatar-listen](../dist/art/firstday/mary-avatar-listen.webp) |
+| 学校 · 教室 | 你叫什么名字？ | 分层 | [classroom](../dist/art/classroom.webp) | [firstday/david-wave](../dist/art/firstday/david-wave.webp)、[firstday/xiaoya-introduce](../dist/art/firstday/xiaoya-introduce.webp)、[firstday/atai-introduce](../dist/art/firstday/atai-introduce.webp) |
+| 学校 · 教室 | 这是你的书吗？ | 分层 | [classroom](../dist/art/classroom.webp) | [firstday/mary-wave](../dist/art/firstday/mary-wave.webp)、[firstday/david-angle](../dist/art/firstday/david-angle.webp)、[firstday/xiaoya-introduce](../dist/art/firstday/xiaoya-introduce.webp)、[book](../dist/art/book.webp) |
+| 学校 · 教室 | 你会游泳吗？ | 分层 | [classroom](../dist/art/classroom.webp) | [firstday/david-angle](../dist/art/firstday/david-angle.webp)、[firstday/xiaoya-wave](../dist/art/firstday/xiaoya-wave.webp) |
+| 学校 · 教室 | 谁上课更早？ | 分层 | [classroom](../dist/art/classroom.webp) | [firstday/teacher](../dist/art/firstday/teacher.webp)、[firstday/xiaoya-introduce](../dist/art/firstday/xiaoya-introduce.webp)、[firstday/david-angle](../dist/art/firstday/david-angle.webp) |
+| 学校 · 走廊 | 课间问路 | 分层 | [hall](../dist/art/hall.webp) | [firstday/xiaoya-angle](../dist/art/firstday/xiaoya-angle.webp)、[firstday/david-read](../dist/art/firstday/david-read.webp) |
+| 学校 · 办公室 | 交作业 | 分层 | [office](../dist/art/office.webp) | [firstday/david-read](../dist/art/firstday/david-read.webp)、[firstday/teacher](../dist/art/firstday/teacher.webp) |
+| 学校 · 办公室 | 把字句① 谁把我的苹果吃了？ | 分层 | [office](../dist/art/office.webp) | [c1_listen](../dist/art/c1_listen.webp)、[c3_listen](../dist/art/c3_listen.webp) |
+| 学校 · 教室 | 把字句② 放学后打扫教室 | 分层 | [classroom](../dist/art/classroom.webp) | [podium](../dist/art/podium.webp)、[pupil](../dist/art/pupil.webp) |
 | 医院 · 挂号处 | 第一次挂号 | 合绘 | [stories/register](../dist/art/stories/register.webp) | 人物已入画 |
 | 医院 · 病房 | 休息休息 | 分层 | [ward](../dist/art/ward.webp) | [patient](../dist/art/patient.webp)、[stand/5](../dist/art/stand/5.webp) |
 | 医院 · 病房 | 刚刚吃了药 | 分层 | [ward](../dist/art/ward.webp) | [patient](../dist/art/patient.webp)、[stand/9](../dist/art/stand/9.webp) |
@@ -21,7 +30,7 @@
 | 咖啡店 · 点单柜台 | 想 / 要：表达愿望和需求 | 分层 | [cafe](../dist/art/cafe.webp) | [c2_listen](../dist/art/c2_listen.webp)、[c9_listen](../dist/art/c9_listen.webp)、[coffee](../dist/art/coffee.webp) |
 | 咖啡店 · 点单柜台 | 两个人一起点单 | 分层 | [cafe](../dist/art/cafe.webp) | [c2_listen](../dist/art/c2_listen.webp)、[c9_listen](../dist/art/c9_listen.webp)、[c10_listen](../dist/art/c10_listen.webp) |
 | 咖啡店 · 取餐区 | 取咖啡 | 分层 | [pickup](../dist/art/pickup.webp) | [c2_listen](../dist/art/c2_listen.webp)、[c9_listen](../dist/art/c9_listen.webp)、[coffee](../dist/art/coffee.webp) |
-| 咖啡店 · 座位区 | 哪杯更甜？ | 分层 | [lounge](../dist/art/lounge.webp) | [coffeeM](../dist/art/coffeeM.webp)、[coffeeF](../dist/art/coffeeF.webp)、[teaTable](../dist/art/teaTable.webp) |
+| 咖啡店 · 座位区 | 哪杯更甜？ | 分层 | [lounge](../dist/art/lounge.webp) | [coffeeM](../dist/art/coffeeM.webp)、[coffeeF](../dist/art/coffeeF.webp) |
 | 餐厅 · 餐厅 · 用餐区 | 火锅店里点菜 | 合绘 | [stories/hotpot2](../dist/art/stories/hotpot2.webp) | 人物已入画 |
 | 餐厅 · 餐厅 · 用餐区 | 鸳鸯锅 | 合绘 | [stories/hotpot2](../dist/art/stories/hotpot2.webp) | 人物已入画 |
 | 餐厅 · 餐厅 · 用餐区 | 吃饱了吗？ | 合绘 | [stories/hotpot2](../dist/art/stories/hotpot2.webp) | 人物已入画 |
