@@ -233,7 +233,7 @@ function renderLesson(){
   html=wordCard(word,example);
  }
  else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
-else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.firstDay||active.arrivals?'例句一 / Example 1':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.firstDay||active.arrivals?'例句二 / Example 2':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
+else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.firstDay||active.arrivals?'例句一 / Example 1':['trackCompare','fruitMost','baOffice','baClean','beiApple','beiClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.firstDay||active.arrivals?'例句二 / Example 2':['trackCompare','fruitMost','baOffice','baClean','beiApple','beiClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
 else if(page===n){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 
 $('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
@@ -270,7 +270,7 @@ else if(page===n){
 
 // Interactive lessons use the existing pager and completion state.
 function interactiveLesson(id,step,n){
- if(!['fruitCompare','fruitMost','trackCompare','baOffice','baClean'].includes(id)||step<0||step>n)return;
+ if(!['fruitCompare','fruitMost','trackCompare','baOffice','baClean','beiApple','beiClean'].includes(id)||step<0||step>n)return;
  const root=document.createElement('section');
  root.className='cmp';
  root.innerHTML=`<style>
@@ -293,6 +293,8 @@ function interactiveLesson(id,step,n){
  const market=prices.map((x,i)=>x+'<br>'+[4,6,10][i]+' 元／斤');
  const pair=['🍉 西瓜<br>12 元／个','🍎 苹果<br>2 元／个'];
  if(step<n){
+  if(id==='beiApple'&&step>=1&&step<=3)panel.innerHTML=tags([['苹果','被','吃了'],['我的苹果','被','谁','吃了？'],['你的苹果','被','我','吃了']][step-1]);
+  if(id==='beiClean'&&step>=1&&step<=5)panel.innerHTML=tags([['窗户','被','风','吹开了'],['谁的作业','被','吹走了？'],['我的作业','被','吹走了'],['作业','被','吹到窗外了吗？'],['作业','没','被','吹到窗外']][step-1]);
   if(id==='baOffice')panel.innerHTML=tags(step<2?['🍎 谁','把','我的苹果','吃了？']:step<5?['📚 把书','交给','王老师']:['📚 把书','放在','老师的桌子上']);
   if(id==='baClean')panel.innerHTML=tags([['窗户','打','开'],['黑板','擦','干净'],['黑板','擦','干净'],['黑板','擦','干净'],['椅子','摆','好'],['垃圾','扔','掉'],['门','关','上'],['门','关','上']][step].map((w,i)=>i===0?'把'+w:i===2?'<strong style="color:#087364">'+w+'</strong>':w));
   if(id==='fruitMost')panel.innerHTML=tags(market.slice(0,step<2?1:step<4?2:3));
@@ -348,6 +350,22 @@ function interactiveLesson(id,step,n){
    out.textContent='✓ '+note;
    button(panel,i===tasks.length-1?'完成练习':'下一题',()=>quiz(tasks,i+1)).className='main'
   }))
+ }
+ if(id==='beiApple'){
+  quiz([
+   [tags(['小安','把','我的苹果','吃了']),'换成“被”字句，意思不变。',['小安被我的苹果吃了。','我的苹果被小安吃了。'],1,'先说“我的苹果”，再说是谁吃的。'],
+   [tags(['🍎 我的苹果','被','___','吃了？']),'想知道是谁吃的，空里填什么？',['谁','哪儿'],0,'我的苹果被谁吃了？'],
+   ['','小林的苹果被谁吃了？',['小林。','小安。'],1,'小安说：“你的苹果被我吃了。”'],
+   ['','不说是谁吃的，怎么说？',['苹果被吃了。','苹果被了。'],0,'可以省略做动作的人，动词“吃”要保留。']
+  ]);return
+ }
+ if(id==='beiClean'){
+  quiz([
+   [tags(['风','把','窗户','吹开了']),'换成“被”字句。',['窗户被风吹开了。','风被窗户吹开了。'],0,'窗户开了，风是原因。'],
+   ['','大明的作业原来在桌上，现在不在原处了。',['作业被吹开了。','作业被吹走了。'],1,'“走”说明作业离开了原来的位置。'],
+   ['','想确认作业有没有飞到外面，怎么问？',['作业被吹到窗外了吗？','谁的作业被吹走了？'],0,'“……了吗？”用来确认结果。'],
+   [tags(['📄 作业还在桌子下面。']),'作业被吹到窗外了吗？',['被吹到窗外了。','没被吹到窗外。'],1,'“没”放在“被”前面，句末不加“了”。']
+  ]);return
  }
  if(id==='baOffice'){
   quiz([
