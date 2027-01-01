@@ -2,7 +2,8 @@
 (()=>{
 const Q=id=>document.getElementById(id), canvas=Q('world'),mini=Q('minimap');
 const colors=['#537fa3','#e58b67','#8db36d','#b18dc8','#eecc73','#527d6f'],skins=['#f4cbaa','#d9a57f','#b97e58','#8d583d'],hairs=['#4d3932','#6e5035','#333c38'];
-const stores=[
+if(!scenes.some(s=>s.id==='railway'))scenes.push({id:'railway',zh:'火车站',en:'Railway',level:'入门',topic:'售票 · 乘车 · 出站'});
+const stores=[{id:'railway',x:-7.6,z:-10,w:7,d:5,h:4.2,wall:'#b1dcd8',roof:'#267e7a',icon:'🚆',zone:'交通区'},
 {id:'fruit',x:-32,z:-6,w:6,d:4,h:4.1,wall:'#ffd69c',roof:'#bb6156',icon:'🍎',zone:'商业街'},
 {id:'bubble',x:-41,z:7,w:5.6,d:5,h:4.2,wall:'#f5ccd4',roof:'#c05981',icon:'🧋',zone:'商业街'},
 {id:'mart',x:-7.6,z:9,w:6,d:4.5,h:4.1,wall:'#bddfce',roof:'#327d67',icon:'🏪',zone:'商业街'},
@@ -95,11 +96,11 @@ function findPath(x,z,tx,tz){let sx=Math.round(x),sz=Math.round(z),gx=Math.round
 }
 function moveTo(x,z,b=null){if(dialogOpen||!profile)return;let t=[clamp(x,-45,45),clamp(z,-57,40)];route=findPath(player.x,player.z,...t);goal=route.length?route[route.length-1]:null;targetStore=b;keys.clear();pressedDirs.clear();if(!goal&&!b){toast('这里不能前往，请选择道路。')}}
 function navigate(b){if(dialogOpen||!profile)return;Q('destination-panel').hidden=true;enter(b)}
-function enter(b,lesson){if(!b||!profile)return;route=[];goal=null;targetStore=null;keys.clear();pressedDirs.clear();pointerPosition=null;canvas.style.cursor='crosshair';player.x=b.door[0];player.z=b.door[1];save();openLesson(lesson||b.s)}
+function enter(b,lesson){if(!b||!profile)return;route=[];goal=null;targetStore=null;keys.clear();pressedDirs.clear();pointerPosition=null;canvas.style.cursor='crosshair';player.x=b.door[0];player.z=b.door[1];save();if(b.id==='railway'&&!window.isTownCourse){location.href="laos/EnchantChinese_Laos.html#C4";return}openLesson(lesson||b.s)}
 window.jumpToLesson=l=>enter(stores.find(b=>b.id===l.placeId),l);
 for(let b of stores){const el=document.createElement('button');el.className='world-label';el.innerHTML='<span class="world-label-icon">'+b.icon+'</span><span>'+b.s.zh+'<small>'+b.s.en+'</small></span>';el.onclick=()=>navigate(b);Q('world-labels').appendChild(el);b.label=el;
  let c=document.createElement('button');c.className='place-card';c.dataset.id=b.id;c.innerHTML='<span class="place-icon" style="background:'+b.wall+'">'+b.icon+'</span><b>'+b.s.zh+'</b><small>'+b.s.en+' · '+b.s.level+'</small><span class="topic">'+b.s.topic+'</span>';c.onclick=()=>navigate(b);Q('cards').appendChild(c)}
-window.updateWorldProgress=()=>{Q('playerStars').textContent='★ '+completedCount()+' / '+allLessons.length;for(let b of stores){b.label.querySelector('small').textContent=b.s.en+(placeCompleted(b.id)?' · ✓':'')}};updateProgress();
+window.updateWorldProgress=()=>{Q('playerStars').textContent='★ '+completedCount()+' / '+allLessons.length;for(let b of stores){b.label.querySelector('small').textContent=b.s.en+(b.id!=='railway'&&placeCompleted(b.id)?' · ✓':'')}};updateProgress();
 function updateUI(){near=stores.find(b=>Math.hypot(player.x-b.door[0],player.z-b.door[1])<2.15)||null;}
 function tick(t){requestAnimationFrame(tick);let dt=Math.min(.12,(t-(frameTime||t))/1000);frameTime=t;if(Q('town').hidden||!canvas.clientWidth)return;let sx=0,sy=0;if(!dialogOpen&&profile){if(keys.has('w')||keys.has('arrowup')||pressedDirs.has('up'))sy--;if(keys.has('s')||keys.has('arrowdown')||pressedDirs.has('down'))sy++;if(keys.has('a')||keys.has('arrowleft')||pressedDirs.has('left'))sx--;if(keys.has('d')||keys.has('arrowright')||pressedDirs.has('right'))sx++}
  let dx=0,dz=0,speed=keys.has('shift')?7.2:5.6;
