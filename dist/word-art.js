@@ -1,0 +1,85 @@
+// Coordinates are fractions of the source illustration, before fitting and cropping.
+const wordArt=(()=>{
+ const anchors={
+ zoo:{长颈鹿:[.494,.572,.266],树叶:[.494,.184,.24]},
+ gym:{跑步机:[.293,.487,.348]},
+ museum:{恐龙:[.455,.352,.45]},
+ popcorn:{爆米花:[.474,.43,.165],桶:[.474,.43,.169],小桶:[.467,.442,.161]},
+ cinema:{排:[.515,.587,.36]},tickets:{中间:[.498,.467,.192]},
+ mart:{冰箱:[.535,.42,.34],饮料:[.534,.407,.115],排:[.534,.538,.115],水:[.534,.538,.105],瓶:[.534,.538,.1]},
+ bakery:{面包:[.455,.72,.27]},pickup:{杯子:[.545,.454,.16]},
+ bubble:{珍珠奶茶:[.23,.718,.19],中杯:[.327,.707,.17]},breakfast:{豆浆:[.22,.73,.153],烧麦:[.62,.67,.175],鸡蛋饼:[.544,.838,.29],粥:[.785,.817,.27],鸡蛋:[.18,.821,.145],包子:[.76,.605,.18],早饭:[.44,.8,.44]},
+ restaurant:{鸳鸯锅:[.5,.676,.39],牛肉:[.119,.77,.21]},
+ fruit:{红苹果:[.17,.765,.203],苹果:[.17,.765,.203],橙子:[.365,.752,.18],葡萄:[.23,.55,.17],西瓜:[.743,.669,.21]},
+ scale:{红苹果:[.52,.45,.28],苹果:[.52,.45,.28],称:[.5,.68,.5]},payFruit:{小票:[.358,.543,.115]},
+ clothing:{裙子:[.11,.539,.31],红色:[.11,.539,.28],试衣间:[.71,.428,.34]},
+ beads:{小猫:[.461,.197,.23],豆子:[.489,.632,.32],黄色:[.35,.6,.14],盒子:[.436,.64,.52]},
+ classroom:{教室:[.5,.49,.84]},office:{办公室:[.5,.5,.84],桌子:[.4,.81,.45]},
+ library:{图书馆:[.52,.5,.84]},living:{沙发:[.167,.669,.32]},
+ bedroom:{灯:[.074,.508,.11]},kitchen:{冰箱:[.142,.51,.24]},
+ pharmacy:{药房:[.5,.5,.77]},room:{房间:[.5,.5,.9],窗户:[.344,.332,.36]},
+ hotel:{前台:[.714,.627,.35],酒店:[.5,.5,.83]},elevator:{电梯:[.492,.45,.48]},
+ street:{路口:[.549,.438,.235]},road:{车:[.474,.393,.2]},subway:{地铁站:[.516,.535,.61]},
+ airport:{柜台:[.515,.61,.4]},security:{安检:[.498,.45,.34]},baggage:{行李箱:[.373,.554,.19],箱子:[.373,.554,.19]},
+ arrivals:{出口:[.535,.512,.33]},pickupTaxi:{后备箱:[.91,.575,.19]},
+ aircraft:{座位:[.53,.563,.46],过道:[.755,.57,.219],窗外:[.07,.301,.135]},
+ river:{桥:[.417,.415,.51],河:[.51,.72,.415],河边:[.68,.56,.33]},trail:{路:[.522,.733,.4]},
+ summit:{山顶:[.5,.337,.46]},railway:{火车站:[.525,.39,.65]},sea:{海:[.456,.513,.33],船:[.554,.403,.145],白色:[.55,.394,.13]},
+ beach:{沙滩:[.5,.66,.46],伞:[.253,.334,.245],椅子:[.296,.42,.145]}
+ };
+ // Closely related pictures can also be reused away from their home scene.
+ const sources={书包:'items/P011',背包:'items/P011',作业:'items/P004',电脑:'items/P017',词典:'items/P016',咖啡:'coffee',拿铁:'coffee',包子:'bun',书:'book',手机:'phone',行李箱:'suitcase',行李:'suitcase',护照:'passport',水:'water',瓶:'water',游泳:'goggles',跑:'shoe',跑步:'shoe'};
+ const glyphs={电影票:'🎟️',座位:'💺',马戏:'🎪',分钟:'⏱️',入口:'🚪',减号:'−',闪光灯:'⚡',拍照:'📷',
+  牛奶:'🥛',酸奶:'🥣',茶:'🍵',美式:'☕',少冰:'🧊',加糖:'🥄',巧克力:'🍫',牛奶面包:'🍞',鸡蛋饼:'🫓',
+  羊肉:'🐑',菜单:'📋',饺子:'🥟',打包:'🥡',青苹果:'🍏',草莓:'🍓',盒:'📦',短裤:'🩳',裤子:'👖',
+  裤腿:'👖',外套:'🧥',熊猫:'🐼',耳朵:'👂',黑色:'⚫',圆:'🔵',半圆:'◐',泰国:'🇹🇭',英国:'🇬🇧',
+  照片:'📷',摄影:'📷',拍照:'📷',拍:'📷',镜头:'📷',声音:'🔊',球:'⚽',计时:'⏱',秤:'⚖️',
+  方向:'🧭',会议室:'🏢',通知:'📣',茶馆:'🫖',停车场:'🅿️',手机号:'📱',五分钟:'5 min',星期:'📅',散步:'🚶',
+  跳:'⛹️',扫:'📲',扫码:'📲',门口:'🚪',邻居:'🏘',回程:'↩',住院:'🏥',拿到:'🤲',早:'🌅',
+  晚:'🌙',甜:'🍬',微辣:'🌶️',打扫:'🧹',吃辣:'🌶️',走:'🚶',凉:'🧊',开车:'🚆',下班:'🌆',
+  游:'🏊',擦干净:'🧽',毕业:'🎓',下周:'📆',上周:'📆',节目:'📺',春晚:'🧧',过年:'🧨',车费:'🚕',
+  唱歌:'🎤',房子:'🏠',斤:'500 g',厘米:'cm',公里:'km',米:'m',鸡蛋:'🥚',六点半:'🕡',医院:'🏥',
+  打车:'🚕',地铁:'🚇',粥:'🥣',煮:'🍲',花园:'🌷',包饺子:'🥟',盘子:'🍽',填表:'📝',挂号:'🏥',
+  吃药:'💊',取药:'💊',地图:'🗺',睡觉:'🛌',下雨:'🌧',博物馆:'🏛',晴:'☀',刮风:'🌬',伞:'☂',
+  面:'🍜',高铁:'🚄',高铁站:'🚉',学校:'🏫',广播:'📢',登机牌:'🎫',机场:'✈️',证件:'🪪',托盘:'📥',
+  橙汁:'🧃',鱼:'🐟',鱼竿:'🎣',钓:'🎣',钓到:'🎣',爬山:'⛰',缆车:'🚠',书包:'🎒',中号:'M',
+  小号:'S',红色:'🔴',左边:'←',右边:'→',右:'→',前:'↑',往前:'↑',下面:'↓',上台:'🎤',
+  出炉:'🥖',灯:'💡',下飞机:'🛬',下车:'🚉',理发:'✂',洗澡:'🚿',留学:'🎓',一楼:'1F',二楼:'2F',
+  楼下:'↓',三分糖:'30%',两个:'× 2',三个:'× 3',两块钱:'¥ 2',元:'¥',块钱:'¥',块:'¥',分钟:'min',
+  小时:'h',一共:'=',十号:'10',十五号:'15',张:'📄',借书证:'🪪',起床:'⏰',动物园:'🦒',时间:'🕒',
+  名字:'🏷',牌子:'🏷',跑步:'🏃',游泳:'🏊',小组:'👥',学生:'🧑‍🎓',老师:'👩‍🏫',朋友:'👋',笑:'😊',
+  箱子:'🧳',到站:'🚉',换乘:'⇄',心情:'🙂',热:'🌡'
+ };
+ const crops={};for(const [scene,dict]of Object.entries(anchors))for(const [word,a]of Object.entries(dict))crops[word]??=[scene,a];
+ function prop(l,w){
+  if(anchors[l.room]?.[w])return null;
+  if(w==='杯'&&l.room==='cafe')return 'coffee';
+  if(w==='游泳'||w==='跑'||w==='跑步')return null;
+  return sources[w]||null
+ }
+ function draw(ctx,W,H,l,word,bg,frame,slots,extra){
+  if(!word||prop(l,word)||l.firstDay===4&&['星期三','下午'].includes(word))return;
+  const pt=anchors[l.room]?.[word],unit=Math.min(W,H);
+  const r=Math.min(H*.113,W*.108),midX=W*(slots.length===3?.66:.50),midY=H*(['bubble','cafe'].includes(l.room)?.68:.56);
+  ctx.save();
+  function rim(x,y,rad){ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='#fffef6';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#196347';ctx.stroke()}
+  function disc(){ctx.shadowColor='#1d302842';ctx.shadowBlur=13;ctx.shadowOffsetY=4;ctx.beginPath();ctx.arc(midX,midY,r,0,Math.PI*2);ctx.fillStyle='#fffdf6';ctx.fill();ctx.shadowColor='transparent';ctx.clip()}
+  function detail(img,[u,v,k]){const size=Math.min(img.width,img.height)*k,clamp=(p,m)=>Math.max(0,Math.min(p-size/2,m-size));disc();ctx.drawImage(img,clamp(img.width*u,img.width),clamp(img.height*v,img.height),size,size,midX-r,midY-r,2*r,2*r)}
+  if(pt){
+   const [u,v,k]=pt,[dx,dy,w,h]=frame,x=dx+u*w,y=dy+v*h,rad=Math.max(19,Math.min(.135*unit,k*Math.min(w,h)*.5));
+   let covered=slots.some(a=>Math.abs(x-a.x)<a.wd*.49+rad*.44&&y>a.top&&y<a.end);
+   if(covered||x<rad||x>W-rad||y<rad||y>H-rad||k>.56)detail(bg,pt);
+   else{
+    ctx.fillStyle='#fff9ac35';ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();rim(x,y,rad);
+    const above=y-rad>51,Y=y+(above?-1:1)*(rad+25);
+    ctx.beginPath();ctx.moveTo(x,y+(above?-1:1)*rad);ctx.lineTo(x,Y);ctx.stroke();
+    ctx.font='bold '+Math.min(22,Math.max(16,unit*.044))+'px system-ui';
+    const title=show.zh?word:show.en?l.words.at(page)[2]:show.py?l.words.at(page)[1]:'';
+    if(title){const width=Math.min(W*.32,ctx.measureText(title).width+26);ctx.fillStyle='#185d46';ctx.beginPath();ctx.roundRect(Math.max(3,Math.min(W-width-3,x-width/2)),Y-17,width,34,17);ctx.fill();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';ctx.fillText(title,Math.max(width/2+3,Math.min(W-width/2-3,x)),Y,width-12)}
+   }
+  } else if(extra)detail(extra,crops[word][1]);
+  else if(glyphs[word]){disc();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#215943';ctx.font='bold '+r+'px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"';ctx.fillText(glyphs[word],midX,midY,r*1.68)}
+  ctx.restore()
+ }
+ return {prop,draw,extra:(l,w)=>!prop(l,w)&&!anchors[l.room]?.[w]&&crops[w]?.[0]}
+})();

@@ -1,4 +1,27 @@
-# EnchantChinese · 中文小镇
+# EnchantChinese · 中文小镇和职业中文
+
+当前整合版保留中文小镇的角色编辑、语音和 146 节生活课程，加入 7 节情景课和 27 节职业课。两个课程区分别保存进度。课程里的教学价格、汇率和车次均为练习示例。
+
+## 本地预览
+
+在项目根目录执行 `python -m http.server 8080 --directory dist`，访问 [小镇](http://localhost:8080/) 或 [职业中文](http://localhost:8080/career/index.html)。部署时用 dist 作为静态网站根目录。dist/laos 保留为旧版独立应用，当前入口使用 dist/career。
+
+| 地点 | 入口 |
+| --- | --- |
+| 动物园和马戏团 | #27-01、#27-02 |
+| 健身房 | #28-01 |
+| 博物馆 | #29-01 |
+| 商场里的电影售票处、爆米花柜台和影厅 | #08-09、#08-10、#08-11 |
+| 导游中文 5 课、铁路中文 22 课 | career/index.html#C0、career/index.html#C4 |
+
+生活中文可从 29 个地点进入。职业中文含中老双语情景对话、行业词汇、教师中心和铁路实训，另可切换部分词汇的泰语、英语或法语释义。职业课程与插图来自项目已有的老挝版。新增七幅背景为本项目生成，地标和小地图由代码绘制。
+
+在根目录执行 `node tools/qa-town.cjs`、`node tools/qa-map.cjs` 和 `node tools/qa-career.cjs` 检查课程、图片、地图寻路及岗位实训。
+
+---
+
+## 早期版本记录
+
 
 [早期演示](https://enchantchinese-language-town.estrella778521283.chatgpt.site/)　·　场景编辑与互动课程版　·　2026-12-28
 

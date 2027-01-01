@@ -1,6 +1,3 @@
-body:not(.lesson-mode)>header {background:#fffaf0;padding:0 24px;color:#324d47;border-bottom:3px solid #eedcba;box-shadow:0 2px 9px #41463326;z-index:2;position:relative}
-body:not(.lesson-mode) .logo{background:#da6046;border:2px solid #ffdfac;border-radius:38% 44% 37% 47%;transform:rotate(-5deg);box-shadow:0 3px #a34f3d;font-family:serif}
-body:not(.lesson-mode) .brand small{color:#947456;letter-spacing:1.5px}
 #world-labels{z-index:1}
 .world-top,.world-bottom,.world-actions,.minimap-card{z-index:2}
 #destination-panel{z-index:5}
@@ -18,6 +15,6 @@ body:not(.lesson-mode) .brand small{color:#947456;letter-spacing:1.5px}
 #town .world-actions button,#movePad button{border-radius:50%}
 #town .world-actions button:hover,#movePad button.held{background:#ffdf9b}
 #town .world-actions{gap:9px}
-@media(max-width:720px){body:not(.lesson-mode)>header{padding:0 11px}#town .map-toggle{padding:7px 13px}#town .profile-card{padding:4px 7px 4px 4px}#town .world-label{padding:4px 6px;gap:3px}}
+@media(max-width:720px){#town .map-toggle{padding:7px 13px}#town .profile-card{padding:4px 7px 4px 4px}#town .world-label{padding:4px 6px;gap:3px}}
 @media(max-height:550px){#town .world-actions{top:auto;bottom:14px;flex-direction:row}}
 #town .legend-dot{background:#e14333}#town .legend-square{background:#bc684d}

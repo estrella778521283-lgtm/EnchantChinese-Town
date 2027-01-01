@@ -3,7 +3,7 @@
  'use strict';
  const synth=root.speechSynthesis,Utterance=root.SpeechSynthesisUtterance;
  const KEY='ec-voice';
- const DEFAULT_ROLE_GENDER={
+ const DEFAULT_ROLE_GENDER={'裁缝':'m','体育老师':'m','图书管理员':'f','妈妈':'f','姐姐':'f','妹妹':'f',
   '杨老师':'f','茉莉':'f','全班同学':'f','阿泰':'m','玛丽':'f','小雅':'f','大卫':'m',
   '店员':'m','顾客':'f','学生':'f','朋友':'m','王老师':'f','大明':'m',
   '小林':'f','小安':'m','游客':'m','路人':'f','工作人员':'f','旅客':'m',
@@ -53,13 +53,15 @@
  }
  function systemVoice(gender){
   refresh();
-  const zh=voices.filter(v=>/^(zh[-_](CN|SG|HK|MO)|cmn|zh)([-_]|$)/i.test(v.lang));
+  const zh=voices.filter(v=>/^(cmn|zh)([-_]|$)/i.test(v.lang)&&!/yue|cantonese|粤语|廣東話|广东话/i.test(v.name));
+  const main=zh.filter(v=>/^(cmn|zh[-_](CN|SG|Hans)|zh$)/i.test(v.lang));
+  const pool=main.length?main:zh;
   const female=/(xiaoxiao|xiaoyi|huihui|yaoyao|tingting|lili|mei|female|女)/i;
   const male=/(yunxi|yunyang|yunjian|kangkang|\bmale\b|男)/i;
-  const pick=re=>zh.find(v=>re.test(v.name)&&v.localService)||zh.find(v=>re.test(v.name));
-  if(gender==='f')return pick(female)||zh.find(v=>v.localService)||zh[0]||null;
-  if(gender==='m')return pick(male)||zh.find(v=>v.localService)||zh[0]||null;
-  return zh.find(v=>v.localService)||zh[0]||null;
+  const pick=re=>pool.find(v=>re.test(v.name)&&v.localService)||pool.find(v=>re.test(v.name));
+  if(gender==='f')return pick(female)||pool.find(v=>v.localService)||pool[0]||null;
+  if(gender==='m')return pick(male)||pool.find(v=>v.localService)||pool[0]||null;
+  return pool.find(v=>v.localService)||pool[0]||null;
  }
  function stop(){
   version++;clearWatchdog();
@@ -100,11 +102,11 @@
   }
   return speakFallback(str,gender,token,notify);
  }
- function speakFallback(str,gender,token,notify){
+ function speakFallback(str,gender,token,notify,retry=false){
   if(!available()){notify('unsupported');return false}
   clearWatchdog();
-  const voice=systemVoice(gender);
-  if(voices.length&&!voice){notify('no-voice');return false}
+  const voice=retry?null:systemVoice(gender);
+  if(!retry&&voices.length&&!voice){notify('no-voice');return false}
   const utterance=new Utterance(str);
   current=utterance;
   utterance.lang='zh-CN';
@@ -112,10 +114,19 @@
   // 设备系统语音只有一个中文音色时，用音高辅助区分男女；神经网络语音无需此调整。
   const distinct=voices.filter(v=>/^(zh[-_](CN|SG|HK|MO)|cmn|zh)([-_]|$)/i.test(v.lang)).length<2;
   utterance.pitch=gender==='m'?(distinct?.82:0.96):(distinct?1.12:1.02);
-  if(voice)utterance.voice=voice;
+  if(voice){utterance.voice=voice;utterance.lang=voice.lang;}
   utterance.onstart=()=>{if(token===version){clearWatchdog();notify('playing')}};
   utterance.onend=()=>{if(token===version){current=null;clearWatchdog();notify('idle')}};
-  utterance.onerror=e=>{if(token===version){current=null;clearWatchdog();notify(e.error==='not-allowed'?'blocked':e.error==='voice-unavailable'||e.error==='language-unavailable'||!voices.length?'no-voice':'error')}};
+  utterance.onerror=e=>{
+   if(token!==version)return;
+   current=null;clearWatchdog();
+   if(e.error==='not-allowed'){notify('blocked');return}
+   if(!retry&&voice&&['synthesis-failed','voice-unavailable','language-unavailable','network','audio-busy'].includes(e.error)){
+    speakFallback(str,gender,token,notify,true);return
+   }
+   refresh();
+   notify(!voices.length||['voice-unavailable','language-unavailable','synthesis-unavailable'].includes(e.error)?'no-voice':'error')
+  };
   notify('loading');
   watchdog=setTimeout(()=>{if(token===version){stop();refresh();notify(voices.length?'error':'no-voice')}},5000);
   try{synth.speak(utterance);return true}catch{current=null;clearWatchdog();notify('error');return false}
