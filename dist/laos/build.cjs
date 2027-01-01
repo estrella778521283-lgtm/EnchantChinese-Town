@@ -19,7 +19,7 @@ const station=base.stationFrame
 let board=base.board
 const script='var life='+j(life)+',lex='+j(lex)+',lessons='+j(lessons)+',art='+j(art)+',townFrame='+j(map)+',stationFrame='+j(station)+',board='+j(board)+';\n'+r('app.js')
 new Function(script)
-let html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EnchantChinese · 中文小镇｜老挝</title><style>'+r('ui.css')+'</style><body><div id="app"></div><div id="notice" role="status"></div><script>'+town('vendor/pinyin-pro-3.29.5.js')+'</script><script>'+script+'</script></body></html>'
+let html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EnchantChinese · 中文小镇</title><style>'+r('ui.css')+'</style><body><div id="app"></div><div id="notice" role="status"></div><script>'+town('vendor/pinyin-pro-3.29.5.js')+'</script><script>'+script+'</script></body></html>'
 if(/(?:gh[pousr]_|github_pat_|sk-proj-|\\Users\\|@gmail\.com|https?:\/\/127\.0\.0\.1)/.test(html))throw Error('Check for personal data')
 fs.writeFileSync(__dirname+'/EnchantChinese_Laos.html',html)
 console.log(lessons.length,Object.keys(lex).length,Object.keys(art).length,Buffer.byteLength(html))
