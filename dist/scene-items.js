@@ -116,7 +116,26 @@ const itemLibrary = {
  "props/clothing/jingzi": "落地镜",
  "props/clothing/shouyintai": "收银台",
  "props/clothing/diaopai": "吊牌",
- "props/clothing/rentai": "人台模特"
+ "props/clothing/rentai": "人台模特",
+  "props/clothing/yifu": "衣服",
+  "props/breakfast/baozi": "包子",
+  "props/breakfast/jiaozi": "饺子",
+  "props/breakfast/shaomai": "烧麦",
+  "props/breakfast/youtiao": "油条",
+  "props/breakfast/doujiang": "豆浆",
+  "props/breakfast/chayedan": "茶叶蛋",
+  "props/breakfast/miantiao": "面条",
+  "props/breakfast/jidanbing": "鸡蛋饼",
+  "props/breakfast/roujiamo": "肉夹馍",
+  "props/breakfast/liangpi": "凉皮",
+  "props/breakfast/zhou": "粥",
+  "props/breakfast/jidan": "鸡蛋",
+  "props/breakfast/mantou": "馒头",
+  "props/breakfast/mifen": "米粉",
+  "props/breakfast/xiaolongbao": "小笼包",
+  "props/breakfast/jianbing": "煎饼",
+  "props/breakfast/doufunao": "豆腐脑",
+  "props/breakfast/huntun": "馄饨"
 };
 
 // Artwork and hit targets use the same normalized coordinates. Fixed props belong
