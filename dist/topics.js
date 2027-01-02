@@ -178,7 +178,32 @@ const themeStudy=(()=>{
   镜子:'props/clothing/jingzi',
   收银台:'props/clothing/shouyintai',
   吊牌:'props/clothing/diaopai',
-  人台:'props/clothing/rentai'};
+  人台:'props/clothing/rentai',
+  锅:'props/kitchen/guo',
+  锅盖:'props/kitchen/guogai',
+  勺子:'props/kitchen/shaozi',
+  水壶:'props/kitchen/shuihu',
+  烤箱:'props/kitchen/kaoxiang',
+  炉子:'props/kitchen/luzi',
+  水槽:'props/kitchen/shuicao',
+  水龙头:'props/kitchen/shuilongtou',
+  围裙:'props/kitchen/weiqun',
+  抹布:'props/kitchen/mabu',
+  沙发:'props/furniture/shafa',
+  椅子:'props/furniture/yizi',
+  电脑:'props/furniture/diannao',
+  电话:'props/furniture/dianhua',
+  手机:'props/furniture/shouji',
+  柜子:'props/furniture/guizi',
+  床:'props/furniture/chuang',
+  被子:'props/furniture/beizi',
+  枕头:'props/furniture/zhentou',
+  闹钟:'props/furniture/naozhong',
+  西装:'props/clothing/xizhuang',
+  短裤:'props/clothing/duanku',
+  皮带:'props/clothing/pidao',
+  手表:'props/clothing/shoubiao',
+  包:'props/clothing/shoutibao'};
  function write(el,[z,en,icon,pics,alias],answer=false){
   if(!answer&&!pics&&propPics[z]){
    const img=node('img','fruit-photo');img.alt='';
