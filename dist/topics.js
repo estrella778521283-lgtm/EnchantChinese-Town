@@ -111,7 +111,23 @@ const themeStudy=(()=>{
  const cards=()=>unit===feature&&category?fruitFeature.filter(p=>p[5]===category):unit.entries;
  const node=(tag,cls,txt)=>{const el=document.createElement(tag);el.className=cls;if(txt)el.textContent=txt;return el};
  function action(label,fn,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=fn;return b}
+ // 生词道具：单物件、无文字、透明底的插图，按词取图
+ const propPics={酒店:'props/hotel/jiudian',宾馆:'props/hotel/binguan',前台:'props/hotel/qiantai',
+  房间:'props/hotel/fangmen',房卡:'props/hotel/fangka',钥匙:'props/hotel/yaoshi',
+  护照:'passport',身份证:'props/hotel/shenfenzheng',行李:'suitcase',
+  电梯:'props/hotel/dianti',楼层:'props/hotel/louceng',单人间:'props/hotel/danrenjian',双人间:'props/hotel/shuangrenjian',
+  大床房:'props/hotel/dachuangfang',空调:'props/hotel/kongtiao',浴室:'props/hotel/yushi',
+  毛巾:'props/hotel/maojin',拖鞋:'props/hotel/tuoxie',牙刷:'props/hotel/yashua',
+  热水:'props/hotel/reshui',早餐:'props/hotel/zaocan',房费:'props/hotel/fangfei',
+  押金:'props/hotel/yajin',地址:'props/hotel/dizhi',
+  地图:'props/hotel/ditu',冰箱:'props/hotel/bingxiang',照片:'props/hotel/zhaopian',
+  相机:'props/hotel/xiangji',窗户:'props/hotel/chuanghu',桌子:'props/hotel/zhuozi',杯子:'props/hotel/beizi'};
  function write(el,[z,en,icon,pics,alias],answer=false){
+  if(!answer&&!pics&&propPics[z]){
+   const img=node('img','fruit-photo');img.alt='';
+   img.src='art/'+propPics[z]+'.webp';
+   el.append(img)
+  }
   if(pics){
    const img=node('img','fruit-photo');img.alt='';img.loading='lazy';img.src='art/fruits/'+pics[0]+'.webp';el.append(img);
    if(!answer&&pics.length>1)el.append(node('span','variants','1 / '+pics.length));

@@ -29,6 +29,17 @@ const wordArt=(()=>{
  };
  // Closely related pictures can also be reused away from their home scene.
  const sources={书包:'items/P011',背包:'items/P011',作业:'items/P004',电脑:'items/P017',词典:'items/P016',咖啡:'coffee',拿铁:'coffee',包子:'bun',书:'book',手机:'phone',行李箱:'suitcase',行李:'suitcase',护照:'passport',水:'water',瓶:'water',游泳:'goggles',跑:'shoe',跑步:'shoe'};
+ // 新做的单物件道具（酒店场景一批），优先于原图裁剪
+ const propPics={酒店:'props/hotel/jiudian',宾馆:'props/hotel/binguan',前台:'props/hotel/qiantai',
+  房间:'props/hotel/fangmen',房卡:'props/hotel/fangka',钥匙:'props/hotel/yaoshi',
+  身份证:'props/hotel/shenfenzheng',单人间:'props/hotel/danrenjian',双人间:'props/hotel/shuangrenjian',
+  大床房:'props/hotel/dachuangfang',空调:'props/hotel/kongtiao',浴室:'props/hotel/yushi',
+  毛巾:'props/hotel/maojin',拖鞋:'props/hotel/tuoxie',牙刷:'props/hotel/yashua',
+  热水:'props/hotel/reshui',早餐:'props/hotel/zaocan',房费:'props/hotel/fangfei',
+  押金:'props/hotel/yajin',地址:'props/hotel/dizhi',
+  电梯:'props/hotel/dianti',楼层:'props/hotel/louceng',地图:'props/hotel/ditu',冰箱:'props/hotel/bingxiang',
+  照片:'props/hotel/zhaopian',相机:'props/hotel/xiangji',窗户:'props/hotel/chuanghu',
+  桌子:'props/hotel/zhuozi',杯子:'props/hotel/beizi'};
  const glyphs={电影票:'🎟️',座位:'💺',马戏:'🎪',分钟:'⏱️',入口:'🚪',减号:'−',闪光灯:'⚡',拍照:'📷',
   牛奶:'🥛',酸奶:'🥣',茶:'🍵',美式:'☕',少冰:'🧊',加糖:'🥄',巧克力:'🍫',牛奶面包:'🍞',鸡蛋饼:'🫓',
   羊肉:'🐑',菜单:'📋',饺子:'🥟',打包:'🥡',青苹果:'🍏',草莓:'🍓',盒:'📦',短裤:'🩳',裤子:'👖',
@@ -58,6 +69,7 @@ const wordArt=(()=>{
  });
  const crops={};for(const [scene,dict]of Object.entries(anchors))for(const [word,a]of Object.entries(dict))crops[word]??=[scene,a];
  function prop(l,w){
+  if(propPics[w])return propPics[w];
   if(anchors[l.room]?.[w])return null;
   if(w==='杯'&&l.room==='cafe')return 'coffee';
   if(w==='游泳'||w==='跑'||w==='跑步')return null;
