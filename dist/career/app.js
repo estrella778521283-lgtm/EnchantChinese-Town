@@ -16,6 +16,12 @@ function phrase(z,body,cls='line'){
  return '<button type="button" class="'+cls+' speak-text" data-say="'+esc(z)+'" onclick="say(this.dataset.say)">'+body+'</button>'
 }
 const tile=(w,l=term(w),p)=>phrase(w,tri(w,l,p)),options=(list,idx)=>list.map((z,i)=>'<option value="'+i+'" '+(i===idx?'selected':'')+'>'+esc(z)+'</option>').join('')
+function coursePicker(){
+ const ids=members(category);
+ if(!ids.length)return '';
+ const entries=ids.map(i=>'<button class="plain" onclick="openL('+i+')">'+pad(+lessons[i].id.slice(1))+'　'+esc(lessons[i].title)+'</button>').join('');
+ return '<details class="drop subject" id="industry"><summary>'+courses[category]+'<span class="chev" aria-hidden="true"></span></summary><div class="pop">'+btn('全部 · '+courses[category],'cat(category)','plain')+entries+'</div></details>'
+}
 function header(){
  const active={enterprise:2,teacher:3}[state]??1
  const button=(label,id,items,style='')=>'<details class="drop '+style+'" id="'+id+'"><summary>'+label+'<span class="chev" aria-hidden="true"></span></summary><div class="pop">'+items+'</div></details>'
@@ -23,15 +29,14 @@ function header(){
  const mods=button('<span class="burger" aria-hidden="true">☰</span> 职业目录','modules',
  nav('全部职业中文','hub()',state==='hub')+courses.map((z,i)=>nav(z,'cat('+i+')',active===1&&state!=='hub'&&category===i,courseLo[i])).join('')+nav('办公室与工厂','modulePage(2)',active===2),'primary')
  const trans=button('翻译','translation',['老挝语 · ລາວ','泰语 · ไทย','法语 · Français','英语 · English','仅中文'].map((z,i)=>nav(z,'db.lang='+i+';save();render()',db.lang===i)).join(''))
- const ids=members(category);
- const course=state==='hub'?btn('返回小镇','modulePage(4)','mini'):active===1?button(courses[category],'industry',btn('全部 · '+courses[category],'cat(category)','plain')+ids.map(i=>nav(pad(+lessons[i].id.slice(1))+'　'+esc(lessons[i].title),'openL('+i+')',state==='lesson'&&n===i,labelFor(lessons[i]))).join(''),'subject'):''
- return '<header>'+home+'<div class="controls">'+course+btn('拼音','db.py=!db.py;save();render()',db.py?'soft mini':'mini') +trans+mods+btn('教师中心','modulePage(3)',active===3?'on mini':'soft mini')+'</div></header>'
+ const homeAction=state==='hub'?btn('返回小镇','modulePage(4)','mini'):btn('职业中文','hub()','on mini')
+ return '<header>'+home+'<div class="controls">'+mods+btn('拼音','db.py=!db.py;save();render()',db.py?'soft mini':'mini') +trans+homeAction+btn('教师中心','modulePage(3)',active===3?'on mini':'soft mini')+'</div></header>'
 }
-function dismiss(except){document.querySelectorAll('header details[open]').forEach(d=>{if(d!==except)d.open=false})}
+function dismiss(except){document.querySelectorAll('details.drop[open]').forEach(d=>{if(d!==except)d.open=false})}
 if(document.addEventListener){
- document.addEventListener('click',e=>dismiss(e.target.closest('header details')))
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('header details[open] summary')?.focus();dismiss()}})
- document.addEventListener('focusin',e=>dismiss(e.target.closest('header details')))
+ document.addEventListener('click',e=>dismiss(e.target.closest('details.drop')))
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('details.drop[open] summary')?.focus();dismiss()}})
+ document.addEventListener('focusin',e=>dismiss(e.target.closest('details.drop')))
  window.addEventListener('blur',()=>dismiss())
 }
 function modulePage(i){
@@ -50,7 +55,7 @@ function catalog(){
  if(!ids.length)return vocabPage();
  const resume=last&&ids.includes(last[0])?btn('继续 · '+lessons[last[0]].title+' / '+steps[last[1]],'openL('+last[0]+','+(db.seq[lessons[last[0]].id]?.includes(last[1])===false?'undefined':last[1])+')','soft mini','ຮຽນຕໍ່'):'';
  const rail=category===4?btn('查车站','showStations()','soft')+btn('专业词汇','pro(0)','soft')+btn('全程实训 →','beginJourney()','on'):'';
- return '<div class="spread"><h2>'+courses[category]+(category===4?' · 中老铁路':'')+' <small>'+score(category)+'</small></h2><div class="row">'+resume+rail+btn('职业中文','hub()')+'</div></div>'+
+ return '<div class="spread"><h2>'+courses[category]+(category===4?' · 中老铁路':'')+' <small>'+score(category)+'</small></h2><div class="row">'+resume+rail+coursePicker()+'</div></div>'+
  '<div class="cards">'+ids.map(card).join('')+'</div>'+([1,2,3].includes(category)?vocabPage():'')
 }
 
@@ -69,7 +74,7 @@ if(step===1)return wordGrid(wordsFor(n))
 if(step===2)return '<h3>换一换，说一说'+lo('ລອງປ່ຽນຄຳແລ້ວເວົ້າ')+'</h3>'+switches()+bubble(2)+bubble(3)
 if(step===3)return dialogueView()
 return training()}
-function lesson(){let l=cur(),j=journey,three=[13,16,17].includes(n)&&[0,4].includes(step),head='<div class="spread"><div class="row">'+btn('‹ '+courses[category],'cat(category)','',courseLo[category])+lessonHeading(l)+'</div><div class="row">'+(j?'<b>'+ (j.i+1)+' / '+j.path.length+'</b>':'<select aria-label="学习角色" onchange="role=+this.value;quiz=null;render()">'+options(roles().map(w=>w+(db.lang===0?' · '+term(w):'')),role)+'</select>')+btn('职业中文','hub()','soft')+'</div></div>';let tabs=j?'<div class="bar"><b>全程实训</b>'+lo('ຝຶກຕະຫຼອດເສັ້ນທາງ')+job(n)+'</div>':'<div class="bar stages">'+plan().map(i=>btn(steps[i],'stage('+i+')',step===i?'on':'',stepLo[i])).join('')+'</div>'
+function lesson(){let l=cur(),j=journey,three=[13,16,17].includes(n)&&[0,4].includes(step),head='<div class="spread"><div class="row">'+btn('‹ '+courses[category],'cat(category)','',courseLo[category])+lessonHeading(l)+'</div><div class="row">'+(j?'<b>'+ (j.i+1)+' / '+j.path.length+'</b>':'<select aria-label="学习角色" onchange="role=+this.value;quiz=null;render()">'+options(roles().map(w=>w+(db.lang===0?' · '+term(w):'')),role)+'</select>')+coursePicker()+'</div></div>';let tabs=j?'<div class="bar"><b>全程实训</b>'+lo('ຝຶກຕະຫຼອດເສັ້ນທາງ')+job(n)+'</div>':'<div class="bar stages">'+plan().map(i=>btn(steps[i],'stage('+i+')',step===i?'on':'',stepLo[i])).join('')+'</div>'
 let right=panel();return head+tabs+'<div class="split '+(step&&!three?'compact':'')+'"><div class="panel photoBox">'+(three?'<iframe id="room" class="room" title="三维实训"></iframe>':scenePhoto(l))+'<div class="pad stack">'+goal()+ticket()+(step===0&&n===4?btn('去万象站买票 →','openL(5)','soft','ໄປຊື້ປີ້ຢູ່ສະຖານີວຽງຈັນ'):'')+(three?'<small>拖动视角，点击'+(n===13?'检票口':'座位')+'</small>'+lo('ລາກເພື່ອປ່ຽນມຸມ ແລ້ວກົດເລືອກ')+'<div id="pinMsg" role="status"></div>':'')+'</div></div><section class="panel stack">'+right+'</section></div>'}
 function shuffle(a){let b=[...a];for(let i=b.length-1;i;i--){let t=Math.floor(Math.random()*(i+1));[b[i],b[t]]=[b[t],b[i]]}return b}
 function beginJourney(){journey={i:0,path:[5,6,9,10,11,13,15,16,19,22,23,24,25,26],errors:[]};role=0;nextJ()}

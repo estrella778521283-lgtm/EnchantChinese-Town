@@ -3,6 +3,7 @@
 const Q=id=>document.getElementById(id), canvas=Q('world'),mini=Q('minimap');
 const colors=['#537fa3','#e58b67','#8db36d','#b18dc8','#eecc73','#527d6f'],skins=['#f4cbaa','#d9a57f','#b97e58','#8d583d'],hairs=['#4d3932','#6e5035','#333c38'];
 const stores=[
+{id:'leisure',x:-50,z:26,w:14,d:6,h:9,wall:'#ffe598',roof:'#d76645',icon:'🎡',zone:'游乐园'},
 {id:'park',x:0,z:-15,w:5,d:5,h:3,wall:'#68ccd0',roof:'#31a79b',icon:'⛲',zone:'文化与休闲'},
 {id:'zoo',x:-56,z:-11,w:18,d:12,h:7.6,wall:'#e1ebac',roof:'#408453',icon:'🦒',zone:'生态区'},
 {id:'museum',x:34,z:-12,w:12,d:8,h:6.5,wall:'#ffe5ba',roof:'#9f7947',icon:'🏛️',zone:'文化区'},
@@ -34,7 +35,7 @@ const stores=[
 {id:'plane',x:38,z:-42,w:13,d:10,h:3.9,wall:'#e2eff2',roof:'#5791b3',icon:'✈️',zone:'停机坪'},
 {id:'river',x:-4,z:-28.1,w:9,d:5.5,h:1,wall:'#b2e7de',roof:'#258eaa',icon:'🌊',zone:'山景区'},
 {id:'mountain',x:0,z:-38,w:16,d:11,h:8.8,wall:'#8db87f',roof:'#6a986d',icon:'⛰️',zone:'山景区'}
-].map(b=>({...b,s:scenes.find(z=>z.id===b.id),door:b.id==='sea'?[7,49]:b.id==='beach'?[-12,35.8]:[b.x,b.z+b.d/2+1.2]}));
+].map(b=>({...b,s:b.id==='leisure'?{zh:'游乐园',en:'Amusement park',level:'3D',topic:'摩天轮与秋千'}:scenes.find(z=>z.id===b.id),door:b.id==='sea'?[7,49]:b.id==='beach'?[-12,35.8]:[b.x,b.z+b.d/2+1.2]}));
 const decorBuildings=[
 {x:28,z:-47.5,w:3.5,d:3.5,h:9.8,wall:'#e1e6df',roof:'#527f90',kind:'tower'},
 ];
@@ -101,7 +102,7 @@ function findPath(x,z,tx,tz){let sx=Math.round(x),sz=Math.round(z),gx=Math.round
 }
 function moveTo(x,z,b=null){if(dialogOpen||!profile)return;let t=[clamp(x,-67,67),clamp(z,-57,50)];route=findPath(player.x,player.z,...t);goal=route.length?route[route.length-1]:null;targetStore=b;keys.clear();pressedDirs.clear();if(!goal&&!b){toast('这里不能前往，请选择道路。')}}
 function navigate(b){if(dialogOpen||!profile)return;Q('destination-panel').hidden=true;enter(b)}
-function enter(b,lesson){if(!b||!profile)return;route=[];goal=null;targetStore=null;keys.clear();pressedDirs.clear();pointerPosition=null;canvas.style.cursor='crosshair';player.x=b.door[0];player.z=b.door[1];save();openLesson(lesson||b.s)}
+function enter(b,lesson){if(!b||!profile)return;route=[];goal=null;targetStore=null;keys.clear();pressedDirs.clear();pointerPosition=null;canvas.style.cursor='crosshair';player.x=b.door[0];player.z=b.door[1];save();if(b.id==='leisure'){camera.zoom=1.12;camera.angle=0;return openFair(spring.drawFair)}openLesson(lesson||b.s)}
 window.jumpToLesson=l=>enter(stores.find(b=>b.id===l.placeId),l);
 for(let b of stores){const el=document.createElement('button');el.className='world-label';el.innerHTML='<span class="world-label-icon">'+b.icon+'</span><span>'+b.s.zh+'<small>'+b.s.en+'</small></span>';el.onclick=()=>navigate(b);Q('world-labels').appendChild(el);b.label=el;
  let c=document.createElement('button');c.className='place-card';c.dataset.id=b.id;c.innerHTML='<span class="place-icon" style="background:'+b.wall+'">'+b.icon+'</span><b>'+b.s.zh+'</b><small>'+b.s.en+' · '+b.s.level+'</small><span class="topic">'+b.s.topic+'</span>';c.onclick=()=>navigate(b);Q('cards').appendChild(c)}

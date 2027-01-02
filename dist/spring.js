@@ -30,6 +30,7 @@ const tex=window.innerWidth<740?18:26,ground=paint(surface(156*tex,136*tex),()=>
  g.restore()}
  stone(0,-8,10,29,2);stone(0,-14,22,7,2);stone(-12,-7,4,15);stone(-12,10,3,21);
  stone(-24,-32,3,24);stone(-12,-31.9,25,2.5);stone(0,-27,3,11);stone(24,-29,5,19);
+ stone(-50,26,16,9);stone(-50,31,3,4);
  for(let b of plots)if(show.has(b.id)||b.id==='street'){stone(b.x,b.z+.85,b.w+2.15,b.d+4);if(b.z<0&&b.z>-20)stone(b.x,b.z/2,3,-b.z+1);if(b.z>0)stone(b.x,b.z+b.d/2+2,3,6)}
  for(let x of [-44,44])stone(x,-2.5,6.75,45);
  for(let x of [-24,24])stone(x,4,6.75,54);
@@ -98,7 +99,7 @@ for(let i=props.length-1;i>=0;i--){const {x,z}=props[i];if(stores.some(b=>abs(x-
 const transit=stores.filter(b=>b.id==='subway'||b.id==='street');
 for(let i=plants.length-1;i>=0;i--){
  const {x,z,s}=plants[i];
- if(abs(z+22)<3.6||stores.some(b=>z>=b.z-b.d/2&&z<b.z+b.d/2+8*s&&abs(x-b.x)<b.w/2+2.2*s))plants.splice(i,1)
+ if((x>-60&&x<-40&&z>19&&z<34)||abs(z+22)<3.6||stores.some(b=>z>=b.z-b.d/2&&z<b.z+b.d/2+8*s&&abs(x-b.x)<b.w/2+2.2*s))plants.splice(i,1)
 }
 const sprites=new Map;
 function sprite(key,w,h,fn){if(!sprites.has(key))sprites.set(key,paint(surface(w,h),fn));return sprites.get(key)}
@@ -656,7 +657,7 @@ function asset(b){
  let c=surface(m*2*n,(h+m*tilt+1)*n);c.getContext('2d',{willReadFrequently:true});paint(c,()=>landmark(b));
  [scale,ox,oy]=prev;let res={c,m,h,n};cache.set(b,res);return res
 }
-const all=[...stores,...decorBuildings,{id:'leisure',x:-38,z:39,w:14,d:5,h:9},{id:'kite',x:-22,z:40,w:10,d:4,h:8},{id:'holiday',x:-5,z:39,w:6,d:4,h:4}],cars=[{x:0,z:.97,w:4,d:2,h:2},{x:0,z:-.97,w:4,d:2,h:2}];
+const all=[...stores,...decorBuildings,{id:'kite',x:-22,z:40,w:10,d:4,h:8},{id:'holiday',x:-5,z:39,w:6,d:4,h:4}],cars=[{x:0,z:.97,w:4,d:2,h:2},{x:0,z:-.97,w:4,d:2,h:2}];
 let backing=null,land=null,deltaX=0,deltaY=0,angle=-99,hit=[],lastT=-100,sceneW=0,sceneH=0;
 const soft=sprite('soft',128,128,()=>{let f=g.createRadialGradient(64,64,0,64,64,64);f.addColorStop(0,'#24334066');f.addColorStop(.65,'#38484440');f.addColorStop(1,'#455f4900');box(0,0,128,128,f)});
 function shadow(u,v,r,d){g.drawImage(soft,u-r*scale,v-d*scale,2*r*scale,2*d*scale)}
@@ -786,5 +787,10 @@ function atlas(dest){
   }
  })
 }
-return {render,portrait,map,atlas}
+function drawFair(canvas){
+ const b=stores.find(b=>b.id==='leisure'),{c,m,h,n}=asset(b);
+ canvas.width=c.width;canvas.height=c.height;
+ canvas.getContext('2d').drawImage(c,0,0)
+}
+return {render,portrait,map,atlas,drawFair}
 }

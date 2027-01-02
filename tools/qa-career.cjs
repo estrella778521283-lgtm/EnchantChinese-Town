@@ -4,7 +4,7 @@ let count=0
 assert.equal(state,'hub')
 assert.match(header(),/翻译/)
 assert(!header().includes('中文小镇 · 老挝'))
-for(let i=0;i<11;i++){location.hash='#C'+i;boot();assert.equal(category,i);assert.equal(state,'catalog');assert(header().includes('id="industry"'))}
+for(let i=0;i<11;i++){location.hash='#C'+i;boot();assert.equal(category,i);assert.equal(state,'catalog');assert(header().includes('id="modules"'));if(members(i).length)assert(catalog().includes('id="industry"'))}
 location.hash='';boot();assert.equal(state,'hub')
 assert.equal(lessons.length,77)
 assert.equal(matchingStops('all','').length,20)

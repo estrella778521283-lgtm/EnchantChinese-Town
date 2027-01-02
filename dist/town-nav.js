@@ -10,11 +10,6 @@ function townDialog(id,name){
  };
  document.body.append(d);return d
 }
-document.getElementById('pinyinEntry').onclick=()=>{
- const d=document.getElementById('pinyinLanding')||townDialog('pinyinLanding','拼音入门');
- if(!d.querySelector('p'))d.insertAdjacentHTML('beforeend','<p>拼音课程正在准备中。</p>');
- d.showModal()
-};
 document.getElementById('cultureEntry').onclick=()=>{
  const d=document.getElementById('cultureLanding')||townDialog('cultureLanding','中国文化');
  if(!d.querySelector('details')){
@@ -26,7 +21,7 @@ document.getElementById('cultureEntry').onclick=()=>{
 };
 function installAtlas(stores,enter,draw,player){
  const d=townDialog('townAtlas','小镇地图');
- d.querySelector('strong').insertAdjacentHTML('afterend','<span>点击地名进入课程</span><i>我的位置</i>');
+ d.querySelector('strong').insertAdjacentHTML('afterend','<span>点击地名直接前往</span><i>我的位置</i>');
  d.insertAdjacentHTML('beforeend','<div class="atlas-window"><div class="atlas-land"><canvas width="2100" height="1500"></canvas><div class="here"></div></div></div>');
  const land=d.querySelector('.atlas-land'),pin=d.querySelector('.here');
  function place(el,x,z){el.style.left=(x+70)/1.4+'%';el.style.top=(z+60)/1.18+'%'}
@@ -57,4 +52,16 @@ function installAtlas(stores,enter,draw,player){
   viewport.scrollLeft=Math.max(0,land.clientWidth*(player.x+70)/140-viewport.clientWidth/2);
   viewport.scrollTop=Math.max(0,land.clientHeight*(player.z+60)/118-viewport.clientHeight/2)
  }
+}
+
+function openFair(draw){
+ let d=document.getElementById('funfair');
+ if(!d){
+  d=townDialog('funfair','游乐园');
+  d.insertAdjacentHTML('beforeend','<canvas aria-label="摩天轮和秋千"></canvas><div class="fair-words"><button>摩天轮<small>mó tiān lún</small></button><button>秋千<small>qiū qiān</small></button></div>');
+  draw(d.querySelector('canvas'));
+  for(const b of d.querySelectorAll('.fair-words button'))b.onclick=()=>readMandarin(b.firstChild.nodeValue,b);
+  d.onclose=stopSpeech
+ }
+ d.showModal()
 }

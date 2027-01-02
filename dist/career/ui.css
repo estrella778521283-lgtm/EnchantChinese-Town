@@ -111,3 +111,8 @@
 @media(max-width:780px){header .logo span{display:none}.controls{gap:4px}}
 @media(max-width:590px){header{padding-inline:6px;gap:4px}.controls .mini,.controls .drop summary{font-size:12px;padding:0 5px;gap:4px}.controls .burger{display:none}.controls .pop{max-width:86vw}}
 @media(max-width:435px){header{height:auto;min-height:52px;flex-wrap:wrap;padding-block:5px}header .controls{flex:1;flex-wrap:wrap;gap:3px}header .controls .mini,header .controls .drop summary{padding-inline:3px}#industry .pop{left:0;right:auto}}
+.controls #modules summary{color:#135e54;background:#e9f4ef;border-color:#c3dcd5}
+.controls .mini.on{background:#0c685e;color:white}
+#industry{z-index:4}#industry .pop{right:0;left:auto}#industry summary{background:#fff}
+#industry .pop .plain{text-align:left;display:block;width:100%}
+@media(max-width:730px){#modules .pop{left:0;right:auto}#industry .pop{position:fixed;top:20vh;left:5vw;right:auto;max-height:65vh;width:90vw}}

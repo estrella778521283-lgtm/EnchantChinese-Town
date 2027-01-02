@@ -2,7 +2,7 @@ const allLessons=ecCourses.map(l=>({...scenes.find(s=>s.id===l.placeId),...l,sta
 const practiceText=Object.fromEntries(allLessons.map(l=>[l.id,l.practice]));
 const lessonWords=Object.fromEntries(allLessons.map(l=>[l.id,l.words]));
 function placeLessons(id){return allLessons.filter(l=>l.placeId===id)}
-function placeCompleted(id){return placeLessons(id).every(l=>done.includes(l.id))}
+function placeCompleted(id){return id!=='leisure'&&placeLessons(id).every(l=>done.includes(l.id))}
 function completedCount(){return allLessons.filter(l=>done.includes(l.id)).length}
 function nextLesson(){const ls=placeLessons(active.placeId);return ls[ls.findIndex(l=>l.id===active.id)+1]}
 const $=id=>document.getElementById(id);
@@ -10,7 +10,7 @@ let done;try{done=JSON.parse(localStorage.getItem('ec-done')||'[]')}catch{done=[
 let active=null,page=0,answered=false,show={py:true,zh:true,en:true,auto:true,sfx:true};
 const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="auto";incorrectAudio.volume=.65;
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
-function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
+function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);if(!ls.length)return;el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
 function openLesson(s){stopSpeech();stopFeedbackSound();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;syncFirstDayURL(active);page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(['tickets','popcorn','cinema','circus','techo','cruise','coach','lift','cook','hotpot'].includes(l.room)?l.scene+' · ':'')+(done.includes(l.id)?'✓ ':'')+l.id+'  ·  '+l.level+'  ·  '+l.title;return opt}));if(active.placeId==='fruit')select.add(new Option('主题词汇学习 · 水果特辑','fruitFeature'));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
 $('chapterSelect').onchange=()=>{if($('chapterSelect').value==='fruitFeature'){$('chapterSelect').value=active.id;return themeStudy.open(true)}openLesson(allLessons.find(l=>l.id===$('chapterSelect').value))};
@@ -30,7 +30,7 @@ function grammarPage(l){
 }
 // Compact trilingual labels use the same independent language controls as the dialogue.
 const locationLabels={park:['Gōngyuán','公园','Park'],
- railway:['Huǒchēzhàn','火车站','Railway Station'],platform:['Zhàntái','站台','Platform'],sea:['Dàhǎi','大海','Sea'],beach:['Shātān','沙滩','Beach'],
+ railway:['Huǒchēzhàn','火车站','Railway Station'],platform:['Zhàntái','站台','Platform'],sea:['Hǎibiān','海边','Seaside'],beach:['Shātān','沙滩','Beach'],
  fruit:['Shuǐguǒdiàn','水果店','Fruit shop'],
  track:['Cāochǎng','操场','Sports Field'],pool:['Yǒngchí','泳池','Swimming Pool'],river:['Hébiān','河边','Riverside'],
  cafe:['Kāfēidiàn','咖啡店','Café'], bakery:['Miànbāodiàn','面包店','Bakery'],
