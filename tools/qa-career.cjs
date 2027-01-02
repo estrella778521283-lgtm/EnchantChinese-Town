@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),src=['vendor/pinyin-pro-3.29.5.js','career/content.js','career/study.js','career/industry.js','career/app.js'].map(x=>fs.readFileSync(__dirname+'/../dist/'+x,'utf8')).join('\n'),els={},noop=()=>{},ctx={ctxFile:k=>fs.existsSync(__dirname+"/../dist/career/"+k),assert,console,document:{getElementById:id=>els[id]??={}},window:{scrollTo:noop},location:{hash:''},history:{replaceState:noop},localStorage:{getItem:noop,setItem:noop},setTimeout:noop,clearTimeout:noop};
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),src=['vendor/pinyin-pro-3.29.5.js','career/content.js','career/study.js','career/industry.js','career/app.js'].map(x=>fs.readFileSync(__dirname+'/../dist/'+x,'utf8')).join('\n'),els={},noop=()=>{},ctx={ctxFile:k=>fs.existsSync(__dirname+"/../dist/career/"+k.split('?')[0]),assert,console,document:{getElementById:id=>els[id]??={}},window:{scrollTo:noop},location:{hash:''},history:{replaceState:noop},localStorage:{getItem:noop,setItem:noop},setTimeout:noop,clearTimeout:noop};
 vm.runInNewContext(src+`
 let count=0
 assert.equal(state,'hub')
@@ -6,7 +6,9 @@ assert.match(header(),/翻译/)
 assert(!header().includes('中文小镇 · 老挝'))
 for(let i=0;i<11;i++){location.hash='#C'+i;boot();assert.equal(category,i);assert.equal(state,'catalog');assert(header().includes('id="modules"'));if(members(i).length)assert(catalog().includes('id="industry"'))}
 location.hash='';boot();assert.equal(state,'hub')
-assert.equal(lessons.length,77)
+assert.equal(lessons.length,78)
+assert.deepEqual(members(1).map(i=>lessons[i].id),['H1','H2','H3','H4','H5','H6','H7','H8','H9','H10','H11'])
+assert.equal(new Set(members(1).map(i=>lessons[i].img)).size,11)
 assert.equal(matchingStops('all','').length,20)
 assert.equal(matchingStops('passenger','').length,10)
 assert.equal(matchingStops('china','').length,14)
