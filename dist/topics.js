@@ -203,7 +203,13 @@ const themeStudy=(()=>{
   短裤:'props/clothing/duanku',
   皮带:'props/clothing/pidao',
   手表:'props/clothing/shoubiao',
-  包:'props/clothing/shoutibao'};
+  包:'props/clothing/shoutibao',
+  卫生纸:'props/home/weishengzhi',
+  塑料袋:'props/home/suliaodai',
+  电池:'props/home/dianchi',
+  口罩:'props/home/kouzhao',
+  垃圾袋:'props/home/lajidai',
+  洗衣粉:'props/home/xiyifen'};
  function write(el,[z,en,icon,pics,alias],answer=false){
   if(!answer&&!pics&&propPics[z]){
    const img=node('img','fruit-photo');img.alt='';
