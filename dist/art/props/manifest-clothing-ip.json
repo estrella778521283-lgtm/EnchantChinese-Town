@@ -1,0 +1,236 @@
+{
+ "base": "dist/art",
+ "note": "1:1 512px transparent PNG",
+ "clothing": [
+  {
+   "word": "服装店",
+   "pinyin": "fuzhuangdian",
+   "file": "props/clothing/fuzhuangdian.png",
+   "size": 251541
+  },
+  {
+   "word": "衬衫",
+   "pinyin": "chenshan",
+   "file": "props/clothing/chenshan.png",
+   "size": 209194
+  },
+  {
+   "word": "T恤",
+   "pinyin": "txu",
+   "file": "props/clothing/txu.png",
+   "size": 223357
+  },
+  {
+   "word": "裤子",
+   "pinyin": "kuzi",
+   "file": "props/clothing/kuzi.png",
+   "size": 256741
+  },
+  {
+   "word": "牛仔裤",
+   "pinyin": "niuziku",
+   "file": "props/clothing/niuziku.png",
+   "size": 279548
+  },
+  {
+   "word": "半身裙",
+   "pinyin": "qunzi",
+   "file": "props/clothing/qunzi.png",
+   "size": 214605
+  },
+  {
+   "word": "连衣裙",
+   "pinyin": "yilianqun",
+   "file": "props/clothing/yilianqun.png",
+   "size": 216143
+  },
+  {
+   "word": "外套",
+   "pinyin": "waitao",
+   "file": "props/clothing/waitao.png",
+   "size": 296734
+  },
+  {
+   "word": "毛衣",
+   "pinyin": "maoyi",
+   "file": "props/clothing/maoyi.png",
+   "size": 365268
+  },
+  {
+   "word": "帽子",
+   "pinyin": "maozi",
+   "file": "props/clothing/maozi.png",
+   "size": 193543
+  },
+  {
+   "word": "围巾",
+   "pinyin": "weijin",
+   "file": "props/clothing/weijin.png",
+   "size": 364520
+  },
+  {
+   "word": "手套",
+   "pinyin": "shoutao",
+   "file": "props/clothing/shoutao.png",
+   "size": 256834
+  },
+  {
+   "word": "袜子",
+   "pinyin": "wazi",
+   "file": "props/clothing/wazi.png",
+   "size": 207662
+  },
+  {
+   "word": "运动鞋",
+   "pinyin": "xie",
+   "file": "props/clothing/xie.png",
+   "size": 296154
+  },
+  {
+   "word": "购物袋",
+   "pinyin": "gowudai",
+   "file": "props/clothing/gowudai.png",
+   "size": 213357
+  },
+  {
+   "word": "试衣间",
+   "pinyin": "shiyijian",
+   "file": "props/clothing/shiyijian.png",
+   "size": 228937
+  },
+  {
+   "word": "镜子",
+   "pinyin": "jingzi",
+   "file": "props/clothing/jingzi.png",
+   "size": 151465
+  },
+  {
+   "word": "收银台",
+   "pinyin": "shouyintai",
+   "file": "props/clothing/shouyintai.png",
+   "size": 226104
+  },
+  {
+   "word": "吊牌",
+   "pinyin": "diaopai",
+   "file": "props/clothing/diaopai.png",
+   "size": 217215
+  },
+  {
+   "word": "人台",
+   "pinyin": "rentai",
+   "file": "props/clothing/rentai.png",
+   "size": 189500
+  }
+ ],
+ "ipActions": [
+  {
+   "word": "嚼",
+   "pinyin": "jiao",
+   "file": "ip/alex/actions/jiao.png",
+   "size": 208452
+  },
+  {
+   "word": "吐",
+   "pinyin": "tu",
+   "file": "ip/alex/actions/tu.png",
+   "size": 301813
+  },
+  {
+   "word": "尝",
+   "pinyin": "chang",
+   "file": "ip/alex/actions/chang.png",
+   "size": 221860
+  },
+  {
+   "word": "喊",
+   "pinyin": "han",
+   "file": "ip/alex/actions/han.png",
+   "size": 294409
+  },
+  {
+   "word": "亲",
+   "pinyin": "qin",
+   "file": "ip/alex/actions/qin.png",
+   "size": 236351
+  },
+  {
+   "word": "笑",
+   "pinyin": "xiao",
+   "file": "ip/alex/actions/xiao.png",
+   "size": 310931
+  },
+  {
+   "word": "打哈欠",
+   "pinyin": "dahaqian",
+   "file": "ip/alex/actions/dahaqian.png",
+   "size": 223498
+  },
+  {
+   "word": "看",
+   "pinyin": "kan",
+   "file": "ip/alex/actions/kan.png",
+   "size": 238414
+  },
+  {
+   "word": "望",
+   "pinyin": "wang",
+   "file": "ip/alex/actions/wang.png",
+   "size": 251771
+  },
+  {
+   "word": "盯",
+   "pinyin": "ding",
+   "file": "ip/alex/actions/ding.png",
+   "size": 264016
+  },
+  {
+   "word": "瞪",
+   "pinyin": "deng",
+   "file": "ip/alex/actions/deng.png",
+   "size": 305479
+  },
+  {
+   "word": "瞥",
+   "pinyin": "pie",
+   "file": "ip/alex/actions/pie.png",
+   "size": 339783
+  },
+  {
+   "word": "瞄",
+   "pinyin": "miao",
+   "file": "ip/alex/actions/miao.png",
+   "size": 250635
+  },
+  {
+   "word": "眯",
+   "pinyin": "mi",
+   "file": "ip/alex/actions/mi.png",
+   "size": 295896
+  },
+  {
+   "word": "眨",
+   "pinyin": "zha",
+   "file": "ip/alex/actions/zha.png",
+   "size": 227136
+  },
+  {
+   "word": "睁",
+   "pinyin": "zheng",
+   "file": "ip/alex/actions/zheng.png",
+   "size": 297825
+  },
+  {
+   "word": "闭",
+   "pinyin": "bi",
+   "file": "ip/alex/actions/bi.png",
+   "size": 265390
+  },
+  {
+   "word": "翻",
+   "pinyin": "fan",
+   "file": "ip/alex/actions/fan.png",
+   "size": 229462
+  }
+ ]
+}

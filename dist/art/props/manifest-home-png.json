@@ -1,0 +1,348 @@
+{
+ "base": "dist/art",
+ "note": "1:1 512px transparent PNG",
+ "items": [
+  {
+   "word": "洗衣机",
+   "pinyin": "xiyiji",
+   "file": "props/home/xiyiji.png",
+   "size": 224176
+  },
+  {
+   "word": "电视",
+   "pinyin": "dianshi",
+   "file": "props/home/dianshi.png",
+   "size": 191106
+  },
+  {
+   "word": "电饭煲",
+   "pinyin": "dianfanbao",
+   "file": "props/home/dianfanbao.png",
+   "size": 180340
+  },
+  {
+   "word": "微波炉",
+   "pinyin": "weibolu",
+   "file": "props/home/weibolu.png",
+   "size": 205544
+  },
+  {
+   "word": "吹风机",
+   "pinyin": "chuifengji",
+   "file": "props/home/chuifengji.png",
+   "size": 139118
+  },
+  {
+   "word": "电风扇",
+   "pinyin": "dianfengshan",
+   "file": "props/home/dianfengshan.png",
+   "size": 284891
+  },
+  {
+   "word": "台灯",
+   "pinyin": "taideng",
+   "file": "props/home/taideng.png",
+   "size": 184493
+  },
+  {
+   "word": "充电器",
+   "pinyin": "chongdianqi",
+   "file": "props/home/chongdianqi.png",
+   "size": 184071
+  },
+  {
+   "word": "插线板",
+   "pinyin": "chaxianban",
+   "file": "props/home/chaxianban.png",
+   "size": 168922
+  },
+  {
+   "word": "吸尘器",
+   "pinyin": "xichenqi",
+   "file": "props/home/xichenqi.png",
+   "size": 286169
+  },
+  {
+   "word": "菜刀",
+   "pinyin": "caidao",
+   "file": "props/home/caidao.png",
+   "size": 154315
+  },
+  {
+   "word": "砧板",
+   "pinyin": "zhenban",
+   "file": "props/home/zhenban.png",
+   "size": 248506
+  },
+  {
+   "word": "炒锅",
+   "pinyin": "chaoguo",
+   "file": "props/home/chaoguo.png",
+   "size": 174277
+  },
+  {
+   "word": "平底锅",
+   "pinyin": "pingdiguo",
+   "file": "props/home/pingdiguo.png",
+   "size": 141470
+  },
+  {
+   "word": "锅铲",
+   "pinyin": "guochan",
+   "file": "props/home/guochan.png",
+   "size": 212961
+  },
+  {
+   "word": "汤勺",
+   "pinyin": "tangshao",
+   "file": "props/home/tangshao.png",
+   "size": 76897
+  },
+  {
+   "word": "筷子",
+   "pinyin": "kuaizi",
+   "file": "props/home/kuaizi.png",
+   "size": 188142
+  },
+  {
+   "word": "碗",
+   "pinyin": "wan",
+   "file": "props/home/wan.png",
+   "size": 215596
+  },
+  {
+   "word": "盘子",
+   "pinyin": "panzi",
+   "file": "props/home/panzi.png",
+   "size": 210268
+  },
+  {
+   "word": "陶瓷杯",
+   "pinyin": "taocibei",
+   "file": "props/home/taocibei.png",
+   "size": 191328
+  },
+  {
+   "word": "保鲜盒",
+   "pinyin": "baoxianhe",
+   "file": "props/home/baoxianhe.png",
+   "size": 225802
+  },
+  {
+   "word": "沥水篮",
+   "pinyin": "lishuilan",
+   "file": "props/home/lishuilan.png",
+   "size": 239505
+  },
+  {
+   "word": "洗碗海绵",
+   "pinyin": "xiwanhaimian",
+   "file": "props/home/xiwanhaimian.png",
+   "size": 202966
+  },
+  {
+   "word": "牙膏",
+   "pinyin": "yagao",
+   "file": "props/home/yagao.png",
+   "size": 217434
+  },
+  {
+   "word": "洗发水",
+   "pinyin": "xifashui",
+   "file": "props/home/xifashui.png",
+   "size": 139425
+  },
+  {
+   "word": "沐浴露",
+   "pinyin": "muyulu",
+   "file": "props/home/muyulu.png",
+   "size": 146502
+  },
+  {
+   "word": "香皂",
+   "pinyin": "xiangzao",
+   "file": "props/home/xiangzao.png",
+   "size": 195411
+  },
+  {
+   "word": "梳子",
+   "pinyin": "shuzi",
+   "file": "props/home/shuzi.png",
+   "size": 228285
+  },
+  {
+   "word": "雨伞",
+   "pinyin": "yusan",
+   "file": "props/home/yusan.png",
+   "size": 243179
+  },
+  {
+   "word": "钱包",
+   "pinyin": "qianbao",
+   "file": "props/home/qianbao.png",
+   "size": 243302
+  },
+  {
+   "word": "背包",
+   "pinyin": "beibao",
+   "file": "props/home/beibao.png",
+   "size": 274178
+  },
+  {
+   "word": "纸巾",
+   "pinyin": "zhijin",
+   "file": "props/home/zhijin.png",
+   "size": 227599
+  },
+  {
+   "word": "衣架",
+   "pinyin": "yijia",
+   "file": "props/home/yijia.png",
+   "size": 186664
+  },
+  {
+   "word": "垃圾桶",
+   "pinyin": "lajitong",
+   "file": "props/home/lajitong.png",
+   "size": 193867
+  },
+  {
+   "word": "眼镜",
+   "pinyin": "yanjing",
+   "file": "props/home/yanjing.png",
+   "size": 130024
+  },
+  {
+   "word": "按",
+   "pinyin": "an",
+   "file": "props/phone/an.png",
+   "size": 268808
+  },
+  {
+   "word": "点",
+   "pinyin": "dian",
+   "file": "props/phone/dian.png",
+   "size": 217818
+  },
+  {
+   "word": "划",
+   "pinyin": "hua",
+   "file": "props/phone/hua.png",
+   "size": 136801
+  },
+  {
+   "word": "刷",
+   "pinyin": "shua",
+   "file": "props/phone/shua.png",
+   "size": 252165
+  },
+  {
+   "word": "扫",
+   "pinyin": "sao",
+   "file": "props/phone/sao.png",
+   "size": 203766
+  },
+  {
+   "word": "拍",
+   "pinyin": "pai",
+   "file": "props/phone/pai.png",
+   "size": 169407
+  },
+  {
+   "word": "发",
+   "pinyin": "fa",
+   "file": "props/phone/fa.png",
+   "size": 171076
+  },
+  {
+   "word": "搜",
+   "pinyin": "sou",
+   "file": "props/phone/sou.png",
+   "size": 216326
+  },
+  {
+   "word": "打",
+   "pinyin": "da",
+   "file": "props/phone/da.png",
+   "size": 187085
+  },
+  {
+   "word": "接",
+   "pinyin": "jie",
+   "file": "props/phone/jie.png",
+   "size": 198437
+  },
+  {
+   "word": "挂",
+   "pinyin": "gua",
+   "file": "props/phone/gua.png",
+   "size": 129159
+  },
+  {
+   "word": "赞",
+   "pinyin": "zan",
+   "file": "props/phone/zan.png",
+   "size": 174512
+  },
+  {
+   "word": "存",
+   "pinyin": "cun",
+   "file": "props/phone/cun.png",
+   "size": 200437
+  },
+  {
+   "word": "删",
+   "pinyin": "shan",
+   "file": "props/phone/shan.png",
+   "size": 176088
+  },
+  {
+   "word": "充",
+   "pinyin": "chong",
+   "file": "props/phone/chong.png",
+   "size": 243854
+  },
+  {
+   "word": "关",
+   "pinyin": "guan",
+   "file": "props/phone/guan.png",
+   "size": 196115
+  },
+  {
+   "word": "咬",
+   "pinyin": "yao",
+   "file": "ip/alex/actions/yao.png",
+   "size": 301876
+  },
+  {
+   "word": "吞",
+   "pinyin": "tun",
+   "file": "ip/alex/actions/tun.png",
+   "size": 317760
+  },
+  {
+   "word": "舔",
+   "pinyin": "tian",
+   "file": "ip/alex/actions/tian.png",
+   "size": 331552
+  },
+  {
+   "word": "吸",
+   "pinyin": "xi",
+   "file": "ip/alex/actions/xi.png",
+   "size": 292186
+  },
+  {
+   "word": "吹",
+   "pinyin": "chui",
+   "file": "ip/alex/actions/chui.png",
+   "size": 294622
+  },
+  {
+   "word": "吹气球",
+   "pinyin": "chuqiuqi",
+   "file": "ip/alex/actions/chuqiuqi.png",
+   "size": 299268
+  }
+ ]
+}
