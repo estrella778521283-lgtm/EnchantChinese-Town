@@ -118,6 +118,8 @@ const itemLibrary = {
  "props/clothing/diaopai": "吊牌",
  "props/clothing/rentai": "人台模特",
   "props/clothing/yifu": "衣服",
+  "props/clothing/kutui": "裤腿",
+  "props/clothing/koudai": "口袋",
   "props/breakfast/baozi": "包子",
   "props/breakfast/jiaozi": "饺子",
   "props/breakfast/shaomai": "烧麦",

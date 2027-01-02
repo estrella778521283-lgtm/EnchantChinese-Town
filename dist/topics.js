@@ -226,7 +226,9 @@ const themeStudy=(()=>{
   小笼包:'props/breakfast/xiaolongbao',
   煎饼:'props/breakfast/jianbing',
   豆腐脑:'props/breakfast/doufunao',
-  馄饨:'props/breakfast/huntun'};
+  馄饨:'props/breakfast/huntun',
+  裤腿:'props/clothing/kutui',
+  口袋:'props/clothing/koudai'};
  function write(el,[z,en,icon,pics,alias],answer=false){
   if(!answer&&!pics&&propPics[z]){
    const img=node('img','fruit-photo');img.alt='';

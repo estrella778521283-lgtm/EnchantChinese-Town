@@ -57,7 +57,9 @@ const wordArt=(()=>{
   小笼包:'props/breakfast/xiaolongbao',
   煎饼:'props/breakfast/jianbing',
   豆腐脑:'props/breakfast/doufunao',
-  馄饨:'props/breakfast/huntun'};
+  馄饨:'props/breakfast/huntun',
+  裤腿:'props/clothing/kutui',
+  口袋:'props/clothing/koudai'};
  const glyphs={电影票:'🎟️',座位:'💺',马戏:'🎪',分钟:'⏱️',入口:'🚪',减号:'−',闪光灯:'⚡',拍照:'📷',
   牛奶:'🥛',酸奶:'🥣',茶:'🍵',美式:'☕',少冰:'🧊',加糖:'🥄',巧克力:'🍫',牛奶面包:'🍞',鸡蛋饼:'🫓',
   羊肉:'🐑',菜单:'📋',饺子:'🥟',打包:'🥡',青苹果:'🍏',草莓:'🍓',盒:'📦',短裤:'🩳',裤子:'👖',
