@@ -3,41 +3,47 @@
 const Q=id=>document.getElementById(id), canvas=Q('world'),mini=Q('minimap');
 const colors=['#537fa3','#e58b67','#8db36d','#b18dc8','#eecc73','#527d6f'],skins=['#f4cbaa','#d9a57f','#b97e58','#8d583d'],hairs=['#4d3932','#6e5035','#333c38'];
 const stores=[
-{id:'fruit',x:-32,z:-6,w:6,d:4,h:4.1,wall:'#ffd69c',roof:'#bb6156',icon:'🍎',zone:'商业街'},
-{id:'bubble',x:-41,z:7,w:5.6,d:5,h:4.2,wall:'#f5ccd4',roof:'#c05981',icon:'🧋',zone:'商业街'},
+{id:'park',x:0,z:-15,w:5,d:5,h:3,wall:'#68ccd0',roof:'#31a79b',icon:'⛲',zone:'文化与休闲'},
+{id:'zoo',x:-56,z:-11,w:18,d:12,h:7.6,wall:'#e1ebac',roof:'#408453',icon:'🦒',zone:'生态区'},
+{id:'museum',x:34,z:-12,w:12,d:8,h:6.5,wall:'#ffe5ba',roof:'#9f7947',icon:'🏛️',zone:'文化区'},
+{id:'gym',x:34,z:8,w:10,d:6,h:4.8,wall:'#c2e8eb',roof:'#267688',icon:'🏋️',zone:'运动区'},
+{id:'railway',x:-18,z:-39,w:13,d:7,h:6.4,wall:'#bfdee6',roof:'#347684',icon:'🚉',zone:'交通区'},
+{id:'platform',x:-36,z:-41,w:15,d:7,h:3.5,wall:'#bddfe3',roof:'#336989',icon:'🚄',zone:'交通区'},
+{id:'sea',x:13,z:50,w:7,d:4,h:6,wall:'#c2f1f5',roof:'#2679a1',icon:'⛵',zone:'海滨区'},
+{id:'beach',x:-12,z:39,w:10,d:4,h:3.3,wall:'#ffebbd',roof:'#de923a',icon:'🏖️',zone:'海滨区'},
+{id:'fruit',x:-34,z:-6,w:6,d:4,h:4.1,wall:'#ffd69c',roof:'#bb6156',icon:'🍎',zone:'商业街'},
+{id:'bubble',x:-53,z:8,w:5.6,d:5,h:4.2,wall:'#f5ccd4',roof:'#c05981',icon:'🧋',zone:'商业街'},
 {id:'mart',x:-7.6,z:9,w:6,d:4.5,h:4.1,wall:'#bddfce',roof:'#327d67',icon:'🏪',zone:'商业街'},
 {id:'breakfast',x:32,z:24,w:7,d:5,h:4.4,wall:'#f1d3a9',roof:'#bc5845',icon:'🥟',zone:'美食区'},
 {id:'cafe',x:-17,z:-10,w:7,d:5,h:4.9,wall:'#f3d3ac',roof:'#bd664d',icon:'☕',zone:'商业街'},
 {id:'bakery',x:-17,z:9,w:7,d:5,h:4.4,wall:'#f3d894',roof:'#bd8a45',icon:'🥐',zone:'商业街'},
 {id:'library',x:16,z:-13,w:8,d:6,h:5.5,wall:'#b4d6d5',roof:'#4e89a0',icon:'📚',zone:'文化区'},
-{id:'school',x:17,z:9,w:10,d:6,h:5.0,wall:'#edc2af',roof:'#bc6f65',icon:'🏫',zone:'校园区'},
+{id:'school',x:17,z:9,w:8.6,d:6,h:5.0,wall:'#edc2af',roof:'#bc6f65',icon:'🏫',zone:'校园区'},
 {id:'track',x:16,z:25.2,w:14,d:9.6,h:1.4,wall:'#f6d7b6',roof:'#ba594a',icon:'⚽',zone:'校园区'},
-{id:'pool',x:7.65,z:9.25,w:6.8,d:9.4,h:1.25,wall:'#ade3ed',roof:'#2d91a5',icon:'🏊',zone:'校园区'},
+{id:'pool',x:6.6,z:9.25,w:6.8,d:9.4,h:1.25,wall:'#ade3ed',roof:'#2d91a5',icon:'🏊',zone:'校园区'},
 {id:'subway',x:-17,z:24,w:8,d:5,h:3.6,wall:'#b9d9c4',roof:'#43876a',icon:'🚇',zone:'交通区'},
 {id:'airport',x:19,z:-41,w:11,d:6,h:4.1,wall:'#d2daed',roof:'#687eac',icon:'✈️',zone:'交通区'}
 ,
-{id:'apartment',x:-32,z:-17,w:8,d:7,h:8,wall:'#e7c6a4',roof:'#b17d59',icon:'🏢',zone:'住宅区'},
-{id:'mall',x:-32,z:7,w:10,d:8,h:5.5,wall:'#ebc9dc',roof:'#ac779e',icon:'🛍️',zone:'商业区'},
-{id:'hospital',x:32,z:-13,w:10,d:7,h:6,wall:'#d5eee4',roof:'#648f86',icon:'🏥',zone:'医疗区'},
+{id:'apartment',x:-34,z:-15.5,w:8,d:6,h:8,wall:'#e7c6a4',roof:'#b17d59',icon:'🏢',zone:'住宅区'},
+{id:'mall',x:-34,z:7.7,w:11,d:8,h:5.5,wall:'#ebc9dc',roof:'#ac779e',icon:'🛍️',zone:'商业区'},
+{id:'hospital',x:55,z:-12,w:10,d:7,h:6,wall:'#d5eee4',roof:'#648f86',icon:'🏥',zone:'医疗区'},
 {id:'restaurant',x:-32,z:23,w:8,d:5,h:4,wall:'#f1ce9d',roof:'#b5754f',icon:'🍜',zone:'美食区'},
-{id:'hotel',x:32,z:9,w:8,d:6,h:7.4,wall:'#ded8e9',roof:'#857aa8',icon:'🏨',zone:'住宿区'},
+{id:'hotel',x:55,z:8,w:8,d:6,h:7.4,wall:'#ded8e9',roof:'#857aa8',icon:'🏨',zone:'住宿区'},
 {id:'road',x:0,z:13,w:4.7,d:2.3,h:1.9,wall:'#e4bd50',roof:'#b58f30',icon:'🚕',zone:'交通区'},
-{id:'street',x:-8,z:21,w:3.8,d:2.3,h:2.5,wall:'#e4c684',roof:'#587d70',icon:'🚏',zone:'交通区'},
+{id:'street',x:-6.5,z:21,w:7,d:2.3,h:4.5,wall:'#bfe6dc',roof:'#147c83',icon:'🚏',zone:'交通区'},
 {id:'plane',x:38,z:-42,w:13,d:10,h:3.9,wall:'#e2eff2',roof:'#5791b3',icon:'✈️',zone:'停机坪'},
 {id:'river',x:-4,z:-28.1,w:9,d:5.5,h:1,wall:'#b2e7de',roof:'#258eaa',icon:'🌊',zone:'山景区'},
 {id:'mountain',x:0,z:-38,w:16,d:11,h:8.8,wall:'#8db87f',roof:'#6a986d',icon:'⛰️',zone:'山景区'}
-].map(b=>({...b,s:scenes.find(z=>z.id===b.id),door:[b.x,b.z+b.d/2+1.2]}));
+].map(b=>({...b,s:scenes.find(z=>z.id===b.id),door:b.id==='sea'?[7,49]:b.id==='beach'?[-12,35.8]:[b.x,b.z+b.d/2+1.2]}));
 const decorBuildings=[
-{x:-40,z:-5,w:4,d:4,h:3.9,wall:'#f4dcb6',roof:'#b87652'},
 {x:28,z:-47.5,w:3.5,d:3.5,h:9.8,wall:'#e1e6df',roof:'#527f90',kind:'tower'},
-{x:-42,z:16,w:4,d:5,h:3.7,wall:'#c9ddcd',roof:'#6d9a87'}
 ];
 let saved;try{saved=JSON.parse(localStorage.getItem('ec-avatar-v2')||'null')}catch{}
 let profile=saved&&typeof saved.name==='string'?{name:saved.name.slice(0,18),hair:[0,1,2].includes(saved.hair)?saved.hair:0,shirt:colors.includes(saved.shirt)?saved.shirt:colors[0],skin:skins.includes(saved.skin)?saved.skin:skins[0]}:null;
 let draft={name:'',hair:0,shirt:colors[0],skin:skins[0]},player={x:-12.36,z:-2.94,yaw:0,walk:0,moving:false},camera={x:-12.36,z:-2.94,angle:.39,zoom:.79},route=[],goal=null,targetStore=null,near=null,keys=new Set(),pressedDirs=new Set(),dialogOpen=false,frameTime=0,lastSave=0,frame=0;
-try{let p=JSON.parse(localStorage.getItem('ec-position-v2')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z)&&Math.abs(p.x)<47&&p.z>-59&&p.z<42){player.x=p.x;player.z=p.z;camera.x=p.x;camera.z=p.z}}catch{}
+try{let p=JSON.parse(localStorage.getItem('ec-position-v2')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z)&&Math.abs(p.x)<69&&p.z>-59&&p.z<51){player.x=p.x;player.z=p.z;camera.x=p.x;camera.z=p.z}}catch{}
 const obstacles=[...stores,...decorBuildings].filter(b=>b.id!=='river').map(b=>({x1:b.x-b.w/2-.55,x2:b.x+b.w/2+.55,z1:b.z-b.d/2-.55,z2:b.z+b.d/2+.5}));obstacles.push({x1:-2.5,x2:2.5,z1:-17.6,z2:-12.4});
-function walkable(x,z){return (!Outdoors.water(x,z)||Outdoors.bridge(x))&&x>=-46&&x<=46&&z>=-58&&z<=41&&!obstacles.some(b=>x>b.x1-.26&&x<b.x2+.26&&z>b.z1-.26&&z<b.z2+.26)}
+function walkable(x,z){return (!Outdoors.water(x,z)||Outdoors.bridge(x))&&x>=-68&&x<=68&&z>=-58&&(z<=42.8||z<=50.6&&x>5.45&&x<8.85)&&!obstacles.some(b=>x>b.x1-.26&&x<b.x2+.26&&z>b.z1-.26&&z<b.z2+.26)}
 if(!walkable(player.x,player.z)){player.x=0;player.z=5;camera.x=0;camera.z=5}
 function save(){if(profile){try{localStorage.setItem('ec-avatar-v2',JSON.stringify(profile));localStorage.setItem('ec-position-v2',JSON.stringify({x:player.x,z:player.z}))}catch{}}}
 function tint(hex,k){let n=parseInt(hex.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('')}
@@ -93,7 +99,7 @@ function findPath(x,z,tx,tz){let sx=Math.round(x),sz=Math.round(z),gx=Math.round
  for(let dx of [-1,0,1])for(let dz of [-1,0,1]){if(!dx&&!dz)continue;let X=a.x+dx,Z=a.z+dz,K=keyOf(X,Z);if(!walkable(X,Z)||closed.has(K)||(dx&&dz&&(!walkable(a.x+dx,a.z)||!walkable(a.x,a.z+dz))))continue;let g=a.g+Math.hypot(dx,dz);if(g>=(cost.get(K)??Infinity))continue;cost.set(K,g);parents.set(K,a.key);open.push({x:X,z:Z,key:K,g,f:g+Math.hypot(gx-X,gz-Z)})}
  }return []
 }
-function moveTo(x,z,b=null){if(dialogOpen||!profile)return;let t=[clamp(x,-45,45),clamp(z,-57,40)];route=findPath(player.x,player.z,...t);goal=route.length?route[route.length-1]:null;targetStore=b;keys.clear();pressedDirs.clear();if(!goal&&!b){toast('这里不能前往，请选择道路。')}}
+function moveTo(x,z,b=null){if(dialogOpen||!profile)return;let t=[clamp(x,-67,67),clamp(z,-57,50)];route=findPath(player.x,player.z,...t);goal=route.length?route[route.length-1]:null;targetStore=b;keys.clear();pressedDirs.clear();if(!goal&&!b){toast('这里不能前往，请选择道路。')}}
 function navigate(b){if(dialogOpen||!profile)return;Q('destination-panel').hidden=true;enter(b)}
 function enter(b,lesson){if(!b||!profile)return;route=[];goal=null;targetStore=null;keys.clear();pressedDirs.clear();pointerPosition=null;canvas.style.cursor='crosshair';player.x=b.door[0];player.z=b.door[1];save();openLesson(lesson||b.s)}
 window.jumpToLesson=l=>enter(stores.find(b=>b.id===l.placeId),l);
@@ -112,7 +118,8 @@ function renderChoices(){let hc=Q('hairChoices');hc.textContent='';['短发','�
 function showCreator(){dialogOpen=true;keys.clear();route=[];goal=null;targetStore=null;draft=profile?{...profile}:{name:'',hair:0,shirt:colors[0],skin:skins[0]};Q('nickname').value=draft.name;Q('cancelAvatar').hidden=!profile;Q('avatarDialog').showModal();requestAnimationFrame(renderChoices)}
 Q('avatarForm').onsubmit=e=>{e.preventDefault();draft.name=Q('nickname').value.trim().slice(0,18)||'小小旅行家';profile={...draft};save();applyAvatar();Q('avatarDialog').close();dialogOpen=false;canvas.focus()};Q('cancelAvatar').onclick=()=>{Q('avatarDialog').close();dialogOpen=false};Q('avatarDialog').addEventListener('cancel',e=>{if(!profile)e.preventDefault();else dialogOpen=false});Q('editAvatar').closest('.profile-card').onclick=showCreator;Q('destToggle').onclick=()=>Q('destination-panel').hidden=!Q('destination-panel').hidden;Q('closeDest').onclick=()=>Q('destination-panel').hidden=true;
 canvas.tabIndex=0;canvas.addEventListener('pointermove',e=>{pointerPosition=canvasPoint(e);updateCanvasCursor()});canvas.addEventListener('pointerleave',()=>{pointerPosition=null;canvas.style.cursor='crosshair'});canvas.addEventListener('pointerdown',e=>{if(!currentView||dialogOpen||!profile||e.button!==0)return;let point=canvasPoint(e),b=currentView.pickStore(...point);if(b){navigate(b);return}let [x,z]=currentView.unproject(...point);moveTo(x,z)});
-mini.addEventListener('pointerdown',e=>{let rect=mini.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*96-48,z=(e.clientY-rect.top)/rect.height*103-60;let b=stores.find(o=>o.id==='river'?Outdoors.water(x,z)&&!Outdoors.bridge(x):Math.abs(o.x-x)<=o.w/2+.5&&Math.abs(o.z-z)<=o.d/2+.5);b?navigate(b):moveTo(x,z)});
+installAtlas(stores,enter,spring.atlas,player);
+mini.addEventListener('pointerdown',e=>{let rect=mini.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*140-70,z=(e.clientY-rect.top)/rect.height*118-60;let b=stores.find(o=>o.id==='river'?Outdoors.water(x,z)&&!Outdoors.bridge(x):Math.abs(o.x-x)<=o.w/2+.5&&Math.abs(o.z-z)<=o.d/2+.5);b?navigate(b):moveTo(x,z)});
 // A close-up of the same outdoor landmarks with the two speakers on the near bank or path.
 window.drawOutdoorLesson=function(id){
  const W=sceneCan.clientWidth,H=sceneCan.clientHeight;if(!W||!H)return;
@@ -184,7 +191,7 @@ window.drawOutdoorLesson=function(id){
  v.flush()
 };
 
-const movement=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'];document.addEventListener('keydown',e=>{if(Q('town').hidden||dialogOpen||Q('helpDialog').open)return;let k=e.key.toLowerCase();if(movement.includes(k)){e.preventDefault();keys.add(k)}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();pressedDirs.clear()});
+const movement=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'];document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||Q('town').hidden||dialogOpen||Q('helpDialog').open)return;let k=e.key.toLowerCase();if(movement.includes(k)){e.preventDefault();keys.add(k)}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();pressedDirs.clear()});
 Q('movePad').querySelectorAll('button').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pressedDirs.add(d);b.classList.add('held')});let release=()=>{pressedDirs.delete(d);b.classList.remove('held')};b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release)});
 Q('worldZoomIn').onclick=()=>camera.zoom=clamp(camera.zoom+.15,.25,1.65);Q('worldZoomOut').onclick=()=>camera.zoom=clamp(camera.zoom-.15,.25,1.65);Q('worldRotate').onclick=()=>camera.angle=(camera.angle+Math.PI/4)%(Math.PI*2);Q('centerHome').onclick=()=>moveTo(0,5);canvas.addEventListener('wheel',e=>{e.preventDefault();camera.zoom=clamp(camera.zoom-e.deltaY*.001,.25,1.65)},{passive:false});window.gameRefresh=()=>{keys.clear();pressedDirs.clear();camera.x=player.x;camera.z=player.z;updateUI();miniDraw()};window.addEventListener('resize',()=>{if(profile)applyAvatar();if(dialogOpen)renderChoices()});window.addEventListener('pagehide',save);if(!profile)profile={...draft,name:'小小旅行家'};applyAvatar();miniDraw();updateUI();requestAnimationFrame(tick);
 })();

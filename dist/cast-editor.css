@@ -82,3 +82,33 @@
 #castTools #castStatus:empty{display:none}
 #castOverlay .ct-hit{touch-action:none}
 #castTools .ct-tabs button{max-width:100%}
+#firstDayScene{background:none}
+#castOverlay .ct-hit.on::before{left:2px;transform:translateY(-112%);font-size:15px;font-weight:650;pointer-events:none}
+#castOverlay .ct-hit .ct-grip{display:none}
+#castOverlay .ct-hit.on .ct-grip{display:grid;place-items:center;position:absolute;left:50%;transform:translateX(-50%);width:min(84px,96%);min-width:44px;height:36px;touch-action:none;cursor:ns-resize;z-index:7}
+#castOverlay .ct-top{top:-18px}
+#castOverlay .ct-bottom{bottom:-18px}
+#castOverlay .ct-grip::after{content:'';width:min(60px,90%);height:15px;border:2px solid white;border-radius:12px;background:linear-gradient(#fff,#fff) center/46% 2px no-repeat,#166347;box-shadow:0 2px 5px #16322659}
+#castOverlay .ct-grip:hover::after{background-color:#0a4632}
+#castCropTools{margin:12px 0;border-radius:14px;background:#f0f5ed;border:1px solid #dae5d6;padding:11px 12px}
+#castTools .ct-crop-title{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700}
+#castVisible{color:#416b51;font-size:15px;font-weight:550}
+#castTools .ct-presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:8px 0}
+#castTools .ct-presets button{font-size:16px;padding:6px 0;border-radius:9px}
+#castTools .ct-presets button[aria-pressed=true]{background:#256046;color:white;border-color:#256046}
+#castTools #castCropTools label{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3em;margin:6px 0 0;font-weight:500;font-size:15px}
+#castCropTools output{font-variant-numeric:tabular-nums;text-align:right}
+#castTools input[type=range]{min-width:0}
+#castTools .ct-body{padding-top:10px}
+#castTools #castHint{font-size:15px;line-height:1.4}
+#castTools .ct-grid button{font-size:14px}
+#lesson #cafeBoard.pair-order{height:23%;top:2%;left:50%;width:48%;translate:-50% 0}
+#lesson #cafeBoard:not(.pair-order):not(.tea-order){left:50%;translate:-50% 0}
+#lesson.cast-open #cafeBoard{opacity:.8}
+#castTools .ct-presets button{transition:none}
+#castOverlay .ct-hit.on::before{transform:translateY(calc(-100% - 11px))}
+#castOverlay .ct-hit.on{container-type:size}
+@container (max-height:70px){
+ #castOverlay .ct-hit.on .ct-grip.ct-top{top:-25px}
+ #castOverlay .ct-hit.on .ct-grip.ct-bottom{bottom:-25px}
+}

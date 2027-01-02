@@ -1,56 +1,10 @@
-const scenes=[
-{id:'cafe',zh:'咖啡店',en:'Café',icon:'☕',color:'#eac6a0',roof:'#b66a48',pos:[-4.8,-3.6],level:'HSK 1–2',topic:'想 / 要 · 量词',role:['店员','顾客'],lines:[['你想喝什么？','Nǐ xiǎng hē shénme?','What would you like to drink?',0],['我想喝一杯咖啡。','Wǒ xiǎng hē yì bēi kāfēi.','I would like a cup of coffee.',1],['你要热的还是冰的？','Nǐ yào rè de háishi bīng de?','Would you like it hot or iced?',0],['我要热的，谢谢！','Wǒ yào rè de, xièxie!','Hot, please. Thank you!',1]],grammar:['想 / 要：表达愿望和需求','主语 + 想 / 要 + 动词 / 名词','“想”表示愿望，“要”可表示具体需求。选择疑问句用“还是”。','我想喝茶。','Wǒ xiǎng hē chá. · I would like tea.','我不想喝咖啡。','Wǒ bù xiǎng hē kāfēi. · I don’t want coffee.'],question:'你想喝什么？',opts:['我想喝一杯茶。','我在喝哪儿？','我喝什么吗？'],answer:0},
-{id:'bakery',zh:'面包店',en:'Bakery',icon:'🥐',color:'#f1d9a1',roof:'#cf8954',pos:[0,-3.6],level:'HSK 1–2',topic:'多少钱 · 数量',role:['顾客','店员'],lines:[['这个面包多少钱？','Zhège miànbāo duōshao qián?','How much is this bread?',0],['一个五块钱。','Yí ge wǔ kuài qián.','Five yuan each.',1],['我买两个。','Wǒ mǎi liǎng ge.','I’ll buy two.',0],['一共十块钱。','Yígòng shí kuài qián.','Ten yuan altogether.',1]],grammar:['询问价格与数量','数量 + 量词 + 名词；……多少钱？','量词前通常用“两”表示数量二；价格中“块”是常用口语单位。','我买两个面包。','Wǒ mǎi liǎng ge miànbāo. · I’ll buy two loaves.','我不买面包。','Wǒ bù mǎi miànbāo. · I won’t buy bread.'],question:'你要买 two loaves of bread，怎么说？',opts:['我买二面包。','我买两个面包。','我买面包两。'],answer:1},
-{id:'library',zh:'图书馆',en:'Library',icon:'📚',color:'#adc9d1',roof:'#487f91',pos:[4.8,-3.6],level:'HSK 1–2',topic:'在 · 方位词',role:['学生','朋友'],lines:[['我的书在哪儿？','Wǒ de shū zài nǎr?','Where is my book?',0],['在桌子上。','Zài zhuōzi shàng.','It’s on the table.',1],['那支笔呢？','Nà zhī bǐ ne?','What about that pen?',0],['笔在书的旁边。','Bǐ zài shū de pángbiān.','The pen is beside the book.',1]],grammar:['在：说明人或物品的位置','人 / 物 + 在 + 处所 + 方位词','“在”后面的词语表示位置。如：上、下、里、旁边。','书在桌子上。','Shū zài zhuōzi shàng. · The book is on the table.','书不在桌子上。','Shū bú zài zhuōzi shàng. · The book is not on the table.'],question:'The pen is in the bag. 怎么说？',opts:['笔在书包上。','笔是书包。','笔在书包里。'],answer:2},
-{id:'school',zh:'学校',en:'School',icon:'🏫',color:'#efc9c2',roof:'#ab5e60',pos:[-4.8,3.6],level:'HSK 1–3',topic:'开学第一天 · 比较句',
- title:'谁上课更早？',role:['杨老师','小雅','大卫'],
- lines:[
-  ['小雅，你今天几点来的？','Xiǎoyǎ, nǐ jīntiān jǐ diǎn lái de?','Xiaoya, what time did you get here today?',0],
-  ['我七点半来的。','Wǒ qī diǎn bàn lái de.','I got here at seven thirty.',1],
-  ['那大卫呢？','Nà Dàwèi ne?','How about you, David?',0],
-  ['我七点四十来的。','Wǒ qī diǎn sìshí lái de.','I got here at seven forty.',2],
-  ['我比大卫来得早。杨老师，您呢？','Wǒ bǐ Dàwèi lái de zǎo. Yáng lǎoshī, nín ne?','I got here earlier than David. How about you, Ms. Yang?',1],
-  ['我七点来的，比你们都早。','Wǒ qī diǎn lái de, bǐ nǐmen dōu zǎo.','I got here at seven, earlier than both of you.',0]
- ],
- arrivals:[{time:'07:00',line:5},{time:'07:30',line:1},{time:'07:40',line:3}],
- grammar:['谁来得早？','A 比 B 来得早','小雅七点半到，大卫七点四十到。说谁来得早，就把谁放在“比”前面。',
- '小雅比大卫来得早。','Xiǎoyǎ bǐ Dàwèi lái de zǎo. · Xiaoya arrived earlier than David.',
- '杨老师比小雅来得早。','Yáng lǎoshī bǐ Xiǎoyǎ lái de zǎo. · Ms. Yang arrived earlier than Xiaoya.'],
- question:'哪句话说得对？',opts:['大卫比小雅来得早。','杨老师比大卫来得早。','小雅比杨老师来得早。'],answer:1},
-{id:'subway',zh:'地铁站',en:'Metro',icon:'🚇',color:'#b8d6be',roof:'#438368',pos:[0,3.6],level:'HSK 2–3',topic:'离 · 就',role:['游客','路人'],lines:[['地铁站离这儿远吗？','Dìtiězhàn lí zhèr yuǎn ma?','Is the subway station far from here?',0],['不远，走五分钟就到了。','Bù yuǎn, zǒu wǔ fēnzhōng jiù dào le.','Not far. It’s only a five-minute walk.',1],['我应该往哪儿走？','Wǒ yīnggāi wǎng nǎr zǒu?','Which way should I go?',0],['一直往前走。','Yìzhí wǎng qián zǒu.','Keep going straight ahead.',1]],grammar:['离：表示两地之间的距离','A + 离 + B + 远 / 近 / 距离','“就”可以强调所需时间短。“离”后面是作为参照的地点。','地铁站离这儿很近。','Dìtiězhàn lí zhèr hěn jìn. · The station is close to here.','地铁站离这儿不远。','Dìtiězhàn lí zhèr bù yuǎn. · The station is not far from here.'],question:'Which sentence means “The station is not far from here”?',opts:['地铁站离这儿不远。','地铁站从这儿远。','地铁站很离这儿。'],answer:0},
-{id:'airport',zh:'飞机场',en:'Airport',icon:'✈️',color:'#d2d9f0',roof:'#6778ae',pos:[4.8,3.6],level:'HSK 3–4',topic:'把字句 · 祈使',role:['工作人员','旅客'],lines:[['请把护照给我。','Qǐng bǎ hùzhào gěi wǒ.','Please give me your passport.',0],['好的，给您。','Hǎo de, gěi nín.','Sure, here you are.',1],['请把行李放在这里。','Qǐng bǎ xíngli fàng zài zhèlǐ.','Please put your luggage here.',0],['好，谢谢！','Hǎo, xièxie!','Okay, thank you!',1]],grammar:['把字句：强调处置和结果','主语 + 把 + 宾语 + 动词 + 其他成分','“把”字句中，宾语通常是确定的，动词后常有结果、去向或位置等成分。','请把行李放在这里。','Qǐng bǎ xíngli fàng zài zhèlǐ. · Please put your luggage here.','不要把行李放在这里。','Bú yào bǎ xíngli fàng zài zhèlǐ. · Don’t put your luggage here.'],question:'请选择正确的把字句。',opts:['请放把行李这里。','请行李把放在这里。','请把行李放在这里。'],answer:2}
-];
-
-// Questions and answers follow the same three-language format as dialogue.
-const practiceText={
- cafe:{question:['你想喝什么？','Nǐ xiǎng hē shénme?','What would you like to drink?'],opts:[['Wǒ xiǎng hē yì bēi chá.','I would like a cup of tea.'],['Wǒ zài hē nǎr?','I am drinking where?'],['Wǒ hē shénme ma?','Do I drink what?']]},
- bakery:{question:['哪句话表示你要买两个面包？','Nǎ jù huà biǎoshì nǐ yào mǎi liǎng ge miànbāo?','Which sentence means “I’ll buy two loaves of bread”?'],opts:[['Wǒ mǎi èr miànbāo.','I buy two bread.'],['Wǒ mǎi liǎng ge miànbāo.','I’ll buy two loaves of bread.'],['Wǒ mǎi miànbāo liǎng.','I buy bread two.']]},
- library:{question:['哪句话表示笔在书包里？','Nǎ jù huà biǎoshì bǐ zài shūbāo lǐ?','Which sentence means “The pen is in the bag”?'],opts:[['Bǐ zài shūbāo shàng.','The pen is on the bag.'],['Bǐ shì shūbāo.','The pen is a bag.'],['Bǐ zài shūbāo lǐ.','The pen is in the bag.']]},
- school:{question:['哪句话说得对？','Nǎ jù huà shuō de duì?','Which statement is correct?'],opts:[
-  ['Dàwèi bǐ Xiǎoyǎ lái de zǎo.','David arrived earlier than Xiaoya.'],
-  ['Yáng lǎoshī bǐ Dàwèi lái de zǎo.','Ms. Yang arrived earlier than David.'],
-  ['Xiǎoyǎ bǐ Yáng lǎoshī lái de zǎo.','Xiaoya arrived earlier than Ms. Yang.']
- ]},
- subway:{question:['哪句话表示地铁站离这儿不远？','Nǎ jù huà biǎoshì dìtiězhàn lí zhèr bù yuǎn?','Which sentence means “The station is not far from here”?'],opts:[['Dìtiězhàn lí zhèr bù yuǎn.','The station is not far from here.'],['Dìtiězhàn cóng zhèr yuǎn.','The station from here far.'],['Dìtiězhàn hěn lí zhèr.','The station very from here.']]},
- airport:{question:['请选择正确的把字句。','Qǐng xuǎnzé zhèngquè de bǎ zì jù.','Choose the correct bǎ sentence.'],opts:[['Qǐng fàng bǎ xíngli zhèlǐ.','Please put / bǎ / luggage / here.'],['Qǐng xíngli bǎ fàng zài zhèlǐ.','Please luggage / bǎ / put here.'],['Qǐng bǎ xíngli fàng zài zhèlǐ.','Please put your luggage here.']]}
-};
-
-for(const {words,practice,...lesson} of campusLessons){
- scenes.push(lesson);
- practiceText[lesson.id]=practice;
- lessonWords[lesson.id]=words;
-}
-const baseLessons=scenes.map(s=>({...s,placeId:s.id,title:s.title||s.grammar[0],episode:'基础课'}));
-scenes.push(...[{"id": "apartment", "zh": "公寓", "en": "Apartment", "icon": "🏢", "color": "#e1c7a5", "roof": "#b17d59", "level": "HSK 1–4+", "topic": "方位 · 提议 · 如果……就……"}, {"id": "mall", "zh": "商场", "en": "Shopping Mall", "icon": "🛍️", "color": "#e6cbdf", "roof": "#ac779e", "level": "HSK 1–4+", "topic": "比较 · 选择 · 价格"}, {"id": "hospital", "zh": "医院", "en": "Hospital", "icon": "🏥", "color": "#d3e9de", "roof": "#658c84", "level": "HSK 1–4+", "topic": "程度 · 时量 · 结果"}, {"id": "restaurant", "zh": "餐厅", "en": "Restaurant", "icon": "🍜", "color": "#f1d0aa", "roof": "#b5754f", "level": "HSK 1–4+", "topic": "点餐 · 数量 · 口味"}, {"id": "road", "zh": "出租车", "en": "Taxi", "icon": "🚕", "color": "#d8dedc", "roof": "#bd973e", "level": "HSK 1–4+", "topic": "距离 · 越来越……"}, {"id": "hotel", "zh": "酒店", "en": "Hotel", "icon": "🏨", "color": "#d7d7ea", "roof": "#857aa8", "level": "HSK 1–4+", "topic": "存现 · 又……又…… · 把"}, {"id": "plane", "zh": "飞机", "en": "Airplane", "icon": "✈️", "color": "#d7e5ee", "roof": "#6c90b2", "level": "HSK 1–4+", "topic": "选择问句 · 比较 · 可能补语"}, {"id": "mountain", "zh": "山 / 景区", "en": "Mountain Trail", "icon": "⛰️", "color": "#c3ddb4", "roof": "#69956d", "level": "HSK 1–4+", "topic": "程度 · 越……越…… · 一边……一边……"}]);
-scenes.push({id:'street',zh:'街道 / 上车前',en:'Street & Pickup',icon:'🚏',color:'#d9e5d9',roof:'#587d70',level:'HSK 1–4+',topic:'问路 · 已经 · 还没 · 把字句'});
-const allLessons=[...baseLessons,...storyLessons.map(l=>({...scenes.find(p=>p.id===l.placeId),...l}))];
-for(const l of storyLessons)practiceText[l.id]=l.practice;
+const allLessons=ecCourses.map(l=>({...scenes.find(s=>s.id===l.placeId),...l,staff:townStaff.find(c=>l.role.includes(c.zh))}));
+const practiceText=Object.fromEntries(allLessons.map(l=>[l.id,l.practice]));
+const lessonWords=Object.fromEntries(allLessons.map(l=>[l.id,l.words]));
 function placeLessons(id){return allLessons.filter(l=>l.placeId===id)}
 function placeCompleted(id){return placeLessons(id).every(l=>done.includes(l.id))}
 function completedCount(){return allLessons.filter(l=>done.includes(l.id)).length}
 function nextLesson(){const ls=placeLessons(active.placeId);return ls[ls.findIndex(l=>l.id===active.id)+1]}
-buildPlaces(scenes,allLessons,lessonWords,practiceText);
-assignTownStaff(allLessons);
 const $=id=>document.getElementById(id);
 let done;try{done=JSON.parse(localStorage.getItem('ec-done')||'[]')}catch{done=[]}
 let active=null,page=0,answered=false,show={py:true,zh:true,en:true,auto:true,sfx:true};
@@ -58,8 +12,8 @@ const incorrectAudio=new Audio("audio/incorrect.mp3");incorrectAudio.preload="au
 const toast=(s)=>{$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2700)};
 function updateProgress(){ $('progress').textContent=completedCount()+' / '+allLessons.length+' 课程完成';document.querySelectorAll('.place-card').forEach(el=>{let ls=placeLessons(el.dataset.id);el.querySelector('.topic').textContent=ls.filter(l=>done.includes(l.id)).length+' / '+ls.length+' 课 · '+scenes.find(s=>s.id===el.dataset.id).topic});if(window.updateWorldProgress)window.updateWorldProgress()}
 updateProgress();
-function openLesson(s){stopSpeech();stopFeedbackSound();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;syncFirstDayURL(active);page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(done.includes(l.id)?'✓ ':'')+(rooms[l.room]&&ls.length>1&&(l.room!==l.placeId||l.room==='cafe')&&rooms[l.room][1]!==l.title?rooms[l.room][1]+' · ':'')+(l.episode.startsWith('第')?l.episode+' · ':'')+l.title;return opt}));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
-$('chapterSelect').onchange=()=>openLesson(allLessons.find(l=>l.id===$('chapterSelect').value));
+function openLesson(s){stopSpeech();stopFeedbackSound();let ls=placeLessons(s.placeId||s.id);active=s.placeId?s:ls.find(l=>!done.includes(l.id))||ls[0];if(!active)return;syncFirstDayURL(active);page=null;answered=false;$('town').hidden=true;$('lesson').hidden=false;document.body.classList.add('lesson-mode');updateSceneLabels();let select=$('chapterSelect');select.replaceChildren(...ls.map(l=>{let opt=document.createElement('option');opt.value=l.id;opt.textContent=(['tickets','popcorn','cinema','circus','techo','cruise','coach','lift','cook','hotpot'].includes(l.room)?l.scene+' · ':'')+(done.includes(l.id)?'✓ ':'')+l.id+'  ·  '+l.level+'  ·  '+l.title;return opt}));if(active.placeId==='fruit')select.add(new Option('主题词汇学习 · 水果特辑','fruitFeature'));select.value=active.id;$('chapterStatus').textContent=(ls.findIndex(l=>l.id===active.id)+1)+' / '+ls.length+' 课';window.scrollTo(0,0);renderLesson();drawScene()}
+$('chapterSelect').onchange=()=>{if($('chapterSelect').value==='fruitFeature'){$('chapterSelect').value=active.id;return themeStudy.open(true)}openLesson(allLessons.find(l=>l.id===$('chapterSelect').value))};
 function back(){syncFirstDayURL(null);stopSpeech();stopFeedbackSound();active=null;document.body.classList.remove('lesson-mode');$('lesson').hidden=true;$('town').hidden=false;window.scrollTo(0,0);window.gameRefresh?.()}
 $('home').onclick=e=>{e.preventDefault();back()};$('back').onclick=back;$('help').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();$('voiceBtn').onclick=()=>{initVoiceUI.paint();$('voiceDialog').showModal()};$('closeVoice').onclick=()=>$('voiceDialog').close();
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -67,12 +21,16 @@ function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function triLine(zh,py,en,variant=''){
  return '<div class="trilingual '+variant+'">'+[['py',py],['zh',zh],['en',en]].map(([lang,value])=>'<span class="lang-line '+lang+'" data-language="'+lang+'"'+(!show[lang]?' hidden':'')+'>'+escapeHtml(value)+'</span>').join('')+'</div>';
 }
-function grammarExample(label,zh,pair){
- const [py,en]=pair.split(' · ');
- return '<div class="exline"><div class="example-heading"><b>'+label+'</b><button type="button" class="example-replay" aria-label="朗读这个例句 · Read example" data-speak="'+escapeHtml(zh)+'">🔊 朗读</button></div>'+triLine(zh,py,en,'grammar-example')+'</div>';
+function grammarExample(line){
+ const [zh,py,en]=line;
+ return '<button class="exline sentence" type="button" data-role="'+line[3]+'" data-speak="'+escapeHtml(zh)+'">'+triLine(zh,py,en,'grammar-example')+'</button>';
+}
+function grammarPage(l){
+ return '<div class="grammar"><div class="formula">'+escapeHtml(l.structure)+'</div>'+l.examples.map(i=>grammarExample(l.lines[i])).join('')+'</div>';
 }
 // Compact trilingual labels use the same independent language controls as the dialogue.
-const locationLabels={
+const locationLabels={park:['Gōngyuán','公园','Park'],
+ railway:['Huǒchēzhàn','火车站','Railway Station'],platform:['Zhàntái','站台','Platform'],sea:['Dàhǎi','大海','Sea'],beach:['Shātān','沙滩','Beach'],
  fruit:['Shuǐguǒdiàn','水果店','Fruit shop'],
  track:['Cāochǎng','操场','Sports Field'],pool:['Yǒngchí','泳池','Swimming Pool'],river:['Hébiān','河边','Riverside'],
  cafe:['Kāfēidiàn','咖啡店','Café'], bakery:['Miànbāodiàn','面包店','Bakery'],
@@ -82,9 +40,11 @@ const locationLabels={
  hospital:['Yīyuàn','医院','Hospital'], restaurant:['Cāntīng','餐厅','Restaurant'],
  road:['Chūzūchē','出租车','Taxi'], hotel:['Jiǔdiàn','酒店','Hotel'],
  plane:['Fēijī jīcāng','飞机机舱','Aircraft Cabin'], mountain:['Shān / Jǐngqū','山 / 景区','Mountain Trail'],
- street:['Jiēdào','街道','Street']
+ street:['Gōngjiāochēzhàn','公交车站','Bus Stop']
 };
 const roleLabels={
+ '售票员':['Shòupiàoyuán','Ticket clerk'],'店员':['Diànyuán','Clerk'],
+ '妈妈':['Māma','Mom'],'姐姐':['Jiějie','Older sister'],'妹妹':['Mèimei','Younger sister'],'体育老师':['Tǐyù lǎoshī','PE teacher'],'裁缝':['Cáifeng','Tailor'],'图书管理员':['Túshū guǎnlǐyuán','Librarian'],
  '茉莉':['Mòli','Molly Two'],'杨老师':['Yáng lǎoshī','Ms. Yang'],'全班同学':['Quán bān tóngxué','Class'],
  '阿泰':['Ātài','Atai'],'小雅':['Xiǎoyǎ','Xiaoya'],'玛丽':['Mǎlì','Mary'],'大卫':['Dàwèi','David'],
  ...Object.fromEntries(townStaff.map(c=>[c.zh,[c.py,c.en]])),
@@ -104,8 +64,8 @@ function sceneLabel(){
 }
 function setupMap(){
  const map=$('mapSelect');
- const groups=['cafe bubble bakery breakfast restaurant fruit mart mall','school library track pool','apartment hospital hotel','street road subway airport plane','river mountain'];
- const names=['餐饮与购物','校园','生活','交通与旅行','自然'];
+ const groups=['cafe bubble bakery breakfast restaurant fruit mart mall','school library track pool','apartment hospital hotel','street road subway railway platform airport plane','river mountain sea beach park','zoo gym museum'];
+ const names=['餐饮与购物','校园','生活','交通与旅行','自然','文化与休闲'];
  groups.forEach((ids,i)=>{
   const group=document.createElement('optgroup');group.label=names[i];
   for(const id of ids.split(' ')){
@@ -133,7 +93,7 @@ function compactLabel(py,zh,en){
 const setDrinkShop=setupCafeMenu($,applyLanguageVisibility,toast);
 function updateSceneLabels(){
  $('cafeBoard').classList.toggle('tea-order',active.room==='bubble');
- $('cafeBoard').classList.toggle('pair-order',active.id==='pair');setDrinkShop(active.room);
+ $('cafeBoard').classList.toggle('pair-order',active.id==='01-02');setDrinkShop(active.room);
  const [py,zh,en]=sceneLabel();
  $('sceneNamePy').textContent=py;$('sceneName').textContent=zh;$('sceneNameEn').textContent=en+' · '+active.level;
  $('sceneTag').innerHTML=compactLabel(py,zh,en);
@@ -146,42 +106,49 @@ function applyLanguageVisibility(){
  const role=document.querySelector('.speaker-name');if(role)role.hidden=none;
  const face=$('wordFace');if(face)face.hidden=none;
 }
-function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('#replay,.example-replay').forEach(b=>{b.textContent=b.id==='replay'?'🔊 重播':'🔊 朗读';b.removeAttribute('aria-busy')});const note=document.querySelector('.audio-note');if(note)note.textContent='普通话 · Mandarin'}
+function stopSpeech(){window.TownSpeech.stop();document.querySelectorAll('[data-speak],[aria-busy=true]').forEach(b=>b.removeAttribute('aria-busy'))}
 function stopFeedbackSound(){incorrectAudio.pause();try{incorrectAudio.currentTime=0}catch{}}
 function playIncorrect(){if(!show.sfx)return;stopFeedbackSound();incorrectAudio.play().catch(()=>{})}
 function readMandarin(text,button=null,extra={}){
  stopFeedbackSound();stopSpeech();
- const stateText={loading:'准备朗读… · Loading',playing:'正在朗读 · Speaking',idle:'普通话 · Mandarin',blocked:'请点击重播 · Tap to play',unsupported:'此浏览器不支持朗读 · Not supported','no-voice':'请安装普通话语音 · Mandarin voice unavailable',error:'朗读失败，请重试 · Try again'};
+ const stateText={blocked:'请点文字重试 · Tap to play',unsupported:'此浏览器不支持朗读 · Not supported','no-voice':'请安装普通话语音 · Mandarin voice unavailable',error:'朗读失败，请重试 · Try again'};
  window.TownSpeech.speak(text,state=>{
-  if(button&&button.isConnected){button.textContent=state==='playing'||state==='loading'?'🔊 朗读中…':button.id==='replay'?'🔊 重播':'🔊 朗读';button.setAttribute('aria-busy',String(state==='loading'||state==='playing'))}
-  const note=document.querySelector('.audio-note');if(note)note.textContent=stateText[state]||stateText.idle;
-  else if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
+  if(button?.isConnected)button.setAttribute('aria-busy',String(state==='loading'||state==='playing'));
+  if(['blocked','unsupported','no-voice','error'].includes(state))toast(stateText[state]);
  },extra);
 }
-function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;const role=active.role?.[active.lines[page][3]];readMandarin(active.lines[page][0],$('replay'),{role})}
-// Negative page numbers are the word cards. Page zero is the first line of dialogue.
+function playLine(){if(!active||page===null||page<0||page>=active.lines.length)return;const role=active.role?.[active.lines[page][3]];readMandarin(active.lines[page][0],$('dialogueTrigger'),{role})}
+// Word cards use negative pages, then individual lines, the transcript, practice and grammar.
+function fullDialogue(lesson){
+ return '<div class="transcript">'+lesson.lines.map(([zh,py,en,index],i)=>{
+  const name=lesson.role[index], [namePy,nameEn]=roleLabels[name]||['',name];
+  return '<button type="button" class="sentence transcript-line" data-role="'+index+'" data-speak="'+escapeHtml(zh)+'" aria-label="朗读第'+(i+1)+'句 · '+escapeHtml(name+'：'+zh)+'">'+
+   '<span class="turn-name"><span class="turn-number">'+(i+1)+'</span>'+compactLabel(namePy,name,nameEn)+'</span>'+
+   triLine(zh,py,en,'grammar-example')+'</button>';
+ }).join('')+'</div>';
+}
 function go(n){
  if(!active)return;
- page=n===null?null:Math.max(-lessonWords[active.id].length,Math.min(active.lines.length+1,n));
+ page=n===null?null:Math.max(-lessonWords[active.id].length,Math.min(active.lines.length+2,n));
  renderLesson();drawScene();
 }
 function wordCard(word,example){
  const [zh,py,en]=word;
- return '<section class="word-study"><button type="button" class="word-face" id="wordFace" aria-label="朗读生词 · Listen to the word">'+
-  triLine(zh,py,en,'focus-word')+'</button>'+
-  '<div class="audio-row"><button type="button" id="replay">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'+
-  '<div class="usage-heading"><strong>例句 · Example</strong><button type="button" id="readExample" class="example-replay" aria-label="朗读例句 · Listen to the example">🔊 朗读</button></div>'+
-  triLine(example[0],example[1],example[2],'word-example')+'</section>';
+ const pos=active.pos[active.words.indexOf(word)];
+ return '<section class="word-study"><button type="button" class="word-face" id="wordFace">'+
+ triLine(zh,py,pos+' '+en,'focus-word')+'</button>'+
+ '<div class="usage-heading"><strong>例句 · Example</strong></div><button class="sentence" type="button" id="readExample">'+
+ triLine(example[0],example[1],example[2],'word-example')+'</button></section>';
 }
 function playWord(){
- if(active&&page!==null&&page<0)readMandarin(lessonWords[active.id].at(page)[0],$('replay'));
+ if(active&&page!==null&&page<0)readMandarin(lessonWords[active.id].at(page)[0],$('wordFace'));
 }
 function renderLesson(){
  if(!active)return;
  stopSpeech();stopFeedbackSound();
 
  const n=active.lines.length,line=active.lines[page],words=lessonWords[active.id],learning=page<0;
- const first=-words.length,menu=page===null;
+ const first=-words.length,menu=page===null,practice=n+1,grammar=n+2;
  $('lessonMenu').hidden=menu;
  $('coursePager').hidden=menu;
  $('courseShortcuts').hidden=menu;
@@ -195,8 +162,8 @@ function renderLesson(){
   const sections=[
    [first,'词汇讲解','Cíhuì jiǎngjiě','Vocabulary','M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2v15'],
    [0,'情景对话','Qíngjǐng duìhuà','Dialogue','M4 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-5 4v-4H2V6a2 2 0 0 1 2-2ZM8 19h7l5 3v-3h2V9M6 8h8M6 11h5'],
-   [n,'做题','Zuò tí','Practice','M8 3H4v18h16V3h-4M8 2h8v4H8ZM8 13l3 3 5-6'],
-   [n+1,'语言点总结','Yǔyán diǎn zǒngjié','Grammar review','M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM9 20h6M11 23h2']
+   [practice,'做题','Zuò tí','Practice','M8 3H4v18h16V3h-4M8 2h8v4H8ZM8 13l3 3 5-6'],
+   [grammar,'语言点总结','Yǔyán diǎn zǒngjié','Grammar review','M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM9 20h6M11 23h2']
   ];
   const list=document.createElement('nav');list.className='lesson-sections';list.setAttribute('aria-label','课程目录');
   sections.forEach(([target,zh,py,en,path],i)=>{
@@ -205,9 +172,27 @@ function renderLesson(){
    button.innerHTML='<span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></span>'+triLine(zh,py,en,'section-name')+'<span class="section-no">0'+(i+1)+'</span>';
    button.onclick=()=>go(target);list.append(button)
   });
-  $('content').replaceChildren(list);applyLanguageVisibility();return;
+  const careers={
+    railway:['C4','铁路中文'],platform:['R9-4','检票实训'],airport:['C0','导游中文'],
+    hotel:['C1','酒店中文'],mall:['G2-0','介绍筒裙'],restaurant:['G5-0','点餐实训']
+  };
+  const target=careers[active.placeId];
+  if(target){
+   const link=document.createElement('a');
+   link.href='career/index.html#'+target[0];link.className='career-entry';
+   link.textContent=target[1]+' ›';$('counter').append(link);
+  }
+  const routes={airport:[['19-15','德崇机场大厅']],sea:[['25-02','邮轮甲板']],apartment:[['13-14','厨房 · 厨具']],railway:[['23-02','站前看时间']],platform:[['24-01','站台'],['24-02','车厢选座']],hotel:[['15-11','电梯 · 数字']],mall:[['08-09','电影购票'],['08-10','爆米花柜台'],['08-11','影厅']],zoo:[['27-01','长颈鹿园'],['27-02','马戏团']]};
+  if(routes[active.placeId]){
+   const links=document.createElement('div');links.className='room-links';
+   for(const [id,label] of routes[active.placeId]){
+    const b=document.createElement('button');b.textContent=label;b.disabled=id===active.id;
+    b.onclick=()=>openLesson(allLessons.find(l=>l.id===id));links.append(b)
+   }
+   $('content').replaceChildren(links,list)
+  }else $('content').replaceChildren(list);applyLanguageVisibility();return;
  }
- $('stepLabel').textContent=learning?'词汇讲解 · VOCABULARY':page<n?'情景对话 · DIALOGUE':page===n?'做题 · PRACTICE':'语言点总结 · GRAMMAR';
+ $('stepLabel').textContent=learning?'词汇讲解 · VOCABULARY':page<n?'情景对话 · DIALOGUE':page===n?'完整对话 · FULL DIALOGUE':page===practice?'做题 · PRACTICE':'语言点总结 · GRAMMAR';
  if(page<n){
   const start=learning?first:0,end=learning?0:n;
   $('counter').textContent=(page-start+1)+' / '+(end-start);
@@ -218,23 +203,29 @@ function renderLesson(){
    if(i===page)b.setAttribute('aria-current','step');
    b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b);
   }
+  if(!learning&&page<n-1){
+   const link=document.createElement('button');
+   link.type='button';link.className='transcript-link';link.textContent='完整对话';
+   link.onclick=()=>go(n);$('counter').prepend(link);
+  }
  }
  $('jumpWords').hidden=learning;
- $('jumpGrammar').hidden=page===n+1;
+ $('jumpGrammar').hidden=page===grammar;
  $('jumpDialogue').hidden=page>=-1;
  $('prev').disabled=false;
- $('prev').textContent=page===first?'返回目录':learning?'上一个':page===0?'返回词汇':page===n?'返回对话':page===n+1?(answered?'返回做题':'返回目录'):'上一页';
- $('next').textContent=page===n+1?(answered?'完成课程':done.includes(active.id)?'结束复习':'去做题'):page===n?'语言点总结':page===n-1?'进入做题':page===-1?'进入对话':learning?'下一个':'下一页';
- $('next').disabled=page===n&&!answered;
+ $('prev').textContent=page===first?'返回目录':learning?'上一个':page===0?'返回词汇':page===n?'返回末句':page===practice?'返回完整对话':page===grammar?(answered?'返回做题':'返回目录'):'上一页';
+ $('next').textContent=page===grammar?(answered?'完成课程':done.includes(active.id)?'结束复习':'去做题'):page===practice?'语言点总结':page===n?'进入做题':page===n-1?'完整对话':page===-1?'进入对话':learning?'下一个':'下一页';
+ $('next').disabled=page===practice&&!answered;
  let html='',word,example;
  if(learning){
   word=words.at(page);
-  example=active.lines.find(l=>l[0].includes(word[0]));
+  example=word[3]||active.lines.find(l=>l[0].includes(word[0]));
   html=wordCard(word,example);
  }
- else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'+'<div class="audio-row"><button id="replay" type="button">🔊 重播</button><span class="audio-note" role="status">普通话 · Mandarin</span></div>'}
-else if(page===n+1){let g=active.grammar;html='<div class="grammar"><h2>'+g[0]+'</h2><div class="formula">'+g[1]+'</div><p>'+g[2]+'</p>'+grammarExample(active.firstDay||active.arrivals?'例句一 / Example 1':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'例句 / Model':'肯定形式',g[3],g[4])+grammarExample(active.firstDay||active.arrivals?'例句二 / Example 2':['trackCompare','fruitMost','baOffice','baClean'].includes(active.id)||active.planned!==undefined?'否定或对照形式 / Contrast':'否定形式',g[5],g[6])+'</div>'}
-else if(page===n){let q=practiceText[active.id];html='<div class="exercise"><h2>选一选</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
+ else if(page<n){const role=active.role[line[3]], [rp,re]=roleLabels[role]||['',role];html='<div class="speaker-name">'+compactLabel(rp,role,re)+'</div><button class="dialogue-trigger" type="button" id="dialogueTrigger" aria-label="朗读本句 · Read this line">'+triLine(line[0],line[1],line[2],'dialogue-line')+'</button>'}
+else if(page===n){html=fullDialogue(active)}
+else if(page===grammar){html=grammarPage(active)}
+else if(page===practice){let q=practiceText[active.id];html='<div class="exercise"><h2>补全原句 · Fill in the blank</h2>'+triLine(...q.question,'practice-question')+'<div class="options">'+active.opts.map((x,i)=>'<button class="option" data-answer="'+i+'"><span class="option-letter">'+String.fromCharCode(65+i)+'.</span>'+triLine(x,...q.opts[i],'practice-option')+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>'}
 
 $('content').innerHTML=html;$('content').scrollTop=0;applyLanguageVisibility();
 if(learning){
@@ -242,13 +233,13 @@ if(learning){
  const mark=document.createElement('mark');mark.textContent=word[0];
  const index=example[0].indexOf(word[0]);
  sentence.replaceChildren(example[0].slice(0,index),mark,example[0].slice(index+word[0].length));
- $('wordFace').onclick=$('replay').onclick=playWord;
+ $('wordFace').onclick=playWord;
  $('readExample').onclick=()=>readMandarin(example[0],$('readExample'),{role:active.role?.[example[3]]});
  if(show.auto)playWord();
 }
-else if(page<n){$('replay').onclick=playLine;$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
-else if(page===n+1){document.querySelectorAll('.example-replay').forEach(b=>b.onclick=()=>readMandarin(b.dataset.speak,b))}
-else if(page===n){
+else if(page<n){$('dialogueTrigger').onclick=playLine;if(show.auto)playLine()}
+else if(page===n||page===grammar){$('content').querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>readMandarin(b.dataset.speak,b,{role:active.role[b.dataset.role]}))}
+else if(page===practice){
  if(answered){
   document.querySelectorAll('.option')[active.answer].classList.add('correct');
   $('feedback').className='feedback feedback-correct';$('feedback').textContent='✓ 回答正确！ · Correct!';
@@ -260,17 +251,20 @@ else if(page===n){
  b.classList.add(yes?'correct':'incorrect');b.setAttribute('aria-invalid',String(!yes));
  void b.offsetWidth;b.classList.add(yes?'answer-pop':'answer-shake');
  const f=$('feedback');f.className='feedback '+(yes?'feedback-correct':'feedback-incorrect');
- f.textContent=yes?'✓ 回答正确！ · Correct!':'✕ 再试一次，你可以的！ · Try again!';
+ f.textContent=yes?'✓ '+active.grammar[3]:'✕ 再试一次 · Try again';
  if(!yes)playIncorrect();
  answered=yes;$('next').disabled=!yes;
 })}
 
- interactiveLesson(active.id,page,n);
+ if(active.id==='06-03A'&&page!==null&&page>=0&&page<n){
+ const price=document.createElement('p');price.className='ec-price';price.textContent='🍎 苹果 4 元／斤　 🍊 橙子 6 元／斤';$('content').append(price)
+}
+if(page!==n)interactiveLesson(({'06-03B':'fruitMost','11-01':'trackCompare','09-09':'baClean'})[active.id],page,practice);
 }
 
 // Interactive lessons use the existing pager and completion state.
 function interactiveLesson(id,step,n){
- if(!['fruitCompare','fruitMost','trackCompare','baOffice','baClean'].includes(id)||step<0||step>n)return;
+ if(step===null||!['fruitCompare','fruitMost','trackCompare','baOffice','baClean'].includes(id)||step<0||step>n)return;
  const root=document.createElement('section');
  root.className='cmp';
  root.innerHTML=`<style>
@@ -294,13 +288,14 @@ function interactiveLesson(id,step,n){
  const pair=['🍉 西瓜<br>12 元／个','🍎 苹果<br>2 元／个'];
  if(step<n){
   if(id==='baOffice')panel.innerHTML=tags(step<2?['🍎 谁','把','我的苹果','吃了？']:step<5?['📚 把书','交给','王老师']:['📚 把书','放在','老师的桌子上']);
-  if(id==='baClean')panel.innerHTML=tags([['窗户','打','开'],['黑板','擦','干净'],['黑板','擦','干净'],['黑板','擦','干净'],['椅子','摆','好'],['垃圾','扔','掉'],['门','关','上'],['门','关','上']][step].map((w,i)=>i===0?'把'+w:i===2?'<strong style="color:#087364">'+w+'</strong>':w));
-  if(id==='fruitMost')panel.innerHTML=tags(market.slice(0,step<2?1:step<4?2:3));
+  if(id==='baClean'&&step>0)panel.innerHTML=tags([[],['把黑板','擦','干净'],['把椅子','…'],['把椅子','摆','好'],['收拾','好'],['把门','关','上']][step]);
+  if(id==='fruitMost')panel.innerHTML=tags(market.slice(0,step<2?2:3));
   if(id==='fruitCompare')panel.innerHTML=tags(step<4?pair:['🍎 大苹果<br>2 元／个','🍎 小苹果<br>1.8 元／个']);
   if(id==='trackCompare'&&[1,3,5].includes(step))demo(step===5?['我','比他','跳得','高']:['他','比我','跑得','快'],step===3);
   content.append(root);return;
  }
- content.replaceChildren(root);
+ content.append(root);
+ const box=document.createElement('details');box.innerHTML='<summary style="font-weight:bold;cursor:pointer;padding:14px;color:#345f49">拓展练习 · Extra practice</summary>';content.append(box);box.append(root);
  function button(parent,label,action){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b
  }
@@ -323,11 +318,11 @@ function interactiveLesson(id,step,n){
   r.setAttribute('aria-live','polite');
  }
  function complete(){
-  answered=true;$('next').disabled=false;
+  
   panel.innerHTML='<h3>✓ 练习完成 · Well done!</h3>';
-  button(panel,'再练一次',()=>{answered=false;go(n)});
+  button(panel,'再练一次',()=>go(n));
  }
- if(answered){complete();return}
+ 
  function quiz(tasks,i=0){
   if(i===tasks.length){complete();return}
   const [visual,prompt,options,answer,note]=tasks[i];
@@ -363,7 +358,7 @@ function interactiveLesson(id,step,n){
    ['','哪句话能确定黑板已经干净了？',['我把黑板擦干净了。','我把黑板擦了。'],0,'“擦”是动作，“干净”是结果。'],
    ['','椅子有点乱，请把椅子 ___。',['扔掉','摆好'],1,'把椅子摆好，让教室更整齐。'],
    [tags(['🗑️ 纸屑 → 垃圾桶']),'请把垃圾 ___。',['扔掉','关上'],0,'把垃圾扔掉。'],
-   ['','离开教室时，老师让大明做什么？',['把门打开。','把门关上。'],1,'把门关上。“上”表示门关严了。']
+   ['','离开教室时，老师让大卫做什么？',['把门打开。','把门关上。'],1,'把门关上。“上”表示门关严了。']
   ]);return
  }
  if(id==='fruitCompare'){
@@ -432,7 +427,7 @@ function interactiveLesson(id,step,n){
  sortWords(0)
 }
 function finishLesson(){
- if(!answered&&!done.includes(active.id)){go(active.lines.length);return}
+ if(!answered&&!done.includes(active.id)){go(active.lines.length+1);return}
  if(!done.includes(active.id)){
   done.push(active.id);try{localStorage.setItem('ec-done',JSON.stringify(done))}catch{}
   updateProgress();toast('✓ 课程完成 · Lesson complete')
@@ -443,12 +438,12 @@ function finishLesson(){
 $('lessonMenu').onclick=()=>go(null);
 $('jumpWords').onclick=()=>go(-lessonWords[active.id].length);
 $('jumpDialogue').onclick=()=>go(0);
-$('prev').onclick=()=>go(page===-lessonWords[active.id].length||(page===active.lines.length+1&&!answered)?null:page-1);
-$('next').onclick=()=>page===active.lines.length+1?finishLesson():go(page+1);
-$('jumpGrammar').onclick=()=>go(active.lines.length+1);
-for(let k of ['py','zh','en','auto','sfx']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)stopSpeech();else if(active&&page<0)playWord();else if(active?.lines[page])playLine()}else if(k==='sfx'){if(!show.sfx)stopFeedbackSound()}else if(active)applyLanguageVisibility()}}
+$('prev').onclick=()=>go(page===-lessonWords[active.id].length||(page===active.lines.length+2&&!answered)?null:page-1);
+$('next').onclick=()=>page===active.lines.length+2?finishLesson():go(page+1);
+$('jumpGrammar').onclick=()=>go(active.lines.length+2);
+for(let k of ['py','zh','en','auto','sfx']){let b=$('toggle'+k[0].toUpperCase()+k.slice(1));b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);if(k==='auto'){if(!show.auto)stopSpeech();else if(active&&page<0)playWord();else if(active?.lines[page])playLine()}else if(k==='sfx'){if(!show.sfx)stopFeedbackSound()}else if(active){applyLanguageVisibility();if(page<0)drawScene()}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech();stopFeedbackSound()}});
-document.addEventListener('keydown',e=>{if(active&&!$('cafeZoom').open&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(page===null){if(e.key==='ArrowRight')$('jumpWords').click();return}if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
+document.addEventListener('keydown',e=>{if(active&&!$('catalog').open&&!$('cafeZoom').open&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){if(page===null){if(e.key==='ArrowRight')$('jumpWords').click();return}if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft')$('prev').click()}});
 /* Spatial geometry renderer: 3D cuboids projected from a rotating orthographic camera. */
 const sceneCan=$('sceneCanvas');
 function shade(hex,k){let c=parseInt(hex.slice(1),16);return '#'+[c>>16,(c>>8)&255,c&255].map(v=>Math.round(Math.min(255,v*k)).toString(16).padStart(2,'0')).join('')}
@@ -666,7 +661,7 @@ function drawStreetLesson(){
  standingTraveler(r,-3.45,2.15,0);standingTraveler(r,1.95,2.19,1);if(active.id==='ep35')standingTraveler(r,-.60,1.30,2);r.flush();
 }
 
-function drawScene(){if(!active||$('lesson').hidden)return;castEditor.begin(active);storyArt.paint()}
+function drawScene(){if(!active||$('lesson').hidden)return;lifePoints.clear();castEditor.begin(active);storyArt.paint()}
 function drawSceneGeometry(){if(['track','pool','river'].includes(active.placeId)){window.drawOutdoorLesson(active.placeId);return}if(active.placeId==='plane'){drawAircraftCabin();return;}if(active.placeId==='road'){drawTaxiCabin();return;}if(active.placeId==='subway'){drawMetroLesson();return;}if(active.placeId==='street'){drawStreetLesson();return;}let s={...active,id:active.placeId},w=sceneCan.clientWidth,h=sceneCan.clientHeight;if(!w||!h)return;let r=renderer(sceneCan,.38,Math.min(w/11.5,h/7.3),h*.75,.49);let ctx=r.ctx;ctx.fillStyle=s.color;ctx.fillRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#f6f4df');bg.addColorStop(1,'#d5e9db');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  if(s.id!=='mountain'){
  r.flat([[-5,0,-3.4],[5,0,-3.4],[5,0,3.4],[-5,0,3.4]],'#e5d3b4');r.flat([[-5,0,-3.4],[5,0,-3.4],[5,3.65,-3.4],[-5,3.65,-3.4]],s.color);r.flat([[-5,0,-3.4],[-5,0,3.4],[-5,3.65,3.4],[-5,3.65,-3.4]],shade(s.color,.87));

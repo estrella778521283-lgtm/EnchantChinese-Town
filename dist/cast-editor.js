@@ -9,11 +9,17 @@ const castEditor=(()=>{
   <div class="ct-body">
    <div class="ct-mode"><button id="modePeople">人物</button><button id="modeItems">物品</button></div>
    <div class="ct-note" id="castNote" hidden>原图里的人物和背景画在一起。切到分层版可以编辑人物，取消则保留原图。<button id="castSplit">切换到分层版</button></div>
-   <p id="castHint">拖动左边的人物，或用方向键微调。</p>
+   <p id="castHint">拖动人物移动位置，拖动上下绿条裁剪。</p>
    <div class="ct-tabs" id="castTabs"></div>
    <div id="castSizeTools">
     <label for="castScale"><span id="castScaleLabel">人物大小</span><output id="castPercent"></output></label>
     <div class="ct-size"><button id="castMinus" aria-label="缩小人物">−</button><input type="range" id="castScale" min="25" max="220" step="1"><button id="castPlus" aria-label="放大人物">＋</button></div>
+    <div id="castCropTools">
+     <div class="ct-crop-title">显示范围 <output id="castVisible"></output></div>
+     <div class="ct-presets"><button id="castFull">全身</button><button id="castUpper">上半身</button><button id="castLower">下半身</button></div>
+     <label>上沿<input type="range" id="cropTop" aria-label="从顶部裁剪" min="0" max="88"><output id="topPercent"></output></label>
+     <label>下沿<input type="range" id="cropBottom" aria-label="从底部裁剪" min="0" max="88"><output id="bottomPercent"></output></label>
+    </div>
     <div class="ct-actions"><button id="castFlip" title="左右翻转，保持位置和大小">镜像翻转</button><button id="castFront">移到前面</button><button id="castCircle">圆形头像</button><button id="castUndo">重置此人</button><button id="castRemove">移除</button></div>
    </div>
    <div class="ct-divider" id="castPicker">
@@ -34,23 +40,14 @@ const castEditor=(()=>{
  }
  let id='',saved={},draft=null,slots=[],chosen='',drag=null,flat=false,session=0;
  const key=()=> 'ec-cast-v1:'+id;
- const base=()=>({x:0,y:0,scale:1,flip:false,front:false});
- const value=k=>({...base(),...(draft||saved)[k]});
+ const base=()=>({x:0,y:0,scale:1,top:0,bottom:0,flip:false,front:false});
+ const value=k=>{
+   const v={...base(),...(draft||saved)[k]};
+   if(fullPoseFor[v.src])v.src=fullPoseFor[v.src];
+   return v
+ };
  const uri=src=>src.startsWith('data:image/')?src:'art/'+src.replace(/^items\//,'props/school/web/')+'.webp';
  const slot=()=>slots.find(s=>s.key===chosen);
- // Account for the padding in full-length portraits and distinguish them from close-ups.
- function fit(original,src){
-  if(!src||original===src||src.startsWith('data:'))return 1;
-  function factor(key){
-   if(key==='firstday/teacher')return .94;
-   if(key.startsWith('firstday/')){
-    if(/-(listen|laugh|sorry|speak|puzzled|surprised)$/.test(key)||key.endsWith('/molly'))return .56;
-    return key.includes('xiaoya-')?.91:key.includes('mary-')?.97:1
-   }
-   return /^(c[0-9]+_|staff\/)/.test(key)?.60:1
-  }
-  return factor(src)/factor(original)
- }
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  function begin(l){
   if(id===l.id)return;
@@ -85,10 +82,18 @@ const castEditor=(()=>{
     box.dataset.key=s.key;overlay.append(box)
    }
    box.dataset.name=s.name;
+   if(!s.object&&!box.firstElementChild){
+    for(const edge of ['top','bottom']){
+     const grip=document.createElement('div');
+     grip.dataset.edge=edge;grip.className='ct-grip ct-'+edge;
+     grip.title=edge==='bottom'?'向上拖动，裁掉下半身':'向下拖动，裁掉上半身';
+     box.append(grip)
+    }
+   }
    let {x,y,w,h}=s.bounds();
    const left=clamp(x,1,W-24),top=clamp(y,1,H-24);
    Object.assign(box.style,{left:left+'px',top:top+'px',width:Math.max(22,Math.min(W-1,x+w)-left)+'px',height:Math.max(22,Math.min(H-1,y+h)-top)+'px',zIndex:s.object?'4':value(s.key).front?'2':'1'});
-   box.classList.toggle('on',s.key===chosen);if(s.key===chosen)box.style.zIndex=s.object?'5':'3'
+   box.classList.toggle('on',s.key===chosen);if(s.key===chosen)box.style.zIndex='6'
   }
  }
  function select(k){
@@ -109,7 +114,7 @@ const castEditor=(()=>{
   get('castStatus').textContent='';
   get('castNote').hidden=obj||!flat;
   get('castHint').hidden=!obj&&flat;
-  get('castHint').textContent=obj?(adding?'从下方选择一件物品，添加到本课画面。':'拖动物品调整位置，点下方图片直接替换。'):'拖动左边的人物，或用方向键微调。';
+  get('castHint').textContent=obj?(adding?'从下方选择一件物品，添加到本课画面。':'拖动物品调整位置，点下方图片直接替换。'):'拖动人物移动位置，拖动上下绿条裁剪。';
   get('castTabs').replaceChildren(...slots.filter(t=>!!t.object===obj).map(t=>{
    const b=document.createElement('button');b.textContent=t.name+(t.hidden?' · 已隐藏':'');b.setAttribute('aria-pressed',t.key===chosen);
    b.onclick=()=>select(t.key);return b
@@ -125,7 +130,7 @@ const castEditor=(()=>{
   get('castScaleLabel').textContent=obj?'物品大小':'人物大小';
   for(const id of ['castPlus','castMinus'])get(id).setAttribute('aria-label',(id==='castPlus'?'放大':'缩小')+(obj?'物品':'人物'));
   get('castUndo').textContent=obj?'重置物品':'重置此人';
-  get('castRemove').hidden=!obj;
+  get('castCropTools').hidden=obj;get('castRemove').hidden=!obj;
   get('castRemove').textContent=s?.extra?'移除':v.hide?'显示':'隐藏';
   get('castFlip').hidden=!!s?.card;
   get('castFront').hidden=obj||!!s?.round;
@@ -137,6 +142,17 @@ const castEditor=(()=>{
  }
  function update(){
   const v=value(chosen);
+  if(!isObject()){
+   for(const edge of ['top','bottom']){
+    const pct=Math.round(v[edge]*100);
+    get(edge==='top'?'cropTop':'cropBottom').value=pct;
+    get(edge+'Percent').value=pct+'%';
+   }
+   get('castVisible').value='保留 '+(100-Math.round(v.top*100)-Math.round(v.bottom*100))+'%';
+   for(const [id,t,b] of [['castFull',0,0],['castUpper',0,.5],['castLower',.5,0]]){
+    get(id).setAttribute('aria-pressed',Math.abs(v.top-t)<.001&&Math.abs(v.bottom-b)<.001)
+   }
+  }
   get('castScale').value=Math.round(v.scale*100);get('castPercent').value=get('castScale').value+'%';
   get('castCircle').setAttribute('aria-pressed',isObject()?(v.disc??slot()?.disc??false):(v.circle??!v.src));
   get('castFlip').setAttribute('aria-pressed',v.flip);
@@ -188,7 +204,7 @@ const castEditor=(()=>{
   get('castNote').hidden=!flat;get('castStatus').textContent='';
   panel.hidden=overlay.hidden=false;lesson.classList.add('cast-open');
   edit.setAttribute('aria-expanded','true');edit.disabled=true;
-  for(const node of [lesson.querySelector('.lessonbar'),get('chapterSelect'),get('courseShortcuts'),get('home')])node.inert=true;
+  for(const node of [lesson.querySelector('.lessonbar'),get('chapterSelect'),get('courseShortcuts'),get('home'),get('browse')])node.inert=true;
   switchMode(flat?'items':'people');
   drawScene();get('castCancel').focus()
  }
@@ -196,7 +212,7 @@ const castEditor=(()=>{
   get('castReset').textContent='恢复本课默认';session++;draft=null;drag=null;panel.hidden=overlay.hidden=true;
   overlay.replaceChildren();lesson.classList.remove('cast-open');
   edit.setAttribute('aria-expanded','false');edit.disabled=false;
-  for(const node of [lesson.querySelector('.lessonbar'),get('chapterSelect'),get('courseShortcuts'),get('home')])node.inert=false;
+  for(const node of [lesson.querySelector('.lessonbar'),get('chapterSelect'),get('courseShortcuts'),get('home'),get('browse')])node.inert=false;
   if(redraw){drawScene();edit.focus()}
  }
  function save(next){
@@ -220,6 +236,16 @@ const castEditor=(()=>{
   controls()
  };
  get('castWho').onchange=showPoses;
+ function crop(edge,amount){
+  if(!draft||isObject()||!slot())return;
+  const other=value(chosen)[edge==='top'?'bottom':'top'];
+  change({[edge]:Math.round(clamp(amount,0,.88-other)*100)/100})
+ }
+ get('castFull').onclick=()=>change({top:0,bottom:0});
+ get('castUpper').onclick=()=>change({top:0,bottom:.5});
+ get('castLower').onclick=()=>change({top:.5,bottom:0});
+ get('cropTop').oninput=e=>crop('top',+e.target.value/100);
+ get('cropBottom').oninput=e=>crop('bottom',+e.target.value/100);
  get('castScale').oninput=e=>change({scale:+e.target.value/100});
  for(const [btn,step] of [['castMinus',-5],['castPlus',5]])
   get(btn).onclick=()=>change({scale:clamp(+get('castScale').value+step,25,220)/100});
@@ -241,13 +267,16 @@ const castEditor=(()=>{
   change({x:clamp(v.x+x/stage.clientWidth,-1,1),y:clamp(v.y+y/stage.clientHeight,-1,1)})
  }
  overlay.onpointerdown=e=>{
-  const k=e.target.dataset.key;if(!k||drag||e.button!==0)return;
+  const k=e.target.closest('.ct-hit')?.dataset.key;if(!k||drag||e.button!==0)return;
   e.preventDefault();overlay.focus({preventScroll:true});if(chosen!==k)select(k);
   overlay.setPointerCapture(e.pointerId);
-  drag={x:e.clientX,y:e.clientY,v:value(k),id:e.pointerId}
+  drag={x:e.clientX,y:e.clientY,v:value(k),id:e.pointerId,edge:e.target.dataset.edge,full:slot().bounds().fullHeight}
  };
- overlay.onpointermove=e=>{if(drag?.id===e.pointerId)move(drag.v,e.clientX-drag.x,e.clientY-drag.y)};
- overlay.onlostpointercapture=()=>drag=null;
+ overlay.onpointermove=e=>{if(drag?.id!==e.pointerId)return;
+  const {edge,v,full}=drag,dy=e.clientY-drag.y;
+  if(edge&&full>0)crop(edge,v[edge]+(edge==='top'?dy:-dy)/full);
+  else move(v,e.clientX-drag.x,dy)};
+ overlay.onlostpointercapture=overlay.onpointercancel=()=>drag=null;
  document.addEventListener('keydown',e=>{
   if(!draft)return;
   e.stopImmediatePropagation();
@@ -256,36 +285,5 @@ const castEditor=(()=>{
   let vec={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(vec){e.preventDefault();let step=e.shiftKey?10:1;move(value(chosen),vec[0]*step,vec[1]*step)}
  },true);
- // School characters are DOM layers. Use the same transforms as canvas lessons.
- function school(el,l,n){
-  const role=l.lines[n]?.[3],first=l.firstDay===1;
-  const nodes=first?[el.querySelector('.fd-alex'),el.querySelector('.fd-molly img'),...el.querySelectorAll('.fd-group img')]:[...el.querySelectorAll('.fd-student img')];
-  const area=el.getBoundingClientRect();
-  const list=nodes.map((img,i)=>{
-   const wrap=first?(i===1?img.parentElement:img):img.parentElement;
-   const layer=first&&i===0?img.parentElement:wrap;
-   const who=first?(i===0?0:i===1?2:1):Number(wrap.dataset.speaker);
-   const k=first?'intro'+i:'role'+who;
-   const v=value(k),speaking=role===who,round=first&&i!==0;
-   const src=img.dataset.original??=img.getAttribute('src').slice(4,-5);
-   const url=uri(v.src||src);
-   if(img.getAttribute('src')!==url){img.onload=()=>{if(draft)marks()};img.src=url}
-   layer.classList.toggle('ct-front',v.front);
-   wrap.classList.toggle('ct-light',speaking&&first);
-   if(!first)img.classList.toggle('ct-light',speaking);
-   wrap.style.translate=(v.x*area.width)+'px '+(v.y*area.height)+'px';
-   if(round){
-    wrap.style.scale=String(v.scale);img.style.transform=v.flip?'scaleX(-1)':''
-   }else{
-    const size=v.scale*fit(src,v.src);
-    img.style.transform='translateX(-50%) scale('+(v.flip?-size:size)+','+size+')'
-   }
-   return {key:k,src,name:img.alt,round,speaking,bounds(){
-    const b=img.getBoundingClientRect(),pad=(!round&&b.width/b.height>.53)?b.width*.20:0;
-    return {x:b.x-area.x+pad,y:b.y-area.y,w:b.width-2*pad,h:first&&i===0&&!v.front?Math.min(b.height,layer.getBoundingClientRect().bottom-b.top):b.height}
-   }}
-  });
-  sync(list,false,{day:l.firstDay})
- }
- return {begin,school,sync,uri,value,fit,layered:()=>!!(draft||saved).layered,editing:()=>!!draft};
+ return {begin,sync,uri,value,editing:()=>!!draft};
 })();

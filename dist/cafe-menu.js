@@ -59,8 +59,8 @@ function setupCafeMenu($,applyLanguages,notify){
  const selects=choices.map(([title,opts])=>{
   const label=el('label',title),select=el('select');select.setAttribute('aria-label',title);opts.forEach(([z,p,e],i)=>select.add(new Option(z+' · '+e,i)));select.onchange=order;label.append(select);panel.append(label);return select
  });
- const sentence=el('div',null,'orderLine'),play=el('button','🔊 朗读','primary');
- panel.append(sentence,play);
+ const sentence=el('button',null,'orderLine'),play=sentence;
+ panel.append(sentence);
  function order(){
   for(let [i,b] of Array.from(large.children).entries())b.setAttribute('aria-pressed',i===picked);
   const [py,z,en,price]=drinks[picked], [size,ice,sugar]=selects.map((s,i)=>choices[i][1][s.selectedIndex]);
@@ -95,7 +95,7 @@ function setupCafeMenu($,applyLanguages,notify){
  $('addDrink').onclick=()=>entry(['','','','']).focus();
  board.onclick=()=>{stopSpeech();dialog.showModal();showMenu()};
  $('closeBoard').onclick=()=>dialog.close();
- dialog.onclose=()=>{stopSpeech();play.textContent='🔊 朗读'};
+ dialog.onclose=()=>{stopSpeech()};
  dialog.oncancel=e=>{if(!form.hidden){e.preventDefault();showMenu()}};
  $('editMenu').onclick=()=>{stopSpeech();fill(drinks);form.hidden=false;view.hidden=true;form.scrollTop=0;entries.querySelector('input').focus()};
  $('defaultMenu').onclick=()=>fill(defaults());$('cancelMenu').onclick=showMenu;

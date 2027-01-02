@@ -47,7 +47,6 @@
 .example-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .example-heading b{margin:0!important}
 .example-replay{padding:.4rem .65rem;font-size:.85rem;color:#326646;background:#e7f1e5;border-color:#c9ddc4;white-space:nowrap}
-.audio-note{font-size:.85rem;color:var(--muted)}
 .option.answer-shake{animation:answer-shake .34s ease-in-out}
 .option.answer-pop{animation:answer-pop .28s ease-out}
 .feedback.feedback-incorrect{color:#a14a3b}
@@ -58,8 +57,8 @@
 
 /* Fixed landscape teaching canvas: the left stage and right lesson remain side by side. */
 body.lesson-mode{overflow:hidden}
-body.lesson-mode>header{height:58px;padding:0 18px}
-body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radius:10px}
+body>header{height:58px;padding:0 18px}
+body>header .logo{width:36px;height:36px;font-size:23px;border-radius:10px}
 #lesson:not([hidden]){width:100%;max-width:none;height:calc(100dvh - 58px);min-height:0;padding:10px 16px 12px;margin:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
 #lesson .lessonbar{margin:0;flex:0 0 auto;flex-wrap:nowrap;gap:12px;min-width:0}
 #lesson .lesson-title{min-width:0;flex:1}
@@ -87,7 +86,6 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
 #lesson .dialogue-trigger .zh{font-size:clamp(22px,2.35vw,38px)}
 #lesson .dialogue-trigger .py{font-size:clamp(15px,1.45vw,22px)}
 #lesson .dialogue-trigger .en{font-size:clamp(15px,1.35vw,20px)}
-#lesson .audio-row{margin-top:14px}
 #lesson .grammar h2,#lesson .exercise h2{font-size:clamp(18px,1.9vw,26px)}
 #lesson .lesson-foot{flex:none;margin:0;min-height:26px}
 #lesson .lesson-foot button{padding:4px 9px}
@@ -100,9 +98,9 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
  #lesson .chapterbar label{max-width:none;white-space:nowrap}
 }
 @media(max-height:600px) and (orientation:landscape){
- body.lesson-mode>header{height:42px}
+ body>header{height:42px}
  body.lesson-mode>header .brand small{display:none}
- body.lesson-mode>header .logo{width:29px;height:29px;font-size:18px}
+ body>header .logo{width:29px;height:29px;font-size:18px}
  #lesson:not([hidden]){height:calc(100dvh - 42px);padding:5px 8px;gap:4px}
  #lesson .lessonbar{gap:6px}#lesson .lesson-title small{font-size:10px}#lesson .lesson-title b{font-size:15px}
  #lesson .controls button,#lesson .back{padding:5px 7px;font-size:12px}
@@ -125,8 +123,6 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
 .focus-word .py{font-size:clamp(20px,1.7vw,28px)}
 .focus-word .zh{font-size:clamp(36px,4.1vw,64px);font-weight:750;letter-spacing:.04em;line-height:1.3}
 .focus-word .en{font-size:clamp(17px,1.45vw,22px);font-weight:500;color:#52685b}
-#lesson .word-study .audio-row{justify-content:center;margin:10px 0 0;gap:8px;flex-wrap:wrap}
-.word-study .audio-note:empty{display:none}
 .usage-heading{padding-top:clamp(12px,2.6vh,26px);margin:clamp(20px,4vh,38px) 0 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 .word-example .py{font-size:clamp(16px,1.25vw,20px)}
 .word-example .zh{font-size:clamp(21px,1.8vw,28px);letter-spacing:0}
@@ -273,3 +269,41 @@ body.lesson-mode>header .logo{width:36px;height:36px;font-size:23px;border-radiu
 .role-chip:hover{transform:none;filter:brightness(.97)}
 .voice-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end}
 .voice-actions button{font-size:13px;padding:9px 12px}
+
+
+
+body>header{position:relative;z-index:4;background:var(--paper)}
+body>header .brand small{display:none}
+body #town{height:calc(100dvh - 58px);min-height:0}
+@media(max-height:600px) and (orientation:landscape){body #town{height:calc(100dvh - 42px)}}
+#lesson .sentence{display:block;text-align:left;width:100%;border:none;background:transparent;padding:10px 0;box-shadow:none;white-space:normal;color:inherit;font:inherit;transform:none}
+#lesson .sentence:hover,#lesson .sentence:focus-visible,#lesson [aria-busy="true"]{background:#eff6e9}
+#lesson .sentence:focus-visible,#wordFace:focus-visible{outline:2px solid #407866;outline-offset:-2px}
+#lesson .grammar .formula{font:750 clamp(22px,2.2vw,32px)/1.45 system-ui;color:#194d39;overflow-wrap:anywhere;text-align:center;margin:0 0 14px;letter-spacing:.025em}
+#lesson .grammar .exline+.exline{border-top:1px solid var(--line)}
+#lesson .grammar .exline{padding:12px 3px;border-bottom:0}
+#lesson .grammar-example .zh{font-size:clamp(21px,1.88vw,32px)}
+#lesson .grammar-example .py,#lesson .grammar-example .en{font-size:clamp(16px,1.36vw,21px)}
+#lesson .word-study .usage-heading{margin-top:12px;padding-top:15px}
+#lesson .word-study .word-example{margin-top:0}
+.platform-gates{position:absolute;inset:0;z-index:5;pointer-events:none}
+.platform-gates button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(16px,1.7vw,26px);color:#1e5348;border:2px solid #27624e;pointer-events:auto;background:#fffefa;box-shadow:0 4px 8px #133f3730;padding:.42em .72em}
+.platform-gates button:last-child{right:12px;top:12px;transform:none;font-size:16px}
+.platform-gates button.target,.platform-gates button[data-result=yes]{background:#17563e;color:white}
+.platform-gates button[data-result=no]{background:#a43d27;color:white}
+#sceneCanvas.on-platform{touch-action:none;cursor:grab;pointer-events:auto}
+#sceneCanvas.on-platform:active{cursor:grabbing}
+#lesson:has(.on-platform) #editCast{display:none}
+
+/* Dialogue review shares the lesson's language controls and scroll area. */
+#lesson #counter:has(.transcript-link){display:flex;align-items:center;gap:9px;white-space:nowrap}
+#lesson .transcript-link{font-size:14px;padding:4px 9px;border:1px solid var(--line);border-radius:16px;color:var(--dark);background:#edf5eb}
+#lesson .transcript-link:hover{background:#dbeedb}
+#lesson .transcript{display:grid;min-width:0;gap:3px}
+#lesson .transcript-line{padding:12px 6px;border-radius:8px;min-width:0}
+#lesson .transcript-line+.transcript-line{border-top:1px solid var(--line)}
+#lesson .turn-name{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-bottom:6px;color:var(--muted);font-size:clamp(14px,1.15vw,18px);line-height:1.35}
+#lesson .turn-name .zh{font-size:1.12em;color:var(--dark);font-weight:750}
+#lesson .turn-number{font-variant-numeric:tabular-nums;min-width:1.55em;line-height:1.55;text-align:center;border-radius:50%;font-weight:700;background:#dfefdf;color:#2a6147}
+#lesson .transcript-line[data-role="1"] .turn-number{background:#fff1d5;color:#8c5b21}
+#lesson .transcript-line[aria-busy="true"]{box-shadow:inset 3px 0 var(--green)}

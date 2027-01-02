@@ -15,19 +15,7 @@ const castLibrary = {
     "firstday/david-family": "展示全家福",
     "firstday/david-read": "读课文",
     "firstday/david-sit": "坐着听讲",
-    "firstday/david-ask": "举手提问",
-    "firstday/david-listen": "微笑",
-    "firstday/david-avatar-listen": "微笑",
-    "firstday/david-speak": "说话",
-    "firstday/david-avatar-speak": "说话",
-    "firstday/david-laugh": "大笑",
-    "firstday/david-avatar-laugh": "大笑",
-    "firstday/david-puzzled": "疑惑",
-    "firstday/david-avatar-puzzled": "疑惑",
-    "firstday/david-surprised": "惊讶",
-    "firstday/david-avatar-surprised": "惊讶",
-    "firstday/david-sorry": "抱歉",
-    "firstday/david-avatar-sorry": "抱歉"
+    "firstday/david-ask": "举手提问"
   },
   "小雅": {
     "firstday/xiaoya-front": "正面",
@@ -39,19 +27,7 @@ const castLibrary = {
     "firstday/xiaoya-family": "展示全家福",
     "firstday/xiaoya-read": "读课文",
     "firstday/xiaoya-sit": "坐着听讲",
-    "firstday/xiaoya-ask": "举手提问",
-    "firstday/xiaoya-listen": "微笑",
-    "firstday/xiaoya-avatar-listen": "微笑",
-    "firstday/xiaoya-speak": "说话",
-    "firstday/xiaoya-avatar-speak": "说话",
-    "firstday/xiaoya-laugh": "大笑",
-    "firstday/xiaoya-avatar-laugh": "大笑",
-    "firstday/xiaoya-puzzled": "疑惑",
-    "firstday/xiaoya-avatar-puzzled": "疑惑",
-    "firstday/xiaoya-surprised": "惊讶",
-    "firstday/xiaoya-avatar-surprised": "惊讶",
-    "firstday/xiaoya-sorry": "抱歉",
-    "firstday/xiaoya-avatar-sorry": "抱歉"
+    "firstday/xiaoya-ask": "举手提问"
   },
   "阿泰": {
     "firstday/atai-front": "正面",
@@ -63,19 +39,7 @@ const castLibrary = {
     "firstday/atai-family": "展示全家福",
     "firstday/atai-read": "读课文",
     "firstday/atai-sit": "坐着听讲",
-    "firstday/atai-ask": "举手提问",
-    "firstday/atai-listen": "微笑",
-    "firstday/atai-avatar-listen": "微笑",
-    "firstday/atai-speak": "说话",
-    "firstday/atai-avatar-speak": "说话",
-    "firstday/atai-laugh": "大笑",
-    "firstday/atai-avatar-laugh": "大笑",
-    "firstday/atai-puzzled": "疑惑",
-    "firstday/atai-avatar-puzzled": "疑惑",
-    "firstday/atai-surprised": "惊讶",
-    "firstday/atai-avatar-surprised": "惊讶",
-    "firstday/atai-sorry": "抱歉",
-    "firstday/atai-avatar-sorry": "抱歉"
+    "firstday/atai-ask": "举手提问"
   },
   "玛丽": {
     "firstday/mary-front": "正面",
@@ -87,103 +51,73 @@ const castLibrary = {
     "firstday/mary-family": "展示全家福",
     "firstday/mary-read": "读课文",
     "firstday/mary-sit": "坐着听讲",
-    "firstday/mary-ask": "举手提问",
-    "firstday/mary-listen": "微笑",
-    "firstday/mary-avatar-listen": "微笑",
-    "firstday/mary-speak": "说话",
-    "firstday/mary-avatar-speak": "说话",
-    "firstday/mary-laugh": "大笑",
-    "firstday/mary-avatar-laugh": "大笑",
-    "firstday/mary-puzzled": "疑惑",
-    "firstday/mary-avatar-puzzled": "疑惑",
-    "firstday/mary-surprised": "惊讶",
-    "firstday/mary-avatar-surprised": "惊讶",
-    "firstday/mary-sorry": "抱歉",
-    "firstday/mary-avatar-sorry": "抱歉"
+    "firstday/mary-ask": "举手提问"
   },
   "女生": {
-    "stand/1": "全身",
-    "c1_listen": "倾听 · 半身",
-    "c1_talk": "说话 · 半身",
-    "c1_surprise": "惊讶 · 半身",
-    "c1_tired": "疲惫 · 半身",
-    "c1_wave": "挥手 · 半身",
+    "stand/1": "斜侧面 · 全身",
+    "stand/1-front": "正面 · 全身",
+    "stand/1-profile": "侧面 · 全身",
+    "stand/1-back": "背面 · 全身",
     "swimF": "游泳"
   },
   "咖啡师": {
-    "c2_listen": "倾听 · 半身",
-    "c2_talk": "说话 · 半身",
-    "c2_surprise": "惊讶 · 半身",
-    "c2_tired": "疲惫 · 半身",
-    "c2_wave": "挥手 · 半身"
+    "stand/2-three_quarter": "斜侧面 · 全身",
+    "stand/2-front": "正面 · 全身",
+    "stand/2-profile": "侧面 · 全身",
+    "stand/2-back": "背面 · 全身"
   },
   "男生": {
-    "stand/3": "全身",
-    "c3_listen": "倾听 · 半身",
-    "c3_talk": "说话 · 半身",
-    "c3_surprise": "惊讶 · 半身",
-    "c3_tired": "疲惫 · 半身",
-    "c3_wave": "挥手 · 半身",
-    "swimM": "游泳",
-    "pupil": "学生"
+    "stand/3": "斜侧面 · 全身",
+    "stand/3-front": "正面 · 全身",
+    "stand/3-profile": "侧面 · 全身",
+    "stand/3-back": "背面 · 全身",
+    "swimM": "游泳"
   },
   "教师": {
-    "c4_listen": "倾听 · 半身",
-    "c4_talk": "说话 · 半身",
-    "c4_surprise": "惊讶 · 半身",
-    "c4_tired": "疲惫 · 半身",
-    "c4_wave": "挥手 · 半身",
-    "podium": "讲台"
+    "stand/4-three_quarter": "斜侧面 · 全身",
+    "stand/4-front": "正面 · 全身",
+    "stand/4-profile": "侧面 · 全身",
+    "stand/4-back": "背面 · 全身"
   },
   "医生": {
-    "stand/5": "全身",
-    "c5_listen": "倾听 · 半身",
-    "c5_talk": "说话 · 半身",
-    "c5_surprise": "惊讶 · 半身",
-    "c5_tired": "疲惫 · 半身",
-    "c5_wave": "挥手 · 半身"
+    "stand/5": "斜侧面 · 全身",
+    "stand/5-front": "正面 · 全身",
+    "stand/5-profile": "侧面 · 全身",
+    "stand/5-back": "背面 · 全身"
   },
   "护士": {
-    "c6_listen": "倾听 · 半身",
-    "c6_talk": "说话 · 半身",
-    "c6_surprise": "惊讶 · 半身",
-    "c6_tired": "疲惫 · 半身",
-    "c6_wave": "挥手 · 半身"
+    "stand/6-three_quarter": "斜侧面 · 全身",
+    "stand/6-front": "正面 · 全身",
+    "stand/6-profile": "侧面 · 全身",
+    "stand/6-back": "背面 · 全身"
   },
   "司机": {
-    "c7_listen": "倾听 · 半身",
-    "c7_talk": "说话 · 半身",
-    "c7_surprise": "惊讶 · 半身",
-    "c7_tired": "疲惫 · 半身",
-    "c7_wave": "挥手 · 半身"
+    "stand/7-three_quarter": "斜侧面 · 全身",
+    "stand/7-front": "正面 · 全身",
+    "stand/7-profile": "侧面 · 全身",
+    "stand/7-back": "背面 · 全身"
   },
   "机场地勤": {
-    "stand/8": "全身",
-    "c8_listen": "倾听 · 半身",
-    "c8_talk": "说话 · 半身",
-    "c8_surprise": "惊讶 · 半身",
-    "c8_tired": "疲惫 · 半身",
-    "c8_wave": "挥手 · 半身"
+    "stand/8": "斜侧面 · 全身",
+    "stand/8-front": "正面 · 全身",
+    "stand/8-profile": "侧面 · 全身",
+    "stand/8-back": "背面 · 全身"
   },
   "古装女主": {
-    "stand/9": "全身",
-    "c9_listen": "倾听 · 半身",
-    "c9_talk": "说话 · 半身",
-    "c9_surprise": "惊讶 · 半身",
-    "c9_tired": "疲惫 · 半身",
-    "c9_wave": "挥手 · 半身",
+    "stand/9": "斜侧面 · 全身",
+    "stand/9-front": "正面 · 全身",
+    "stand/9-profile": "侧面 · 全身",
+    "stand/9-back": "背面 · 全身",
     "seatF": "用餐",
     "coffeeF": "喝咖啡",
     "rodF": "钓鱼",
     "hikeF": "登山"
   },
   "欧美男主": {
-    "stand/10": "全身",
-    "c10_listen": "倾听 · 半身",
-    "c10_talk": "说话 · 半身",
-    "c10_surprise": "惊讶 · 半身",
-    "c10_tired": "疲惫 · 半身",
-    "c10_wave": "挥手 · 半身",
+    "stand/10": "斜侧面 · 全身",
+    "stand/10-front": "正面 · 全身",
+    "stand/10-profile": "侧面 · 全身",
+    "stand/10-back": "背面 · 全身",
     "patient": "病床",
     "seatM": "用餐",
     "coffeeM": "喝咖啡",
@@ -191,61 +125,101 @@ const castLibrary = {
     "hikeM": "登山"
   },
   "商场咨询员": {
-    "stand/11": "全身",
-    "staff/ec11_mall_guide": "工作中"
+    "stand/11": "斜侧面 · 全身",
+    "stand/11-front": "正面 · 全身",
+    "stand/11-profile": "侧面 · 全身",
+    "stand/11-back": "背面 · 全身"
   },
   "服装导购": {
-    "stand/12": "全身",
-    "staff/ec12_stylist": "工作中"
+    "stand/12": "斜侧面 · 全身",
+    "stand/12-front": "正面 · 全身",
+    "stand/12-profile": "侧面 · 全身",
+    "stand/12-back": "背面 · 全身"
   },
   "拼豆老师": {
-    "staff/ec13_bead_tutor": "工作中"
+    "stand/13-three_quarter": "斜侧面 · 全身",
+    "stand/13-front": "正面 · 全身",
+    "stand/13-profile": "侧面 · 全身",
+    "stand/13-back": "背面 · 全身"
   },
   "裁缝": {
-    "stand/14": "全身",
-    "staff/ec14_fitting": "工作中"
+    "stand/14-three_quarter": "斜侧面 · 全身",
+    "stand/14-front": "正面 · 全身",
+    "stand/14-profile": "侧面 · 全身",
+    "stand/14-back": "背面 · 全身",
+    "stand/14": "展示服装"
   },
   "奶茶店员": {
-    "staff/ec15_tea": "工作中"
+    "stand/15-three_quarter": "斜侧面 · 全身",
+    "stand/15-front": "正面 · 全身",
+    "stand/15-profile": "侧面 · 全身",
+    "stand/15-back": "背面 · 全身"
   },
   "水果店员": {
     "stand/16-three_quarter": "斜侧面 · 全身",
     "stand/16-front": "正面 · 全身",
     "stand/16-profile": "侧面 · 全身",
-    "stand/16-back": "背面 · 全身",
-    "staff/ec16_greengrocer": "拿苹果 · 半身"
+    "stand/16-back": "背面 · 全身"
   },
   "便利店员": {
-    "staff/ec17_mart": "工作中"
+    "stand/17-three_quarter": "斜侧面 · 全身",
+    "stand/17-front": "正面 · 全身",
+    "stand/17-profile": "侧面 · 全身",
+    "stand/17-back": "背面 · 全身"
   },
   "面包师": {
-    "staff/ec18_baker": "工作中"
+    "stand/18-three_quarter": "斜侧面 · 全身",
+    "stand/18-front": "正面 · 全身",
+    "stand/18-profile": "侧面 · 全身",
+    "stand/18-back": "背面 · 全身"
   },
   "早餐店老板": {
-    "staff/ec19_breakfast": "工作中"
+    "stand/19-three_quarter": "斜侧面 · 全身",
+    "stand/19-front": "正面 · 全身",
+    "stand/19-profile": "侧面 · 全身",
+    "stand/19-back": "背面 · 全身"
   },
   "餐厅收银员": {
-    "staff/ec20_restaurant": "工作中"
+    "stand/20-three_quarter": "斜侧面 · 全身",
+    "stand/20-front": "正面 · 全身",
+    "stand/20-profile": "侧面 · 全身",
+    "stand/20-back": "背面 · 全身"
   },
   "酒店前台": {
-    "staff/ec21_concierge": "工作中"
+    "stand/21-three_quarter": "斜侧面 · 全身",
+    "stand/21-front": "正面 · 全身",
+    "stand/21-profile": "侧面 · 全身",
+    "stand/21-back": "背面 · 全身"
   },
   "地铁站务员": {
-    "stand/22": "全身",
-    "staff/ec22_metro": "工作中"
+    "stand/22": "斜侧面 · 全身",
+    "stand/22-front": "正面 · 全身",
+    "stand/22-profile": "侧面 · 全身",
+    "stand/22-back": "背面 · 全身"
   },
   "空乘": {
-    "staff/ec23_cabin": "工作中"
+    "stand/23-three_quarter": "斜侧面 · 全身",
+    "stand/23-front": "正面 · 全身",
+    "stand/23-profile": "侧面 · 全身",
+    "stand/23-back": "背面 · 全身"
   },
   "药师": {
-    "staff/ec24_pharmacist": "工作中"
+    "stand/24-three_quarter": "斜侧面 · 全身",
+    "stand/24-front": "正面 · 全身",
+    "stand/24-profile": "侧面 · 全身",
+    "stand/24-back": "背面 · 全身"
   },
   "安检员": {
-    "stand/25": "全身",
-    "staff/ec25_security": "工作中"
+    "stand/25": "斜侧面 · 全身",
+    "stand/25-front": "正面 · 全身",
+    "stand/25-profile": "侧面 · 全身",
+    "stand/25-back": "背面 · 全身"
   },
   "水果店收银员": {
-    "staff/ec26_fruit_checkout": "工作中"
+    "stand/26-three_quarter": "斜侧面 · 全身",
+    "stand/26-front": "正面 · 全身",
+    "stand/26-profile": "侧面 · 全身",
+    "stand/26-back": "背面 · 全身"
   },
   "外卖员": {
     "extra/EC27": "全身"
@@ -296,3 +270,4 @@ const castLibrary = {
     "extra/EC42": "全身"
   }
 };
+const fullPoseFor = {"firstday/david-listen":"firstday/david-front","firstday/david-avatar-listen":"firstday/david-front","firstday/david-speak":"firstday/david-front","firstday/david-avatar-speak":"firstday/david-front","firstday/david-laugh":"firstday/david-front","firstday/david-avatar-laugh":"firstday/david-front","firstday/david-puzzled":"firstday/david-front","firstday/david-avatar-puzzled":"firstday/david-front","firstday/david-surprised":"firstday/david-front","firstday/david-avatar-surprised":"firstday/david-front","firstday/david-sorry":"firstday/david-front","firstday/david-avatar-sorry":"firstday/david-front","firstday/xiaoya-listen":"firstday/xiaoya-front","firstday/xiaoya-avatar-listen":"firstday/xiaoya-front","firstday/xiaoya-speak":"firstday/xiaoya-front","firstday/xiaoya-avatar-speak":"firstday/xiaoya-front","firstday/xiaoya-laugh":"firstday/xiaoya-front","firstday/xiaoya-avatar-laugh":"firstday/xiaoya-front","firstday/xiaoya-puzzled":"firstday/xiaoya-front","firstday/xiaoya-avatar-puzzled":"firstday/xiaoya-front","firstday/xiaoya-surprised":"firstday/xiaoya-front","firstday/xiaoya-avatar-surprised":"firstday/xiaoya-front","firstday/xiaoya-sorry":"firstday/xiaoya-front","firstday/xiaoya-avatar-sorry":"firstday/xiaoya-front","firstday/atai-listen":"firstday/atai-front","firstday/atai-avatar-listen":"firstday/atai-front","firstday/atai-speak":"firstday/atai-front","firstday/atai-avatar-speak":"firstday/atai-front","firstday/atai-laugh":"firstday/atai-front","firstday/atai-avatar-laugh":"firstday/atai-front","firstday/atai-puzzled":"firstday/atai-front","firstday/atai-avatar-puzzled":"firstday/atai-front","firstday/atai-surprised":"firstday/atai-front","firstday/atai-avatar-surprised":"firstday/atai-front","firstday/atai-sorry":"firstday/atai-front","firstday/atai-avatar-sorry":"firstday/atai-front","firstday/mary-listen":"firstday/mary-front","firstday/mary-avatar-listen":"firstday/mary-front","firstday/mary-speak":"firstday/mary-front","firstday/mary-avatar-speak":"firstday/mary-front","firstday/mary-laugh":"firstday/mary-front","firstday/mary-avatar-laugh":"firstday/mary-front","firstday/mary-puzzled":"firstday/mary-front","firstday/mary-avatar-puzzled":"firstday/mary-front","firstday/mary-surprised":"firstday/mary-front","firstday/mary-avatar-surprised":"firstday/mary-front","firstday/mary-sorry":"firstday/mary-front","firstday/mary-avatar-sorry":"firstday/mary-front","c1_listen":"stand/1","c1_talk":"stand/1","c1_surprise":"stand/1","c1_tired":"stand/1","c1_wave":"stand/1","c2_listen":"stand/2-three_quarter","c2_talk":"stand/2-three_quarter","c2_surprise":"stand/2-three_quarter","c2_tired":"stand/2-three_quarter","c2_wave":"stand/2-three_quarter","c3_listen":"stand/3","c3_talk":"stand/3","c3_surprise":"stand/3","c3_tired":"stand/3","c3_wave":"stand/3","pupil":"stand/3","c4_listen":"stand/4-three_quarter","c4_talk":"stand/4-three_quarter","c4_surprise":"stand/4-three_quarter","c4_tired":"stand/4-three_quarter","c4_wave":"stand/4-three_quarter","podium":"stand/4-three_quarter","c5_listen":"stand/5","c5_talk":"stand/5","c5_surprise":"stand/5","c5_tired":"stand/5","c5_wave":"stand/5","c6_listen":"stand/6-three_quarter","c6_talk":"stand/6-three_quarter","c6_surprise":"stand/6-three_quarter","c6_tired":"stand/6-three_quarter","c6_wave":"stand/6-three_quarter","c7_listen":"stand/7-three_quarter","c7_talk":"stand/7-three_quarter","c7_surprise":"stand/7-three_quarter","c7_tired":"stand/7-three_quarter","c7_wave":"stand/7-three_quarter","c8_listen":"stand/8","c8_talk":"stand/8","c8_surprise":"stand/8","c8_tired":"stand/8","c8_wave":"stand/8","c9_listen":"stand/9","c9_talk":"stand/9","c9_surprise":"stand/9","c9_tired":"stand/9","c9_wave":"stand/9","c10_listen":"stand/10","c10_talk":"stand/10","c10_surprise":"stand/10","c10_tired":"stand/10","c10_wave":"stand/10","staff/ec11_mall_guide":"stand/11","staff/ec12_stylist":"stand/12","staff/ec13_bead_tutor":"stand/13-three_quarter","staff/ec14_fitting":"stand/14-three_quarter","staff/ec15_tea":"stand/15-three_quarter","staff/ec16_greengrocer":"stand/16-three_quarter","staff/ec17_mart":"stand/17-three_quarter","staff/ec18_baker":"stand/18-three_quarter","staff/ec19_breakfast":"stand/19-three_quarter","staff/ec20_restaurant":"stand/20-three_quarter","staff/ec21_concierge":"stand/21-three_quarter","staff/ec22_metro":"stand/22","staff/ec23_cabin":"stand/23-three_quarter","staff/ec24_pharmacist":"stand/24-three_quarter","staff/ec25_security":"stand/25","staff/ec26_fruit_checkout":"stand/26-three_quarter"};
